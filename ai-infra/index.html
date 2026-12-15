@@ -33,6 +33,15 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 #daily article+article{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 #daily:not(.expanded) article:not(:first-of-type),#daily:not(.expanded) article p,#daily:not(.expanded) article div{display:none}
 @media(max-width:730px){#daily .daily-columns{grid-template-columns:1fr;gap:12px}#daily section+section{border-left:none;border-top:1px solid var(--line);padding:10px 0 0}#daily{padding:12px 15px}}
+#day,#task{display:inline-block;text-decoration:none}
+#day:after{content:" · 60 分钟任务 ↓"}
+#day:hover,#task:hover{text-decoration:underline}
+#lesson{scroll-margin-top:80px}
+#steps{padding:0;margin:14px 0;list-style:none;overflow-wrap:anywhere}
+#steps li{display:grid;grid-template-columns:108px 1fr;border-top:1px solid var(--line);padding:12px 0;gap:6px}
+#steps b{color:var(--blue);font-size:14px;font-variant-numeric:tabular-nums}
+#lessonTopic{margin:12px 0 0;font-weight:600}
+@media(max-width:540px){#steps li{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -62,13 +71,15 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 <path d="m141 85 16-8 16 8-16 8Z" fill="#89f5c5"/>
 <g fill="#adffda"><circle cx="45" cy="199" r="3"/><circle cx="257" cy="187" r="3"/><circle cx="255" cy="39" r="3"/><circle cx="31" cy="127" r="3"/><path d="m75 46 2 8 8 2-8 2-2 8-2-8-8-2 8-2Z"/></g>
 </svg>
-<div class="copy"><div class="row"><span class="eyebrow" id="day"></span><span id="stage" class="chip"></span></div><div class="date" id="date"></div><h2 id="topic">学习任务</h2><p id="task" class="task"></p></div>
+<div class="copy"><div class="row"><a class="eyebrow" id="day"></a><span id="stage" class="chip"></span></div><div class="date" id="date"></div><h2 id="topic">学习任务</h2><a id="task" class="task"></a></div>
 <div class="actions"><button id="finish" class="primary">完成打卡</button><a id="ref" class="secondary" target="_blank" rel="noopener">学习资料 ↗</a><button id="timer" class="timerctl">▷ 计时 60:00</button></div>
 <div class="evidence" hidden id="evidence"></div>
 </section>
 <!-- 一小时分配与倒计时阶段保持一致，依次为阅读、实践、验证和记录。 -->
-<section class="card timing"><div class="spread"><h2>一小时安排</h2><span class="muted" id="mode">60 min</span></div>
-<div class="timebar"><i style="flex:10;background:#aab5ff"></i><i style="flex:35;background:#535ae3"></i><i style="flex:10;background:#55bfa9"></i><i style="flex:5;background:#f2b266"></i></div><div class="timewords"><span>阅读 <b>10′</b></span><span>动手实践 <b>35′</b></span><span>验证 <b>10′</b></span><span>记录 <b>5′</b></span></div></section>
+<section class="card timing" id="lesson" tabindex="-1"><div class="spread"><h2 id="lessonTitle">一小时安排</h2><span class="muted" id="mode">60 min</span></div>
+<div class="timebar"><i style="flex:10;background:#aab5ff"></i><i style="flex:35;background:#535ae3"></i><i style="flex:10;background:#55bfa9"></i><i style="flex:5;background:#f2b266"></i></div><div class="timewords"><span>阅读 <b>10′</b></span><span>动手实践 <b>35′</b></span><span>验证 <b>10′</b></span><span>记录 <b>5′</b></span></div>
+<p id="lessonTopic"></p><ol id="steps"></ol>
+<div class="spread"><a id="material" class="link" target="_blank" rel="noopener">单元资料 ↗</a><button class="pill" id="logLesson">填写打卡</button></div></section>
 <section class="card week"><div class="spread weekhead"><h2 id="weekname">本单元任务</h2><a id="weeklink" class="link" target="_blank" rel="noopener">查看原文 ↗</a></div><div id="weeklist"></div></section></div>
 <div class="col">
 <!-- 进度按完成任务数计算，连续打卡按实际日期计算。 -->
@@ -83,6 +94,8 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 <div class="toast" hidden id="toast" role="status"></div>
 <!-- 先加载课程快照，再初始化打卡逻辑。两个脚本的顺序不能交换。 -->
 <script src="plan.js?v=180"></script>
-<script src="app.js?v=180"></script>
+<script src="lessons.js?v=1"></script>
+<script src="app.js?v=181"></script>
 <script src="daily.js?v=1"></script>
 </body></html>
+

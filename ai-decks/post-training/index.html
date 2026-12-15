@@ -1,128 +1,603 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LLM 后训练进化指南 · 从模型到 Agent 与 Ontology｜AI Infra</title>
-<style>
-/* 阅读器和实操区共用配色，窄屏下目录放到图后。 */
-*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#172541;font:16px/1.75 system-ui,sans-serif}main,nav{width:min(1190px,94%);margin:auto}
-a{color:#424ac1;text-decoration:none}a:hover{text-decoration:underline}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{padding:16px 0;font-size:14px}nav b{font-size:18px}nav a:first-child{margin-right:auto}
-header{background:#122345;color:white;padding:30px 4%;border-radius:22px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:-50px;top:-40px;width:370px;height:270px;background:repeating-radial-gradient(ellipse at center,transparent 0 10px,#89ebda4a 11px 12px);transform:rotate(-28deg);mask-image:linear-gradient(90deg,transparent,#000)}
-h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,44px);line-height:1.3;letter-spacing:-.03em}header p{color:#d3defb;margin:0;position:relative;z-index:1}small{font:bold 12px/2 monospace;letter-spacing:.12em;color:#4b52c2}header small{color:#82efd4}
-section,aside,article{background:white;border:1px solid #dfe5f0;border-radius:18px;padding:clamp(15px,2vw,26px);min-width:0}
-.reader{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:16px;margin:18px 0}img{width:100%;display:block;border-radius:9px;cursor:zoom-in;height:auto;background:#eee}
-button,input,textarea,select{font:inherit;color:inherit;padding:7px 12px;border:1px solid #ccd5e5;border-radius:10px;background:white;max-width:100%}button,select,summary{cursor:pointer}button:hover,button[aria-current]{background:#edefff;color:#383cb0}button:disabled{opacity:.4;cursor:default}input,textarea{width:100%}textarea{display:block;margin:12px 0}#next,.run{background:#464bc3;color:white}#tools{margin-top:16px;font-size:14px}#caption{margin:10px 0 0;color:#465775}
-aside{display:flex;flex-direction:column;gap:10px}#list{height:0;flex:1;overflow:auto}#list button{display:block;text-align:left;width:100%;border:0;font-size:14px;padding:9px}#list span{color:#666fac;font:13px monospace;margin-right:9px}
-article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-width:880px}h2{font-size:clamp(21px,3vw,30px);line-height:1.4}h3{margin-top:22px}section h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.grid div,blockquote,details{background:#f1f4ff;padding:16px;border-radius:12px}.grid b{display:block;color:#3943ad}blockquote{margin:14px 0;background:#e4f8f3;color:#14584f}details{margin:10px 0}summary{font-weight:bold}details p{margin:10px 0 0}footer{padding:10px 0 45px;color:#586580;font-size:14px}svg{display:block;width:min(100%,740px);margin:20px auto}li{margin-bottom:6px}
-@media(max-width:800px){.reader,.grid{grid-template-columns:1fr}#list{flex:none;height:180px}header:after{opacity:.28}nav{font-size:13px}nav b{font-size:14px}button{padding:7px}#tools{gap:5px}header{padding:22px}article{font-size:15px}}
-/* 扩展页使用可选取的原生文字，移动端改为纵向阅读。 */
-[hidden]{display:none!important}
-/* SVG 可独立打开，读图说明使用原生 HTML，方便手机阅读。 */
-#native .credit{font-size:14px;color:#546681;margin-top:10px;overflow-wrap:anywhere}
-#native details{padding:8px 14px;font-size:15px}
-#native details p{line-height:1.8}
-#choices{display:flex;flex-wrap:wrap;gap:10px}
-#feedback{display:block;margin:12px 0;color:#215f5e}
-/* 首次打开时目录不占宽度。手机上把展开的目录放在当前页上方。 */
-.reader.compact{grid-template-columns:minmax(0,1fr)}
-.readerTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-#tocToggle,#tocClose{white-space:nowrap;font-size:14px;padding:5px 12px;color:#4148b5;background:#f1f4ff}
-#tocClose{display:none}
-@media(max-width:800px){#toc{grid-row:1}#tocClose{display:block}.readerTop small{letter-spacing:.04em}}
-.reconcile{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f1f4ff;border-radius:12px;padding:12px;margin-top:12px;font-size:14px}.reconcile output{width:100%;font-weight:600;color:#214678}
-</style>
-<nav><a href="/ai-infra/"><b>← AI Infra</b></a><a href="?p=1#reader">原稿</a><a href="?p=35#reader">Agent 与 Harness</a><a href="?p=43#reader">Ontology 本体</a><a href="?p=53#reader">金融案例</a><a href="?p=57#reader">展望</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
+<link rel="stylesheet" href="reader.css">
+<nav><a href="/ai-infra/"><b>← AI Infra</b></a><a href="?p=1#reader">后训练</a><a href="?p=35#reader">Agent 与 Harness</a><a href="?p=43#reader">Ontology 本体</a><a href="?p=53#reader">金融案例</a><a href="?p=57#reader">展望</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
 <main>
-<header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。34 页原稿图解 + 23 张图解 · Agent、Harness 与 Ontology · 共 57 页</p></header>
+<header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。后训练 · Agent 与 Harness · Ontology · 银行对账实操</p></header>
 <div class="reader compact" id="reader">
 <section><div class="readerTop"><small id="part"></small><button type="button" id="tocToggle" aria-controls="toc" aria-expanded="false">展开目录</button></div><h2 id="title"></h2>
-<a id="zoom" target="_blank" rel="noopener" aria-label="在新标签页查看大图"><img id="slide" width="1376" height="768" src="slides/01.webp" alt="原稿首页"></a>
-<!-- HTML 幻灯片的标题、正文和导读都进入目录索引。 -->
-<div id="native" hidden>
-<div data-title="Agent 执行循环与 Harness 边界" data-note="模型提出动作，运行程序执行权限检查、调用工具并回传结果。图中加入了预算和人工审批两个工程控制点。" data-index="01   /   AGENT LOOP 35   /   57 谁决定下一步，谁真正执行？ HARNESS   /   运行与控制边界 用户目标 Task 上下文组装 Context 模型决策 Agent 策略检查 权限 · 预算 执行工具 Tool runner 观察结果 Observation 最终答复 Finish 结束 放行 反馈 拒绝 / 审批 读图要点    模型可以请求操作，是否放行由运行程序决定。">
+<!-- 维护说明：native 的每个直接子元素是一页，依次自动编号。标题和导读写在 data-title 与 data-note，正文用普通 HTML。 -->
+<div id="native">
+<!-- 第 1 页 -->
+<div data-title="从预训练到推理模型" data-note="从预测下一个词元开始，追踪示范、偏好和验证信号如何改变模型的输出。">
+<div class="lesson">
+<h3>模型怎样从续写文本走到完成任务？</h3>
+<div class="blocks">
+<div><small>01</small><b>预训练</b><p>从大量文本中学习条件概率，预测下一个词元。</p></div>
+<div><small>02</small><b>后训练</b><p>用示范、偏好或可验证的奖励改变模型的选择。</p></div>
+<div><small>03</small><b>运行时</b><p>模型提议动作，工具返回证据，程序检查结果。</p></div>
+</div>
+<p class="take">贯穿问题：模型给出的答案，怎样才能被独立验证？</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/01.webp">查看第 1 页原图 ↗</a>
+</div>
+<!-- 第 2 页 -->
+<div hidden data-title="模型生命周期" data-note="区分两笔计算成本。训练时付费更新权重，推理时付费生成、搜索和检查候选答案。">
+<div class="lesson">
+<h3>训练和推理，算力花在哪里？</h3>
+<div class="blocks">
+<div><small>01</small><b>预训练</b><p>用通用语料训练基础模型。</p></div>
+<div><small>02</small><b>领域适配</b><p>按需要加入行业语料、指令或任务反馈。</p></div>
+<div><small>03</small><b>推理与工具</b><p>部署后分配生成长度、候选数量和工具预算。</p></div>
+</div>
+<p class="take">总成本要同时考虑训练投入和每次请求的成本。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/02.webp">查看第 2 页原图 ↗</a>
+</div>
+<!-- 第 3 页 -->
+<div hidden data-title="数据到部署" data-note="沿着数据流看每一阶段产出什么。部署中收集的失败样本可以进入下一轮训练。">
+<div class="lesson">
+<h3>一条失败记录如何回到训练流程？</h3>
+<div class="blocks">
+<div><small>01</small><b>收集</b><p>保留输入、版本、输出和失败条件，处理好敏感字段。</p></div>
+<div><small>02</small><b>修订</b><p>复核正确答案，排除错误标签与重复样本。</p></div>
+<div><small>03</small><b>验证</b><p>在独立测试集上比较新旧模型，再决定是否部署。</p></div>
+</div>
+<p class="take">回归测试要覆盖原来表现良好的任务。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/03.webp">查看第 3 页原图 ↗</a>
+</div>
+<!-- 第 4 页 -->
+<div hidden data-title="创造智能的人" data-note="原稿中的人物资料截图。阅读时可按研究方向整理，人物职务和排名请另行核实。">
+<div class="lesson">
+<h3>读技术史，先找出每项贡献解决了什么</h3>
+<div class="blocks">
+<div><small>01</small><b>基础研究</b><p>研究模型结构、预测目标与优化方法。</p></div>
+<div><small>02</small><b>对齐研究</b><p>设计示范数据、偏好标注和奖励信号。</p></div>
+<div><small>03</small><b>系统工程</b><p>把训练、推理、评测及工具执行接到一起。</p></div>
+</div>
+<p class="take">原稿人物表保留在“查看原图”中，职务和排序以原始出处为准。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/04.webp">查看第 4 页原图 ↗</a>
+</div>
+<!-- 第 5 页 -->
+<div hidden data-title="Transformer 与预测" data-note="交叉熵衡量模型给真实词元分配了多少概率。概率越低，这一步的损失越大。">
+<div class="lesson">
+<h3>真实词元的概率越小，损失为什么越大？</h3>
+<div class="blocks">
+<div><small>01</small><b>上下文</b><p>自注意力让当前位置从可见的历史词元中提取线索。</p></div>
+<div><small>02</small><b>预测</b><p>模型给候选词元打分，经过 softmax 转成概率。</p></div>
+<div><small>03</small><b>学习</b><p>把真实词元的负对数概率作为该位置的损失。</p></div>
+</div>
+<p class="take">−ln(0.8) ≈ 0.22　　−ln(0.2) ≈ 1.61</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/05.webp">查看第 5 页原图 ↗</a>
+</div>
+<!-- 第 6 页 -->
+<div hidden data-title="SFT 与探索" data-note="监督微调以示范为目标。在线强化学习让模型先采样，再根据结果调整生成策略。">
+<div class="lesson">
+<h3>两种反馈怎样改变下一次回答？</h3>
+<div class="blocks">
+<div><small>01</small><b>SFT</b><p>给出正确示范，学习在正确前缀下预测目标词元。</p></div>
+<div><small>02</small><b>Rollout</b><p>让当前模型自由采样，观察不同回答的结果。</p></div>
+<div><small>03</small><b>在线 RL</b><p>根据得分与基准的差距，调整动作概率。</p></div>
+</div>
+<p class="take">训练示范提供起点，探索带来的收益取决于奖励是否可靠。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/06.webp">查看第 6 页原图 ↗</a>
+</div>
+<!-- 第 7 页 -->
+<div hidden data-title="示范的边界" data-note="换一种题型再测，才能区分模型学到了可迁移的方法，还是只记住了答案格式。">
+<div class="lesson">
+<h3>怎样辨别模型学到了解法还是格式？</h3>
+<div class="blocks">
+<div><small>01</small><b>原题</b><p>检查模型能否复现示例答案。</p></div>
+<div><small>02</small><b>换数值</b><p>替换题目中的关键数字，保留解题逻辑。</p></div>
+<div><small>03</small><b>换表述</b><p>改变措辞和信息顺序，检查答案与推理是否仍一致。</p></div>
+</div>
+<p class="take">三组结果要分开统计，避免原题高分掩盖迁移失败。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/07.webp">查看第 7 页原图 ↗</a>
+</div>
+<!-- 第 8 页 -->
+<div hidden data-title="从 MDP 到词元" data-note="把上下文看成状态，把生成下一个词元看成动作。多轮任务中，工具的返回值也会进入下一状态。">
+<div class="lesson">
+<h3>把生成过程写成一连串决策</h3>
+<div class="blocks">
+<div><small>01</small><b>状态 s</b><p>用户问题和目前已经生成的文本。</p></div>
+<div><small>02</small><b>动作 a</b><p>从策略给出的分布中采样下一个词元。</p></div>
+<div><small>03</small><b>转移与奖励</b><p>追加词元形成新状态，结束时由验证器评分。</p></div>
+</div>
+<p class="take">一整次采样形成一条轨迹，可跨越多个工具调用。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/08.webp">查看第 8 页原图 ↗</a>
+</div>
+<!-- 第 9 页 -->
+<div hidden data-title="策略梯度与 REINFORCE" data-note="奖励不必可微。用采样回报给动作的对数概率梯度加权，就能估计策略梯度。">
+<div class="lesson">
+<h3>验证器只给分，梯度从哪里来？</h3>
+<div class="blocks">
+<div><small>01</small><b>采样</b><p>按当前策略生成动作序列，记录每一步的对数概率。</p></div>
+<div><small>02</small><b>比较</b><p>用回报 G 减去与当前动作无关的基准 b。</p></div>
+<div><small>03</small><b>更新</b><p>提高正优势动作的相对概率，压低负优势动作的相对概率。</p></div>
+</div>
+<p class="take">REINFORCE 的单步梯度估计　(G − b) × ∇ log πθ(a∣s)</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/09.webp">查看第 9 页原图 ↗</a>
+</div>
+<!-- 第 10 页 -->
+<div hidden data-title="训练的四个难点" data-note="稀疏奖励、打分噪声、长序列和算力开销，分别影响反馈密度、可靠性、信用分配与成本。">
+<div class="lesson">
+<h3>训练为什么会贵、慢而且不稳定？</h3>
+<div class="blocks">
+<div><small>01</small><b>信号</b><p>奖励稀疏或含噪时，一次高分未必能说明方法正确。</p></div>
+<div><small>02</small><b>归因</b><p>序列越长，越难确定哪一步造成最终失败。</p></div>
+<div><small>03</small><b>资源</b><p>采样、打分、训练和模型副本争用显存与时间。</p></div>
+</div>
+<p class="take">诊断时把奖励质量、生成长度和吞吐量拆开看。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/10.webp">查看第 10 页原图 ↗</a>
+</div>
+<!-- 第 11 页 -->
+<div hidden data-title="PPO 的四个角色" data-note="典型 RLHF 实现里，策略负责生成，价值模型估计回报，奖励模型打分，参考策略约束偏移。">
+<div class="lesson">
+<h3>典型 RLHF 中，PPO 需要哪些角色？</h3>
+<div class="blocks">
+<div><small>01</small><b>策略与旧策略</b><p>当前模型学习生成，采样时的概率提供更新基准。</p></div>
+<div><small>02</small><b>价值模型</b><p>估计从当前状态出发的预期回报。</p></div>
+<div><small>03</small><b>奖励与参考</b><p>奖励模型打分，参考模型提供衡量策略偏移的锚点。</p></div>
+</div>
+<p class="take">多个角色可以共享底层参数或复用已缓存的输出。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/11.webp">查看第 11 页原图 ↗</a>
+</div>
+<!-- 第 12 页 -->
+<div hidden data-title="RLHF 与 RLVR" data-note="人类偏好适合评价表达，程序适合核对可测试结果。两类信号可以组合，验证器也会漏检。">
+<div class="lesson">
+<h3>哪些问题适合人评，哪些可以自动检查？</h3>
+<div class="blocks">
+<div><small>01</small><b>RLHF</b><p>人类偏好能比较语气、帮助程度和表达质量。</p></div>
+<div><small>02</small><b>RLVR</b><p>测试程序可以核验代码输出、格式和数值答案。</p></div>
+<div><small>03</small><b>组合</b><p>先剔除硬性错误，再比较其余候选的可读性。</p></div>
+</div>
+<p class="take">验证器覆盖不到的情况仍可能出错。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/12.webp">查看第 12 页原图 ↗</a>
+</div>
+<!-- 第 13 页 -->
+<div hidden data-title="训练信号的组合" data-note="基础模型、示范和探索各有作用。原图中的加法是概念示意，不能据此估算效果。">
+<div class="lesson">
+<h3>给同一道题三种不同的学习信号</h3>
+<div class="blocks">
+<div><small>01</small><b>示范</b><p>告诉模型一个合格答案应该怎样写。</p></div>
+<div><small>02</small><b>偏好</b><p>给出两个答案，指出哪一个解释得更好。</p></div>
+<div><small>03</small><b>验证</b><p>运行程序，检查预测值是否满足题目约束。</p></div>
+</div>
+<p class="take">先看有哪些可信信号，再选择合适的训练方法。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/13.webp">查看第 13 页原图 ↗</a>
+</div>
+<!-- 第 14 页 -->
+<div hidden data-title="DPO 与偏好对" data-note="对同一问题给出优选和落选答案，直接优化相对参考策略的偏好差距，无需单独拟合奖励模型。">
+<div class="lesson">
+<h3>DPO 怎样利用一对偏好答案？</h3>
+<div class="blocks">
+<div><small>01</small><b>数据</b><p>对同一问题准备优选答案 y⁺ 和落选答案 y⁻。</p></div>
+<div><small>02</small><b>比较</b><p>计算两者相对于参考模型的对数概率变化。</p></div>
+<div><small>03</small><b>优化</b><p>让优选答案的相对变化大于落选答案的相对变化。</p></div>
+</div>
+<p class="take">r(y) = log πθ(y∣x) − log πref(y∣x)　　关注 r(y⁺) − r(y⁻)</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/14.webp">查看第 14 页原图 ↗</a>
+</div>
+<!-- 第 15 页 -->
+<div hidden data-title="DeepSeekMath 与 GRPO" data-note="同题多次采样，用组内奖励形成比较基准。留意冷启动数据如何影响探索起点。">
+<div class="lesson">
+<h3>没有单独的价值模型，如何比较回答？</h3>
+<div class="blocks">
+<div><small>01</small><b>同题采样</b><p>针对同一个问题生成多个候选解。</p></div>
+<div><small>02</small><b>独立评分</b><p>逐一核对答案或运行测试，获得奖励。</p></div>
+<div><small>03</small><b>组内比较</b><p>把每个候选与同组平均得分比较。</p></div>
+</div>
+<p class="take">若所有候选得分相同，组内差异无法提供方向。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/15.webp">查看第 15 页原图 ↗</a>
+</div>
+<!-- 第 16 页 -->
+<div hidden data-title="算法对照表" data-note="选型先问能否在线采样、是否有偏好对、是否负担得起价值模型，再比较具体实现。">
+<div class="lesson">
+<h3>比较算法时，先问基准从哪里来</h3>
+<div class="blocks">
+<div><small>01</small><b>REINFORCE / RLOO</b><p>前者可使用基准，后者用同组其他样本的平均奖励。</p></div>
+<div><small>02</small><b>PPO / GRPO</b><p>前者通常训练价值模型，后者常用组内相对得分。</p></div>
+<div><small>03</small><b>DPO</b><p>直接利用偏好对训练，标准形式不要求在线采样。</p></div>
+</div>
+<p class="take">重点比较数据来源、采样成本与可接受的估计方差。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/16.webp">查看第 16 页原图 ↗</a>
+</div>
+<!-- 第 17 页 -->
+<div hidden data-title="同一道乘法题" data-note="25 × 4 等于 100。比较“示范 100”“偏好 100 胜过 10”和“采样后判分”三种反馈。">
+<div class="lesson">
+<h3>25 × 4 = 100，四种方法怎样学习？</h3>
+<div class="blocks">
+<div><small>01</small><b>SFT / DPO</b><p>示范答案 100，或标记 100 优于 10。</p></div>
+<div><small>02</small><b>PPO</b><p>若回报为 1，基准为 0.5，简化优势为 0.5。</p></div>
+<div><small>03</small><b>GRPO</b><p>候选 100、10、254、100 的得分为 1、0、0、1。</p></div>
+</div>
+<p class="take">同一答案可以提供示范、成对偏好或在线奖励。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/17.webp">查看第 17 页原图 ↗</a>
+</div>
+<!-- 第 18 页 -->
+<div hidden data-title="训练资源与稳定性" data-note="原图中的高低是定性比较。实际显存还取决于序列长度、并发数、精度和模型是否共享。">
+<div class="lesson">
+<h3>同样的显存预算，如何比较训练方案？</h3>
+<div class="blocks">
+<div><small>01</small><b>固定条件</b><p>对齐模型大小、序列上限、精度和硬件。</p></div>
+<div><small>02</small><b>记录开销</b><p>分别统计权重、梯度、优化器和生成缓存。</p></div>
+<div><small>03</small><b>对比收益</b><p>比较每小时训练样本数和独立任务成功率。</p></div>
+</div>
+<p class="take">节省一个模型副本，仍可能被更大的采样批次抵消。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/18.webp">查看第 18 页原图 ↗</a>
+</div>
+<!-- 第 19 页 -->
+<div hidden data-title="旧策略与参考策略" data-note="旧策略记录采样时的行为概率，参考策略用于衡量偏移。二者用途不同，即使初始权重相同。">
+<div class="lesson">
+<h3>旧策略和参考策略分别回答什么？</h3>
+<div class="blocks">
+<div><small>01</small><b>旧策略</b><p>采样那一刻，这个动作有多大概率出现？</p></div>
+<div><small>02</small><b>当前策略</b><p>训练更新后，这个动作的概率变了多少？</p></div>
+<div><small>03</small><b>参考策略</b><p>与选定的参考模型相比，分布偏移有多大？</p></div>
+</div>
+<p class="take">概率比 ρ = exp(log π当前 − log π旧)，可使用缓存的旧对数概率。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/19.webp">查看第 19 页原图 ↗</a>
+</div>
+<!-- 第 20 页 -->
+<div hidden data-title="奖励模型与验证器" data-note="译文是否自然可以请人评分，链接是否来自原始列表则可以交给程序逐条比对。">
+<div class="lesson">
+<h3>从“读起来好”到“可以复核”</h3>
+<div class="blocks">
+<div><small>01</small><b>偏好评分</b><p>用有标注的比较数据学习评分函数。</p></div>
+<div><small>02</small><b>规则验证</b><p>用确定程序比对数值、来源或测试输出。</p></div>
+<div><small>03</small><b>抽查校准</b><p>找出高分却错误的例子，修订评价机制。</p></div>
+</div>
+<p class="take">高分只代表通过了当前评分标准。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/20.webp">查看第 20 页原图 ↗</a>
+</div>
+<!-- 第 21 页 -->
+<div hidden data-title="奖励、回报与优势" data-note="奖励是一步的反馈，回报聚合后续奖励，优势衡量某动作比基准好多少。得 80 分也可能是负优势。">
+<div class="lesson">
+<h3>考了 80 分，为什么优势会是负数？</h3>
+<div class="blocks">
+<div><small>01</small><b>奖励 r</b><p>某次动作获得的即时反馈。</p></div>
+<div><small>02</small><b>回报 G</b><p>将之后各步奖励按折扣累积。</p></div>
+<div><small>03</small><b>优势 A</b><p>用回报估计减去当前状态的预期基准。</p></div>
+</div>
+<p class="take">如果回报是 80，基准是 90，那么估计优势为 −10。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/21.webp">查看第 21 页原图 ↗</a>
+</div>
+<!-- 第 22 页 -->
+<div hidden data-title="PPO 与 GRPO 的优势估计" data-note="PPO 常用价值估计和 GAE。GRPO 比较同题候选，组内全对或全错时缺少相对信号。">
+<div class="lesson">
+<h3>两种方法如何降低估计波动？</h3>
+<div class="blocks">
+<div><small>01</small><b>PPO</b><p>训练价值函数 V，用当前和下一状态构造时序差分误差。</p></div>
+<div><small>02</small><b>GAE</b><p>对多步误差加权，调节偏差和方差。</p></div>
+<div><small>03</small><b>GRPO</b><p>同题多次采样，用组内相对表现替代独立价值估计。</p></div>
+</div>
+<p class="take">δₜ = rₜ + γV(sₜ₊₁) − V(sₜ)</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/22.webp">查看第 22 页原图 ↗</a>
+</div>
+<!-- 第 23 页 -->
+<div hidden data-title="策略损失与价值损失" data-note="策略目标控制哪些动作更可能出现，价值目标训练回报预测。裁剪并不能保证每一步都稳定。">
+<div class="lesson">
+<h3>为什么要限制一次策略更新的幅度？</h3>
+<div class="blocks">
+<div><small>01</small><b>概率比</b><p>ρ 衡量当前动作概率相对旧策略的变化。</p></div>
+<div><small>02</small><b>裁剪</b><p>在原目标和裁剪目标之间取较小值，限制继续偏移的收益。</p></div>
+<div><small>03</small><b>价值损失</b><p>在有 Critic 的实现中，另外拟合回报目标。</p></div>
+</div>
+<p class="take">PPO 裁剪目标　min(ρA, clip(ρ, 1−ε, 1+ε)A)</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/23.webp">查看第 23 页原图 ↗</a>
+</div>
+<!-- 第 24 页 -->
+<div hidden data-title="反向传播与聚合" data-note="先确认哪些词元参与损失。按词元平均和按序列平均对长答案的权重不同。">
+<div class="lesson">
+<h3>从每个词元的损失到一次权重更新</h3>
+<div class="blocks">
+<div><small>01</small><b>掩码</b><p>明确哪些位置是模型输出，哪些只是提示或填充。</p></div>
+<div><small>02</small><b>聚合</b><p>按全部有效词元平均，或先按序列平均再按批次平均。</p></div>
+<div><small>03</small><b>反传</b><p>计算梯度，按需裁剪并执行优化器更新。</p></div>
+</div>
+<p class="take">两个回答分别长 10 和 90 个词元，按词元平均时后者占 90%。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/24.webp">查看第 24 页原图 ↗</a>
+</div>
+<!-- 第 25 页 -->
+<div hidden data-title="训练指标诊断" data-note="把奖励、KL、熵、梯度范数、生成长度和独立验证结果放在一起读。单个阈值不能跨实验照搬。">
+<div class="lesson">
+<h3>奖励升高，验证集却变差，先看哪里？</h3>
+<div class="blocks">
+<div><small>01</small><b>评分器</b><p>检查高分样本是否利用了格式或长度偏好。</p></div>
+<div><small>02</small><b>策略分布</b><p>对照 KL、熵和裁剪比例，看变化发生在哪一步。</p></div>
+<div><small>03</small><b>独立验证</b><p>使用未参与训练的任务，按类别检查回归。</p></div>
+</div>
+<p class="take">保存异常前后的模型版本与样本，方便复现。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/25.webp">查看第 25 页原图 ↗</a>
+</div>
+<!-- 第 26 页 -->
+<div hidden data-title="能力演进回顾" data-note="回看从续写到指令遵循、偏好对齐和可验证推理的变化。实际训练流程允许反复迭代。">
+<div class="lesson">
+<h3>从续写文本到处理真实任务</h3>
+<div class="blocks">
+<div><small>01</small><b>预测</b><p>从语料学习语言规律和知识关联。</p></div>
+<div><small>02</small><b>遵循指令</b><p>通过示范和偏好训练改善输出行为。</p></div>
+<div><small>03</small><b>可验证推理</b><p>让候选接受检验，用反馈改进策略或选择答案。</p></div>
+</div>
+<p class="take">实际训练可多次循环，部署也会暴露新的数据缺口。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/26.webp">查看第 26 页原图 ↗</a>
+</div>
+<!-- 第 27 页 -->
+<div hidden data-title="算法选择树" data-note="有优质示范可先做 SFT，有偏好对可试 DPO，有可靠验证器和采样预算再评估在线 RL。">
+<div class="lesson">
+<h3>手头的数据适合哪种方法？</h3>
+<div class="blocks">
+<div><small>01</small><b>有示范</b><p>先用 SFT 建立稳定的行为基线。</p></div>
+<div><small>02</small><b>有偏好对</b><p>尝试 DPO，并检查样本与部署场景是否匹配。</p></div>
+<div><small>03</small><b>有验证器</b><p>预算允许时试在线 RL，与基线对比收益。</p></div>
+</div>
+<p class="take">先做小规模试验，用质量、延迟和成本决定是否扩展。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/27.webp">查看第 27 页原图 ↗</a>
+</div>
+<!-- 第 28 页 -->
+<div hidden data-title="五个研究问题" data-note="如何找到更可靠的奖励？怎样把最终成败归因到中间动作？带着这两个问题进入多轮任务。">
+<div class="lesson">
+<h3>还有哪些问题没有解决？</h3>
+<div class="blocks">
+<div><small>01</small><b>奖励与归因</b><p>怎样判断打分可靠？如何找出决定成败的动作？</p></div>
+<div><small>02</small><b>效率与探索</b><p>怎样减少无效采样？怎样保留不同的解题路线？</p></div>
+<div><small>03</small><b>长期任务</b><p>环境变化后，原来的验证器还能识别正确结果吗？</p></div>
+</div>
+<p class="take">把五个研究问题转为可以复现的失败样本。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/28.webp">查看第 28 页原图 ↗</a>
+</div>
+<!-- 第 29 页 -->
+<div hidden data-title="推理与可验证奖励" data-note="数学题可以核对答案，程序可以运行测试。验证通过只说明满足了这些检查条件。">
+<div class="lesson">
+<h3>可验证奖励为什么适合部分推理任务？</h3>
+<div class="blocks">
+<div><small>01</small><b>定义目标</b><p>为数学结果或程序行为写出可执行的判断条件。</p></div>
+<div><small>02</small><b>多次尝试</b><p>模型采样不同路径，让验证器独立打分。</p></div>
+<div><small>03</small><b>检验泛化</b><p>更换参数和测试用例，寻找绕过检查的错误解。</p></div>
+</div>
+<p class="take">只用一个测试样例通过，无法证明代码在全部输入上都正确。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/29.webp">查看第 29 页原图 ↗</a>
+</div>
+<!-- 第 30 页 -->
+<div hidden data-title="过程与结果监督" data-note="结果监督看最终答案，过程监督看中间步骤。输出的推理文字并不完整呈现模型内部计算。">
+<div class="lesson">
+<h3>结果监督和过程监督分别看到什么？</h3>
+<div class="blocks">
+<div><small>01</small><b>结果奖励</b><p>关注最终答案是否满足任务条件。</p></div>
+<div><small>02</small><b>过程奖励</b><p>对中间步骤的有效性评分，有助于定位首个错误。</p></div>
+<div><small>03</small><b>局限</b><p>可见步骤可能是事后解释，仍要核查最终结果。</p></div>
+</div>
+<p class="take">一次偶然猜对，与稳定掌握方法，需要靠多题复测区分。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/30.webp">查看第 30 页原图 ↗</a>
+</div>
+<!-- 第 31 页 -->
+<div hidden data-title="GRPO 并行采样" data-note="同一提示生成多个候选并行验证。省去独立价值模型仍需支付采样成本，显存节省比例依实现而变。">
+<div class="lesson">
+<h3>四条候选轨迹如何转成相对优势？</h3>
+<div class="blocks">
+<div><small>01</small><b>打分</b><p>同一道题得到 1、1、0、0。</p></div>
+<div><small>02</small><b>统计</b><p>平均分为 0.5，总体标准差为 0.5。</p></div>
+<div><small>03</small><b>归一化</b><p>各自减去均值后除以标准差，忽略稳定项。</p></div>
+</div>
+<p class="take">相对优势为 +1、+1、−1、−1。全组同分时要处理零方差。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/31.webp">查看第 31 页原图 ↗</a>
+</div>
+<!-- 第 32 页 -->
+<div hidden data-title="推理时计算" data-note="增加候选数或搜索深度需要更长时间。比较方法时应同时报告成功率、耗时和费用。">
+<div class="lesson">
+<h3>多给模型一点时间，花在哪里？</h3>
+<div class="blocks">
+<div><small>01</small><b>候选数量</b><p>并行生成多种答案，再由验证器筛选。</p></div>
+<div><small>02</small><b>搜索深度</b><p>在关键步骤分支，检查后决定是否继续。</p></div>
+<div><small>03</small><b>停止规则</b><p>达到预算、找到合格解或无法继续时结束。</p></div>
+</div>
+<p class="take">比较同一延迟预算下的成功率，防止只看最高分。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/32.webp">查看第 32 页原图 ↗</a>
+</div>
+<!-- 第 33 页 -->
+<div hidden data-title="Tülu 3 与蒸馏" data-note="分开读两条线。Tülu 3 展示 SFT、DPO 和 RLVR 的组合，多教师蒸馏是另一种可选设计。">
+<div class="lesson">
+<h3>多阶段后训练和蒸馏如何组合？</h3>
+<div class="blocks">
+<div><small>01</small><b>Tülu 3</b><p>示范微调、偏好优化和可验证奖励可以分阶段使用。</p></div>
+<div><small>02</small><b>蒸馏</b><p>学生模型从教师给出的答案或概率分布中学习。</p></div>
+<div><small>03</small><b>评测</b><p>分别停用某一环节，检查其对目标任务的真实贡献。</p></div>
+</div>
+<p class="take">多教师蒸馏是可选设计，并非这里列出的每个阶段都需要教师模型。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/33.webp">查看第 33 页原图 ↗</a>
+</div>
+<!-- 第 34 页 -->
+<div hidden data-title="从工具调用到智能体" data-note="当输出变成对外部环境的操作，评估就要检查任务结果、权限、恢复能力和总成本。翻至第 35 页进入 Agent 与 Harness 架构图解。">
+<div class="lesson">
+<h3>模型输出变成外部动作，会多出哪些责任？</h3>
+<div class="blocks">
+<div><small>01</small><b>工具调用</b><p>明确工具能做什么、输入格式是什么。</p></div>
+<div><small>02</small><b>执行边界</b><p>独立校验权限、时间预算和停止条件。</p></div>
+<div><small>03</small><b>结果回读</b><p>用环境状态确认是否成功，并保存证据。</p></div>
+</div>
+<p class="take">下一章从 Agent 执行循环开始，拆解 Harness 如何管理这些职责。</p>
+</div>
+<a class="source" target="_blank" rel="noopener" href="slides/34.webp">查看第 34 页原图 ↗</a>
+</div>
+<div hidden data-title="Agent 执行循环与 Harness 边界" data-note="模型提出动作，运行程序执行权限检查、调用工具并回传结果。图中加入了预算和人工审批两个工程控制点。" data-index="01   /   AGENT LOOP 35   /   57 谁决定下一步，谁真正执行？ HARNESS   /   运行与控制边界 用户目标 Task 上下文组装 Context 模型决策 Agent 策略检查 权限 · 预算 执行工具 Tool runner 观察结果 Observation 最终答复 Finish 结束 放行 反馈 拒绝 / 审批 读图要点    模型可以请求操作，是否放行由运行程序决定。">
 <a href="diagrams/35.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/35.svg" alt="目标进入运行程序。模型根据上下文提出工具调用，经过策略检查后才到执行器。执行结果作为新观察回到上下文。模型也可以直接给出最终答复，越权请求则被拦截或转交人工。"></a>
 <div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building Effective Agents ↗</a></div>
 <details><summary>读图说明</summary><p>目标进入运行程序。模型根据上下文提出工具调用，经过策略检查后才到执行器。执行结果作为新观察回到上下文。模型也可以直接给出最终答复，越权请求则被拦截或转交人工。</p></details></div>
-<div data-title="编排器与并行工作单元" data-note="编排器根据输入决定子任务的数量和内容。图中画了三个工作单元，实际数量随任务变化。" data-index="02   /   ORCHESTRATOR – WORKERS 36   /   57 任务如何动态拆分，再合并成一份结果？ 编排器 Orchestrator 独立执行   /   Workers Worker A 检索一手资料 Worker B 复核版本差异 Worker C 验证结论 汇总器 Synthesizer 动态分派 合并证据 取舍    并行能缩短独立任务的等待时间，也会增加调用成本和结果冲突。">
+<div hidden data-title="编排器与并行工作单元" data-note="编排器根据输入决定子任务的数量和内容。图中画了三个工作单元，实际数量随任务变化。" data-index="02   /   ORCHESTRATOR – WORKERS 36   /   57 任务如何动态拆分，再合并成一份结果？ 编排器 Orchestrator 独立执行   /   Workers Worker A 检索一手资料 Worker B 复核版本差异 Worker C 验证结论 汇总器 Synthesizer 动态分派 合并证据 取舍    并行能缩短独立任务的等待时间，也会增加调用成本和结果冲突。">
 <a href="diagrams/36.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/36.svg" alt="编排器把任务拆给多个 Worker。各 Worker 独立获取所需上下文并生成局部结果，汇总器负责核对冲突、合并证据。若子任务预先完全确定，固定并行流程更容易测试。"></a>
 <div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building Effective Agents ↗</a></div>
 <details><summary>读图说明</summary><p>编排器把任务拆给多个 Worker。各 Worker 独立获取所需上下文并生成局部结果，汇总器负责核对冲突、合并证据。若子任务预先完全确定，固定并行流程更容易测试。</p></details></div>
-<div data-title="上下文工程与外部记忆" data-note="把指令、近期消息和检索证据分开管理。长期信息可保存在外部，模型通过标识符按需取回。" data-index="03   /   CONTEXT ENGINEERING 37   /   57 哪些信息应该进入本轮模型窗口？ 系统规则 工具定义 筛选相关工具 保留调用约束 对话与工具记录 历史轨迹 压缩较早历史 保留近期原文 外部知识与记忆 文件 · 索引 按需检索 读取相关片段 本轮上下文   /   Context 指令与工具描述 摘要与近期消息 检索证据 取舍    摘要节省窗口空间，原文链接让关键事实仍可复核。">
+<div hidden data-title="上下文工程与外部记忆" data-note="把指令、近期消息和检索证据分开管理。长期信息可保存在外部，模型通过标识符按需取回。" data-index="03   /   CONTEXT ENGINEERING 37   /   57 哪些信息应该进入本轮模型窗口？ 系统规则 工具定义 筛选相关工具 保留调用约束 对话与工具记录 历史轨迹 压缩较早历史 保留近期原文 外部知识与记忆 文件 · 索引 按需检索 读取相关片段 本轮上下文   /   Context 指令与工具描述 摘要与近期消息 检索证据 取舍    摘要节省窗口空间，原文链接让关键事实仍可复核。">
 <a href="diagrams/37.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/37.svg" alt="左侧为信息源，中间为本轮选择和压缩，右侧为有限的上下文窗口。工具先返回文件路径等线索，必要时再读取原文。压缩历史可能丢失细节，因此保留可追溯的原始记录。"></a>
 <div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Effective Context Engineering ↗</a></div>
 <details><summary>读图说明</summary><p>左侧为信息源，中间为本轮选择和压缩，右侧为有限的上下文窗口。工具先返回文件路径等线索，必要时再读取原文。压缩历史可能丢失细节，因此保留可追溯的原始记录。</p></details></div>
-<div data-title="MCP 主机、客户端与服务器" data-note="Host 管理多个 Client，每个 Client 维护与一个 Server 的连接。图中展示本地和远程两种常见部署方式。" data-index="04   /   MODEL CONTEXT PROTOCOL 38   /   57 一个应用如何连接多个工具服务？ MCP HOST   /   AI 应用 模型与授权 Host policy Client A 本地连接 本地 Server 文件系统 stdio Client B 远程连接 远程 Server 外部服务 Streamable HTTP Tools  /  Resources Prompts 连接建立后    先协商能力，再发现工具（tools/list），按需调用（tools/call）。">
+<div hidden data-title="MCP 主机、客户端与服务器" data-note="Host 管理多个 Client，每个 Client 维护与一个 Server 的连接。图中展示本地和远程两种常见部署方式。" data-index="04   /   MODEL CONTEXT PROTOCOL 38   /   57 一个应用如何连接多个工具服务？ MCP HOST   /   AI 应用 模型与授权 Host policy Client A 本地连接 本地 Server 文件系统 stdio Client B 远程连接 远程 Server 外部服务 Streamable HTTP Tools  /  Resources Prompts 连接建立后    先协商能力，再发现工具（tools/list），按需调用（tools/call）。">
 <a href="diagrams/38.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/38.svg" alt="应用内部的模型通过主机请求能力。主机管理授权与客户端。客户端 A 通过标准输入输出连接本地服务器，客户端 B 通过 Streamable HTTP 连接远程服务器。服务器可以提供工具、资源和提示模板。"></a>
 <div class="credit">中文重绘 · <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP · Architecture Overview ↗</a></div>
 <details><summary>读图说明</summary><p>应用内部的模型通过主机请求能力。主机管理授权与客户端。客户端 A 通过标准输入输出连接本地服务器，客户端 B 通过 Streamable HTTP 连接远程服务器。服务器可以提供工具、资源和提示模板。</p></details></div>
-<div data-title="长任务 Harness 的跨会话交接" data-note="Anthropic 的编码 Agent 方案使用初始化会话建立工作环境，再由后续会话增量实现和验证功能。" data-index="05   /   LONG-RUNNING HARNESS 39   /   57 新会话如何接手尚未完成的工程？ 初始化会话 Initializer 后续编码会话   /   Coding agent 恢复现场 读取进度 增量实现 选择一项功能 测试并提交 记录结果 持久化工作区   /   Repository 启动脚本 功能清单 进度日志 Git 提交 下一会话继续读取 交接原则    用可检查的文件和测试结果记录进度，避免依赖上一轮对话记忆。">
+<div hidden data-title="长任务 Harness 的跨会话交接" data-note="Anthropic 的编码 Agent 方案使用初始化会话建立工作环境，再由后续会话增量实现和验证功能。" data-index="05   /   LONG-RUNNING HARNESS 39   /   57 新会话如何接手尚未完成的工程？ 初始化会话 Initializer 后续编码会话   /   Coding agent 恢复现场 读取进度 增量实现 选择一项功能 测试并提交 记录结果 持久化工作区   /   Repository 启动脚本 功能清单 进度日志 Git 提交 下一会话继续读取 交接原则    用可检查的文件和测试结果记录进度，避免依赖上一轮对话记忆。">
 <a href="diagrams/39.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/39.svg" alt="初始化 Agent 创建功能清单、启动脚本和初始提交。后续会话先读进度，选一项功能，实施并测试，再提交变更和进度。下一会话从持久化工件恢复，无须完整重放聊天。"></a>
 <div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Anthropic · Effective Harnesses for Long-Running Agents ↗</a></div>
 <details><summary>读图说明</summary><p>初始化 Agent 创建功能清单、启动脚本和初始提交。后续会话先读进度，选一项功能，实施并测试，再提交变更和进度。下一会话从持久化工件恢复，无须完整重放聊天。</p></details></div>
-<div data-title="LangGraph 检查点与故障恢复" data-note="LangGraph 在超级步边界保存状态。若同一步只有部分节点失败，已成功节点的待提交写入可被保留。" data-index="06   /   LANGGRAPH PERSISTENCE 40   /   57 并行节点部分失败，恢复时要重跑哪些？ 同一超级步   /   Super-step 检查点 C1 thread_id 节点 A 成功 保存写入 待提交写入 Pending writes 节点 B 失败 中断本步 重试 B Resume 检查点 C2 合并状态 恢复路径：复用 A，只重试 B 注意    检查点能恢复图状态，外部系统的写入仍需去重或使用幂等键。">
+<div hidden data-title="LangGraph 检查点与故障恢复" data-note="LangGraph 在超级步边界保存状态。若同一步只有部分节点失败，已成功节点的待提交写入可被保留。" data-index="06   /   LANGGRAPH PERSISTENCE 40   /   57 并行节点部分失败，恢复时要重跑哪些？ 同一超级步   /   Super-step 检查点 C1 thread_id 节点 A 成功 保存写入 待提交写入 Pending writes 节点 B 失败 中断本步 重试 B Resume 检查点 C2 合并状态 恢复路径：复用 A，只重试 B 注意    检查点能恢复图状态，外部系统的写入仍需去重或使用幂等键。">
 <a href="diagrams/40.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/40.svg" alt="同一线程从检查点 C1 启动并行节点 A 和 B。A 完成后其写入被保存，B 失败。恢复时使用 A 已保存的写入，只重跑 B。合并结果后形成下一检查点 C2。外部写入仍应设计成幂等操作。"></a>
 <div class="credit">中文重绘 · <a href="https://docs.langchain.com/oss/python/langgraph/checkpointers" target="_blank" rel="noopener">LangGraph · Checkpointers ↗</a></div>
 <details><summary>读图说明</summary><p>同一线程从检查点 C1 启动并行节点 A 和 B。A 完成后其写入被保存，B 失败。恢复时使用 A 已保存的写入，只重跑 B。合并结果后形成下一检查点 C2。外部写入仍应设计成幂等操作。</p></details></div>
-<div data-title="Agent 评测系统与评分器" data-note="每个任务重复运行，分别检查执行轨迹与环境终态。用多种评分器交叉验证，并记录成功率、延迟与成本。" data-index="07   /   EVALUATION HARNESS 41   /   57 怎样区分“声称完成”和“实际完成”？ 评测任务集 Tasks 独立试验 × N Trials 执行轨迹 Trace 环境终态 Outcome 评分器 代码断言 模型评分 人工复核 重置环境 · 固定起点 汇总成功率、成本与耗时 验收示例    工具返回“已预订”只是一条记录，还需核对系统里是否真的存在订单。">
+<div hidden data-title="Agent 评测系统与评分器" data-note="每个任务重复运行，分别检查执行轨迹与环境终态。用多种评分器交叉验证，并记录成功率、延迟与成本。" data-index="07   /   EVALUATION HARNESS 41   /   57 怎样区分“声称完成”和“实际完成”？ 评测任务集 Tasks 独立试验 × N Trials 执行轨迹 Trace 环境终态 Outcome 评分器 代码断言 模型评分 人工复核 重置环境 · 固定起点 汇总成功率、成本与耗时 验收示例    工具返回“已预订”只是一条记录，还需核对系统里是否真的存在订单。">
 <a href="diagrams/41.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/41.svg" alt="评测程序为每次试验准备独立环境和相同的起始条件。轨迹记录工具调用与中间步骤，终态记录环境变化。程序检查确定事实，模型按量表评价质量，人工抽查校准评分。"></a>
 <div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic · Demystifying Evals for AI Agents ↗</a></div>
 <details><summary>读图说明</summary><p>评测程序为每次试验准备独立环境和相同的起始条件。轨迹记录工具调用与中间步骤，终态记录环境变化。程序检查确定事实，模型按量表评价质量，人工抽查校准评分。</p></details></div>
-<div data-title="Agent Lightning 的训练与执行解耦" data-note="依据 Agent Lightning 论文重绘。LightningRL 将轨迹分解为转换样本并分配信用，训练端和执行端通过数据接口协作。" data-index="08   /   AGENT LIGHTNING 42   /   57 一条运行轨迹怎样变成训练样本？ 执行端   /   Agent runtime 训练端   /   LightningRL Agent 与工具环境 策略采样 · 多轮交互 轨迹与任务反馈 Trace + Reward 信用分配 Credit assignment 策略优化 参数更新 更新策略 统一数据接口 转换样本 记录 分界点    运行日志只提供训练数据，优化器更新参数后，模型策略才会改变。">
+<div hidden data-title="Agent Lightning 的训练与执行解耦" data-note="依据 Agent Lightning 论文重绘。LightningRL 将轨迹分解为转换样本并分配信用，训练端和执行端通过数据接口协作。" data-index="08   /   AGENT LIGHTNING 42   /   57 一条运行轨迹怎样变成训练样本？ 执行端   /   Agent runtime 训练端   /   LightningRL Agent 与工具环境 策略采样 · 多轮交互 轨迹与任务反馈 Trace + Reward 信用分配 Credit assignment 策略优化 参数更新 更新策略 统一数据接口 转换样本 记录 分界点    运行日志只提供训练数据，优化器更新参数后，模型策略才会改变。">
 <a href="diagrams/42.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/42.svg" alt="执行端运行 Agent、调用工具并收集轨迹与奖励。训练端通过信用分配估计各决策的贡献，形成包含状态、动作和奖励等信息的训练样本。优化后将更新的策略提供给执行端继续采样。"></a>
 <div class="credit">中文重绘 · <a href="https://arxiv.org/abs/2508.03680" target="_blank" rel="noopener">Microsoft Research · Agent Lightning ↗</a></div>
 <details><summary>读图说明</summary><p>执行端运行 Agent、调用工具并收集轨迹与奖励。训练端通过信用分配估计各决策的贡献，形成包含状态、动作和奖励等信息的训练样本。优化后将更新的策略提供给执行端继续采样。</p></details></div>
-<div data-title="Ontology 的来历：从哲学到知识工程" data-note="哲学中的本体论追问世界里有哪些事物、它们如何分类。知识工程把问题缩小到一个领域，让不同团队和程序明确约定各自说的是什么。" data-index="01   /   ORIGINS 43   /   57 为什么两套系统都认识“客户”，却没法一起算账？ 哲学问题 什么存在？如何分类？ 知识工程问题 不同系统能否共享知识？ 领域模型 类、关系、属性与公理 把抽象问题落到银行的客户主数据里 客户是谁？ 公司 A 扮演什么角色？ 合同 L1 的借款人 与谁有关联？ 集团 G 的并表成员 思考    公司 A 签了两份合同。客户数量和合同数量应该一样吗？">
+<div hidden data-title="Ontology 的来历：从哲学到知识工程" data-note="哲学中的本体论追问世界里有哪些事物、它们如何分类。知识工程把问题缩小到一个领域，让不同团队和程序明确约定各自说的是什么。" data-index="01   /   ORIGINS 43   /   57 为什么两套系统都认识“客户”，却没法一起算账？ 哲学问题 什么存在？如何分类？ 知识工程问题 不同系统能否共享知识？ 领域模型 类、关系、属性与公理 把抽象问题落到银行的客户主数据里 客户是谁？ 公司 A 扮演什么角色？ 合同 L1 的借款人 与谁有关联？ 集团 G 的并表成员 思考    公司 A 签了两份合同。客户数量和合同数量应该一样吗？">
 <a href="diagrams/43.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/43.svg" alt="20 世纪 90 年代初，知识库常依赖各自的表示语言。Gruber 在 1993 年发表的论文讨论如何让知识描述跨系统共享和复用。工程里的本体就是把领域概念、关系和约定写清楚，让人能审核、程序能使用。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://tomgruber.org/writing/ontolingua-kaj-1993.pdf" target="_blank" rel="noopener">Gruber · Portable Ontology Specifications ↗</a> · <a target="_blank" rel="noopener" href="https://plato.stanford.edu/entries/logic-ontology/">哲学背景 ↗</a></div>
 <details><summary>读图说明</summary><p>20 世纪 90 年代初，知识库常依赖各自的表示语言。Gruber 在 1993 年发表的论文讨论如何让知识描述跨系统共享和复用。工程里的本体就是把领域概念、关系和约定写清楚，让人能审核、程序能使用。</p></details></div>
-<div data-title="本体解决的问题：同名异义与重复统计" data-note="系统共享字段名，并不保证每行代表同一种事物。先解释业务含义和记录粒度，再设计映射、身份核验与去重规则。" data-index="02   /   SEMANTIC MISMATCH 44   /   57 三张表都有 customer_id，能直接关联吗？ 客户管理 C17 · 一家企业 法人 A 统一主体标识 贷款台账 B09 · 借款方编号 借款人角色 通过合同 L1 指向 A 集团报表 G01 · 汇总客户 集团 G 按报告日确认成员 可比较的口径 同一主体 · 同一时点 边界    本体说明应该匹配什么，具体记录是否同一主体仍要靠标识和证据核验。">
+<div hidden data-title="本体解决的问题：同名异义与重复统计" data-note="系统共享字段名，并不保证每行代表同一种事物。先解释业务含义和记录粒度，再设计映射、身份核验与去重规则。" data-index="02   /   SEMANTIC MISMATCH 44   /   57 三张表都有 customer_id，能直接关联吗？ 客户管理 C17 · 一家企业 法人 A 统一主体标识 贷款台账 B09 · 借款方编号 借款人角色 通过合同 L1 指向 A 集团报表 G01 · 汇总客户 集团 G 按报告日确认成员 可比较的口径 同一主体 · 同一时点 边界    本体说明应该匹配什么，具体记录是否同一主体仍要靠标识和证据核验。">
 <a href="diagrams/44.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/44.svg" alt="假设 CRM 一行代表一个法人，贷款台账一行代表一份合同，报表一行代表一个集团。同样叫客户的字段可能引用三种不同对象。跨系统需要核对标识来源，确认一条记录究竟代表谁，以及在哪个时间点有效。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://tomgruber.org/writing/ontolingua-kaj-1993.pdf" target="_blank" rel="noopener">Gruber · Portable Ontology Specifications ↗</a></div>
 <details><summary>读图说明</summary><p>假设 CRM 一行代表一个法人，贷款台账一行代表一份合同，报表一行代表一个集团。同样叫客户的字段可能引用三种不同对象。跨系统需要核对标识来源，确认一条记录究竟代表谁，以及在哪个时间点有效。</p></details></div>
-<div data-title="演进时间线：从共享知识到可校验数据" data-note="这些年份标记论文或标准发布节点。RDF、OWL、SPARQL 和 SHACL 可以配合使用，各自承担不同职责。" data-index="03   /   MILESTONES 45   /   57 每一步标准化，解决了哪个新问题？ 1993 Gruber 如何复用知识？ 1999 RDF 如何写下事实？ 2004 OWL 能推出什么？ 2008 SPARQL 如何查找路径？ 2017 SHACL 数据合格吗？ 今天    业务平台把语义接到动作，Agent 可以据此查询和提议操作。">
+<div hidden data-title="演进时间线：从共享知识到可校验数据" data-note="这些年份标记论文或标准发布节点。RDF、OWL、SPARQL 和 SHACL 可以配合使用，各自承担不同职责。" data-index="03   /   MILESTONES 45   /   57 每一步标准化，解决了哪个新问题？ 1993 Gruber 如何复用知识？ 1999 RDF 如何写下事实？ 2004 OWL 能推出什么？ 2008 SPARQL 如何查找路径？ 2017 SHACL 数据合格吗？ 今天    业务平台把语义接到动作，Agent 可以据此查询和提议操作。">
 <a href="diagrams/45.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/45.svg" alt="1993 年的知识复用研究关注跨系统共享。1999 年 RDF 规范提供统一的关系表达。2004 年 OWL 让类与关系的逻辑含义更明确。2008 年 SPARQL 规范统一图查询。2017 年 SHACL 规范把数据约束和校验结果表达出来。实际项目可按需选择。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://www.w3.org/TR/1999/REC-rdf-syntax-19990222/" target="_blank" rel="noopener">W3C · RDF 1999 ↗</a> · <a target="_blank" rel="noopener" href="https://tomgruber.org/writing/ontolingua-kaj-1993.pdf">1993 ↗</a> · <a target="_blank" rel="noopener" href="https://www.w3.org/TR/2004/REC-owl-features-20040210/">OWL ↗</a> · <a target="_blank" rel="noopener" href="https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/">SPARQL ↗</a> · <a target="_blank" rel="noopener" href="https://www.w3.org/TR/2017/REC-shacl-20170720/">SHACL ↗</a></div>
 <details><summary>读图说明</summary><p>1993 年的知识复用研究关注跨系统共享。1999 年 RDF 规范提供统一的关系表达。2004 年 OWL 让类与关系的逻辑含义更明确。2008 年 SPARQL 规范统一图查询。2017 年 SHACL 规范把数据约束和校验结果表达出来。实际项目可按需选择。</p></details></div>
-<div data-title="建模步骤：从术语表到受控动作" data-note="先写一个能验收的问题，再逐层增加表达能力。下图是项目实施顺序，历史上这些技术存在长期重叠。" data-index="04   /   MODELING STEPS 46   /   57 怎样让“客户”变成一个可以验证的查询？ 1 · 术语表 定义贷款余额 2 · 分类 企业属于组织 3 · 本体 借款人关联合同 4 · 实例图 法人 A 借入 L1 5 · 查询与验证 余额是否有重复？ 6 · 受控动作 提交差异工单 验收问题：法人 A 在报告日有多少未偿本金？ 下面先用 GPU 依赖图练习建模，再把同一方法带回银行。">
+<div hidden data-title="建模步骤：从术语表到受控动作" data-note="先写一个能验收的问题，再逐层增加表达能力。下图是项目实施顺序，历史上这些技术存在长期重叠。" data-index="04   /   MODELING STEPS 46   /   57 怎样让“客户”变成一个可以验证的查询？ 1 · 术语表 定义贷款余额 2 · 分类 企业属于组织 3 · 本体 借款人关联合同 4 · 实例图 法人 A 借入 L1 5 · 查询与验证 余额是否有重复？ 6 · 受控动作 提交差异工单 验收问题：法人 A 在报告日有多少未偿本金？ 下面先从银行合同出发，逐步建立可复核的业务模型。">
 <a href="diagrams/46.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/46.svg" alt="术语表解释词义，分类树区分类型，本体还可以表达跨类型的关系与逻辑。实例图写入具体数据，查询和校验给出证据。动作层另行控制权限。若只要做一张单表统计，统一字段字典和 SQL 可能已经足够。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://spec.edmcouncil.org/fibo/" target="_blank" rel="noopener">EDM Council · FIBO ↗</a></div>
 <details><summary>读图说明</summary><p>术语表解释词义，分类树区分类型，本体还可以表达跨类型的关系与逻辑。实例图写入具体数据，查询和校验给出证据。动作层另行控制权限。若只要做一张单表统计，统一字段字典和 SQL 可能已经足够。</p></details></div>
-<div data-title="Ontology 本体：定义概念和关系" data-note="本体用共享的类、属性、关系和公理表达领域知识。先写出希望系统回答的问题，再决定要建哪些概念。" data-index="05   /   DOMAIN ONTOLOGY 47   /   57 GPU 集群告警，哪些推理服务可能受影响？ 概念层   /   类与对象属性 推理服务 Service 部署 Deployment 算力集群 Cluster 模型版本 ModelVersion routesTo runsOn serves 数据属性示例    部署 → 副本数 → 整数 建模关键    一个版本可以部署多次。要判断故障影响，需要定位具体部署。">
-<a href="diagrams/47.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/47.svg" alt="例子中，模型版本是可部署的制品，部署是运行中的实例，集群提供算力，服务负责接收请求。同一版本可以有多份部署。把版本和部署混为一谈，容易把另一个集群上的副本也算进故障范围。"></a>
+<!-- 第 47 页 -->
+<div hidden data-title="银行本体：谁借了钱，谁负责还款？" data-note="同一家公司可以在不同合同中担任不同角色。用关系记录角色，才能把法人数量、合同数量和余额分开统计。">
+<div class="lesson">
+<h3>先把主体、角色与合同分开</h3>
+<div class="blocks">
+<div><small>01</small><b>法人</b><p>公司 A 是一个独立主体，有稳定的内部编号。</p></div>
+<div><small>02</small><b>借款关系</b><p>A 是 L1 的借款人。关系指明它在哪份合同中借款。</p></div>
+<div><small>03</small><b>贷款合同</b><p>L1 有合同号、币种以及按报告日记录的余额。</p></div>
+</div>
+<p class="take">再签一份合同，法人数量不变，合同数量增加一份。</p>
+</div>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/owl2-primer/" target="_blank" rel="noopener">W3C · OWL 2 Primer ↗</a></div>
-<details><summary>读图说明</summary><p>例子中，模型版本是可部署的制品，部署是运行中的实例，集群提供算力，服务负责接收请求。同一版本可以有多份部署。把版本和部署混为一谈，容易把另一个集群上的副本也算进故障范围。</p></details></div>
-<div data-title="本体与知识图谱：从类型到实例" data-note="本体说明关系的含义，实例图记录具体事实。RDF 以“主语、谓语、宾语”三元组表示一条事实。知识图谱也可以包含本体定义。" data-index="06   /   RDF KNOWLEDGE GRAPH 48   /   57 同一个模型版本，两份部署，两条依赖路径 服务 S1 Service 部署 D1 Deployment 集群 C1 告警 routesTo runsOn 服务 S2 Service 部署 D2 Deployment 集群 C2 正常 routesTo runsOn routesTo 版本 V7 ModelVersion serves serves 读图    S1 有一条路径经过 C1，另一条经过 C2。S2 仅记录了到 C2 的路径。">
-<a href="diagrams/48.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/48.svg" alt="记录 D1 runsOn C1 表示部署 D1 运行在集群 C1。S1 同时路由至 D1、D2，S2 只记录了到 D2 的路由。两份部署都提供 V7 版本。若 C1 告警，追踪 runsOn 和 routesTo 即可找到 S1。"></a>
+</div>
+<!-- 第 48 页 -->
+<div hidden data-title="RDF 实例图：从集团到贷款合同" data-note="图中每一行表示一个三元组。名字相似不能证明两条记录代表同一法人，主体匹配要有可核验的标识。">
+<div class="lesson">
+<h3>把业务事实写成有方向的边</h3>
+<div class="blocks">
+<div><small>01</small><b>集团 G</b><p>hasMember → 法人 A</p></div>
+<div><small>02</small><b>法人 A</b><p>borrowsUnder → 合同 L1</p></div>
+<div><small>03</small><b>合同 L1</b><p>principal → 600 万元</p></div>
+</div>
+<p class="take">本例只取 6 月 30 日快照。同一集团还包含 B，B 的合同为 L2，余额为 400 万元。</p>
+</div>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/rdf11-concepts/" target="_blank" rel="noopener">W3C · RDF 1.1 Concepts ↗</a></div>
-<details><summary>读图说明</summary><p>记录 D1 runsOn C1 表示部署 D1 运行在集群 C1。S1 同时路由至 D1、D2，S2 只记录了到 D2 的路由。两份部署都提供 V7 版本。若 C1 告警，追踪 runsOn 和 routesTo 即可找到 S1。</p></details></div>
-<div data-title="SPARQL 查询：沿依赖路径找证据" data-note="查询把两个三元组模式通过同一个部署变量连接。这里展示的是当前快照中的已知依赖，不预测实时可用性。" data-index="07   /   SPARQL GRAPH PATTERN 49   /   57 怎样查到 S1，却不把 S2 算进去？ SPARQL   /   在第 48 页的实例图中查询 PREFIX : &lt;https://example.org/ai/&gt; SELECT DISTINCT ?s ?d WHERE {    ?d :runsOn :C1 .    ?s :routesTo ?d . } 固定目标 集群 C1 匹配 ?d = D1 D1 runsOn C1 匹配 ?s = S1 S1 routesTo D1 证据边界    查询结果支持“存在依赖”。判定服务中断还要检查流量、健康度和容量。">
-<a href="diagrams/49.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/49.svg" alt="从固定对象 C1 出发，先匹配部署变量 ?d，再匹配服务变量 ?s。两条语句必须命中同一个 ?d。查询只返回 S1 和 D1。若把共同版本 V7 当作连接条件，就会错误扩大影响范围。"></a>
+</div>
+<!-- 第 49 页 -->
+<div hidden data-title="SPARQL：查出集团成员的贷款明细" data-note="先确定集团 G 的成员，再找每个成员对应的合同。先返回明细，核实重复项之后才汇总。">
+<div class="lesson">
+<h3>哪两份合同应进入核对清单？</h3>
+<div class="blocks">
+<div><small>01</small><b>限定范围</b><p>G 的已核验成员为 A 和 B。</p></div>
+<div><small>02</small><b>连接明细</b><p>?firm 连接集团与借款合同，?loan 连接合同与本金。</p></div>
+<div><small>03</small><b>返回结果</b><p>A、L1、600 万元；B、L2、400 万元。</p></div>
+</div>
+<p class="take">该查询示例假设数据图只含同一日期、同一币种的合同快照。</p>
+</div><details><summary>查看 SPARQL 查询示例</summary><pre>PREFIX : &lt;https://example.org/bank/&gt;
+SELECT ?firm ?loan ?balance WHERE {
+  :G :hasMember ?firm .
+  ?firm :borrowsUnder ?loan .
+  ?loan :principal ?balance .
+}</pre></details>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/sparql11-query/" target="_blank" rel="noopener">W3C · SPARQL 1.1 ↗</a></div>
-<details><summary>切换告警集群，查看依赖路径</summary>
-<p>本地模拟第 48 页的三条路由，只改变告警位置。</p>
-<label>告警集群 <select id="cluster"><option>C1</option><option>C2</option></select></label>
-<blockquote id="paths" aria-live="polite" style="white-space:pre-line">S1 → D1 → C1</blockquote>
-<p>同一模型版本不一定共用算力。路径只说明已知依赖，不能单独证明停机。</p></details>
-<details><summary>读图说明</summary><p>从固定对象 C1 出发，先匹配部署变量 ?d，再匹配服务变量 ?s。两条语句必须命中同一个 ?d。查询只返回 S1 和 D1。若把共同版本 V7 当作连接条件，就会错误扩大影响范围。</p></details></div>
-<div data-title="OWL 推理与 SHACL 数据校验" data-note="OWL 使用开放世界假设，缺失记录可能只是未知。SHACL 可以对给定数据图施加明确的完整性要求。两者回答的问题不同。" data-index="08   /   OWL &amp; SHACL 50   /   57 没有记录运行集群，能推断部署没有集群吗？ 新增记录：D3 属于 Deployment 未提供 runsOn 关系 OWL   /   可推导的知识 SHACL   /   输入是否合格 未记录 ≠ 不存在 D3 可能运行在某个未知集群上 结论：实际位置未知 sh:path :runsOn sh:minCount 1 结论：当前数据未通过校验 处置    标记 D3 的信息缺口并补查来源，避免把“还不知道”写成“确认没有”。">
-<a href="diagrams/50.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/50.svg" alt="假设 D3 只有 Deployment 类型，没有已知的 runsOn 值。OWL 中未声明该关系无法推出它不存在。示例 SHACL 形状要求每个部署至少有一个 runsOn 值，D3 因此产生校验违规。违规描述的是记录质量，不能据此断定真实部署已下线。"></a>
+</div>
+<!-- 第 50 页 -->
+<div hidden data-title="OWL 与 SHACL：未知和违规有什么区别？" data-note="开放世界下，缺少一条记录不意味着该事实为假。SHACL 检查当前数据是否满足指定的约束。">
+<div class="lesson">
+<h3>合同 L3 没写借款人，如何处理？</h3>
+<div class="blocks">
+<div><small>01</small><b>已知事实</b><p>只有合同 L3 的类型和余额，没有任何主体指向 L3。</p></div>
+<div><small>02</small><b>OWL 推理</b><p>仅凭缺失记录，无法推断这份合同没有借款人。</p></div>
+<div><small>03</small><b>SHACL 校验</b><p>若约束要求至少一位借款人，当前数据不合格。</p></div>
+</div>
+<p class="take">先补查合同与主体的关系。不要把未知归为零，也不要猜测借款人。</p>
+</div><details><summary>查看 SHACL 约束示例</summary><pre>@prefix : &lt;https://example.org/bank/&gt; .
+@prefix sh: &lt;http://www.w3.org/ns/shacl#&gt; .
+:LoanShape a sh:NodeShape ;
+  sh:targetClass :Loan ;
+  sh:property [
+    sh:path [ sh:inversePath :borrowsUnder ] ;
+    sh:minCount 1
+  ] .</pre></details>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/shacl/" target="_blank" rel="noopener">W3C · SHACL ↗</a> · <a href="https://www.w3.org/TR/owl2-primer/" target="_blank" rel="noopener">OWL 2 ↗</a></div>
-<details><summary>读图说明</summary><p>假设 D3 只有 Deployment 类型，没有已知的 runsOn 值。OWL 中未声明该关系无法推出它不存在。示例 SHACL 形状要求每个部署至少有一个 runsOn 值，D3 因此产生校验违规。违规描述的是记录质量，不能据此断定真实部署已下线。</p></details></div>
-<div data-title="Palantir Foundry 的业务本体" data-note="Foundry 的 Ontology 把业务对象、属性、链接和动作接到应用中。此处借用其产品概念设计示例，不假定它以 OWL 或 RDF 实现。" data-index="09   /   OPERATIONAL ONTOLOGY 51   /   57 怎样把依赖关系接到可执行的业务动作？ 来源   /   Data 业务语义   /   Ontology 业务应用   /   App 集群监控 部署清单 路由配置 对象与属性 集群 C1 · 状态告警 对象间的链接 S1 → D1 → C1 动作类型 · 创建工单 排查界面 展示影响路径 提交请求 权限与条件 区分    W3C 标准定义知识表达与校验方式，业务平台还要管理动作、权限和写入。">
-<a href="diagrams/51.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/51.svg" alt="从集群监控和部署清单读取数据，用稳定标识关联 Cluster、Deployment、Service。在这个教学设计里，Agent 只能提出新建排查工单的请求。动作先校验提交条件与用户权限，再生成关联 S1 的工单，生产流量保持不变。"></a>
+</div>
+<!-- 第 51 页 -->
+<div hidden data-title="Palantir Foundry：把业务对象接到动作" data-note="借用 Foundry 的对象、链接、动作概念设计教学模型。此例不假设平台内部使用 RDF 或 OWL。">
+<div class="lesson">
+<h3>哪一层负责发起对账？</h3>
+<div class="blocks">
+<div><small>01</small><b>数据来源</b><p>从客户主数据、贷款台账和报表副本读取快照。</p></div>
+<div><small>02</small><b>业务对象</b><p>按标识关联法人、合同与余额记录，保留每一条的来源。</p></div>
+<div><small>03</small><b>动作类型</b><p>发现同键异额时，按权限发起复核工单并关联异常合同。</p></div>
+</div>
+<p class="take">创建复核工单与修改贷款余额必须分别授权。</p>
+</div>
 <div class="credit">教学示意 · 参考 <a href="https://www.palantir.com/docs/foundry/ontology/overview/" target="_blank" rel="noopener">Palantir · Ontology ↗</a></div>
-<details><summary>读图说明</summary><p>从集群监控和部署清单读取数据，用稳定标识关联 Cluster、Deployment、Service。在这个教学设计里，Agent 只能提出新建排查工单的请求。动作先校验提交条件与用户权限，再生成关联 S1 的工单，生产流量保持不变。</p></details></div>
-<div data-title="本体、Agent 与 Harness 如何协作" data-note="这是组合架构示例。本体约束术语，查询提供证据，Agent 提议动作，Harness 在执行前检查权限、证据时效和重复请求。" data-index="10   /   ONTOLOGY-AWARE AGENT 52   /   57 从集群告警到工单，哪个环节能写入？ 告警事件 集群 C1 本体与实例图 查询依赖路径 Agent 提出工单请求 只读 证据 HARNESS   /   受控写入 执行前检查 授权 · 时效 · 去重 工单动作 创建或复用 结果回读 工单 ID · 审计 过期则补查 执行边界    查到受影响的服务，不代表有权改动生产路由。可执行动作由外部策略决定。">
-<a href="diagrams/52.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/52.svg" alt="只读查询提供 S1 到 C1 的依赖路径和快照时间。Agent 只能请求为 S1 创建排查工单。运行程序独立检查授权和时效，并按事件与服务组成的键去重。检查失败时补查或停止；成功后记录工单号并回读确认。"></a>
+</div>
+<!-- 第 52 页 -->
+<div hidden data-title="Ontology、Agent 与 Harness 的分工" data-note="本体描述可用概念与关系，Agent 组织查询与建议，Harness 管理授权、执行和留痕。">
+<div class="lesson">
+<h3>怎样让银行助手交付可追溯的结果？</h3>
+<div class="blocks">
+<div><small>01</small><b>本体</b><p>定义报告范围、借款关系、合同标识和金额含义。</p></div>
+<div><small>02</small><b>Agent</b><p>列出纳入的法人和合同，标出重复或冲突的记录。</p></div>
+<div><small>03</small><b>Harness</b><p>核对数据版本和权限，拒绝越权写入，保存复核依据。</p></div>
+</div>
+<p class="take">下一步用一组虚构的银行数据，验证这套设计能否识别重复统计。</p>
+</div>
 <div class="credit">教学示意 · 参考 <a href="https://www.palantir.com/docs/foundry/action-types/overview/" target="_blank" rel="noopener">Palantir · Action Types ↗</a></div>
-<details><summary>读图说明</summary><p>只读查询提供 S1 到 C1 的依赖路径和快照时间。Agent 只能请求为 S1 创建排查工单。运行程序独立检查授权和时效，并按事件与服务组成的键去重。检查失败时补查或停止；成功后记录工单号并回读确认。</p></details></div>
-<div data-title="金融背景：为什么银行关心跨系统汇总？" data-note="2007 年开始的金融危机暴露了多家银行难以及时、准确汇总风险数据的问题。巴塞尔委员会于 2013 年发布 BCBS 239。这里用一个简化的余额核对任务说明数据治理难点。" data-index="11   /   BANKING 53   /   57 银行问“集团一共借了多少”，难点在哪里？ 虚构案例   /   甲银行 · 6 月 30 日 · 人民币万元 对象范围 只看法人 A？ 还是包括子公司 B？ 金额口径 未偿本金？ 还是授信额度？ 时间与来源 当天台账？ 还是昨日同步副本？ 本次问题：集团 G 的已核验成员，在报告日还有多少未偿本金？ 先固定范围、金额定义和报告日，再汇总。下面所有数字均为教学示例。">
+</div>
+<div hidden data-title="金融背景：为什么银行关心跨系统汇总？" data-note="2007 年开始的金融危机暴露了多家银行难以及时、准确汇总风险数据的问题。巴塞尔委员会于 2013 年发布 BCBS 239。这里用一个简化的余额核对任务说明数据治理难点。" data-index="11   /   BANKING 53   /   57 银行问“集团一共借了多少”，难点在哪里？ 虚构案例   /   甲银行 · 6 月 30 日 · 人民币万元 对象范围 只看法人 A？ 还是包括子公司 B？ 金额口径 未偿本金？ 还是授信额度？ 时间与来源 当天台账？ 还是昨日同步副本？ 本次问题：集团 G 的已核验成员，在报告日还有多少未偿本金？ 先固定范围、金额定义和报告日，再汇总。下面所有数字均为教学示例。">
 <a href="diagrams/53.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/53.svg" alt="本例为虚构业务练习。只算指定报告日、同币种、同一银行账上的未偿贷款本金。集团范围采用教学设定的已核验并表成员名单。该数字不含未用额度等项目，不能当成监管风险暴露。BCBS 239 没有要求使用某一种本体技术。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://www.bis.org/publ/bcbs239.htm" target="_blank" rel="noopener">巴塞尔委员会 · BCBS 239 ↗</a></div>
 <details><summary>读图说明</summary><p>本例为虚构业务练习。只算指定报告日、同币种、同一银行账上的未偿贷款本金。集团范围采用教学设定的已核验并表成员名单。该数字不含未用额度等项目，不能当成监管风险暴露。BCBS 239 没有要求使用某一种本体技术。</p></details></div>
-<div data-title="FIBO 与 LEI：把主体、角色和合同连起来" data-note="FIBO 提供金融业务概念和关系的共同语言。LEI 用于识别法律实体，GLEIF 二级数据可提供直接和最终会计并表母公司关系。两者的用途不同。" data-index="12   /   FINANCIAL ONTOLOGY 54   /   57 名字相似的两家公司，应该汇总到同一集团吗？ 集团 G 已核验报告范围 法人 A 主体标识 A 合同 L1 未偿本金 600 借款人 法人 B 主体标识 B 合同 L2 未偿本金 400 借款人 成员 单位：人民币万元 别把名称相似当作并表依据。主体匹配、集团归属、合同归属需要分别核实。">
+<div hidden data-title="FIBO 与 LEI：把主体、角色和合同连起来" data-note="FIBO 提供金融业务概念和关系的共同语言。LEI 用于识别法律实体，GLEIF 二级数据可提供直接和最终会计并表母公司关系。两者的用途不同。" data-index="12   /   FINANCIAL ONTOLOGY 54   /   57 名字相似的两家公司，应该汇总到同一集团吗？ 集团 G 已核验报告范围 法人 A 主体标识 A 合同 L1 未偿本金 600 借款人 法人 B 主体标识 B 合同 L2 未偿本金 400 借款人 成员 单位：人民币万元 别把名称相似当作并表依据。主体匹配、集团归属、合同归属需要分别核实。">
 <a href="diagrams/54.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/54.svg" alt="下图借鉴金融本体的建模方法，使用虚构标识和简化关系。集团 G 的报告名单已核验 A、B 两个成员。实务中应核对来源、有效期和报告例外。会计并表关系不能单独证明最终受益所有权，也不能直接替代某项监管分组规则。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://spec.edmcouncil.org/fibo/" target="_blank" rel="noopener">EDM Council · FIBO ↗</a> · <a target="_blank" rel="noopener" href="https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-who-owns-whom">GLEIF · LEI ↗</a></div>
 <details><summary>读图说明</summary><p>下图借鉴金融本体的建模方法，使用虚构标识和简化关系。集团 G 的报告名单已核验 A、B 两个成员。实务中应核对来源、有效期和报告例外。会计并表关系不能单独证明最终受益所有权，也不能直接替代某项监管分组规则。</p></details></div>
-<div data-title="交互核对：600、1,000、1,600，哪个数对？" data-note="本例每份合同只有一笔余额。L1 在报表里又出现了一次。相同金额不一定重复，需用合同标识、报告日和币种等键核对，再按来源规则取数。" data-index="13   /   RECONCILIATION 55   /   57 三行数据为何只有两笔贷款？ 贷款台账 A · L1 · 600 计入 600 报表副本 A · L1 · 600 重复，排除 贷款台账 B · L2 · 400 计入 400 集团余额 1,000 人民币万元 只看 A 得到 600；直接相加得到 1,600；按集团范围去重后得到 1,000 万元。">
+<div hidden data-title="交互核对：600、1,000、1,600，哪个数对？" data-note="本例每份合同只有一笔余额。L1 在报表里又出现了一次。相同金额不一定重复，需用合同标识、报告日和币种等键核对，再按来源规则取数。" data-index="13   /   RECONCILIATION 55   /   57 三行数据为何只有两笔贷款？ 贷款台账 A · L1 · 600 计入 600 报表副本 A · L1 · 600 重复，排除 贷款台账 B · L2 · 400 计入 400 集团余额 1,000 人民币万元 只看 A 得到 600；直接相加得到 1,600；按集团范围去重后得到 1,000 万元。">
 <a href="diagrams/55.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/55.svg" alt="对账顺序为先确定成员，再按合同、日期和币种核对重复记录。这里规定台账为权威来源，副本完全相同才可排除。如果同键金额冲突，应中止自动合计并复核。真实分笔提款场景还需加入借据等明细标识。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://www.bis.org/publ/bcbs239.htm" target="_blank" rel="noopener">巴塞尔委员会 · BCBS 239 ↗</a></div>
 <div class="reconcile"><b>动手核对 · 虚构数据</b>
@@ -130,18 +605,18 @@ article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-widt
 <label>报表副本 <select id="copyAmount"><option value="600">L1 · 600 万元</option><option value="620">L1 · 620 万元</option></select></label>
 <output id="balance" aria-live="polite"></output></div>
 <details><summary>读图说明</summary><p>对账顺序为先确定成员，再按合同、日期和币种核对重复记录。这里规定台账为权威来源，副本完全相同才可排除。如果同键金额冲突，应中止自动合计并复核。真实分笔提款场景还需加入借据等明细标识。</p></details></div>
-<div data-title="银行 Agent：给出数字，也交付证据" data-note="改变一个条件：台账是 600，副本是 620。这个差异可能源于同步时间或业务调整。本例设置了冲突即暂停的内部规则，不能静默选数。" data-index="14   /   AUDIT TRAIL 56   /   57 如果两张表里的 L1 相差 20 万元怎么办？ 台账 L1 600 万元 副本 L1 620 万元 同键金额冲突 差额 20 万元 暂停自动汇总 记录来源与快照 人工复核后重算 保留确认人与依据 复核 可审计的回答    哪些合同已纳入？哪些记录被排除？哪一项差异仍未解决？">
+<div hidden data-title="银行 Agent：给出数字，也交付证据" data-note="改变一个条件：台账是 600，副本是 620。这个差异可能源于同步时间或业务调整。本例设置了冲突即暂停的内部规则，不能静默选数。" data-index="14   /   AUDIT TRAIL 56   /   57 如果两张表里的 L1 相差 20 万元怎么办？ 台账 L1 600 万元 副本 L1 620 万元 同键金额冲突 差额 20 万元 暂停自动汇总 记录来源与快照 人工复核后重算 保留确认人与依据 复核 可审计的回答    哪些合同已纳入？哪些记录被排除？哪一项差异仍未解决？">
 <a href="diagrams/56.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/56.svg" alt="Agent 输出冲突合同和两份记录的来源。Harness 按权限限制写入，生成待复核工单。复核人员核查时点和明细，确认后再计算。可用 PROV-O 的实体、活动和责任主体思路记录数据从哪里来、经过什么处理、由谁确认。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://www.w3.org/TR/prov-o/" target="_blank" rel="noopener">W3C · PROV-O ↗</a></div>
 <details><summary>读图说明</summary><p>Agent 输出冲突合同和两份记录的来源。Harness 按权限限制写入，生成待复核工单。复核人员核查时点和明细，确认后再计算。可用 PROV-O 的实体、活动和责任主体思路记录数据从哪里来、经过什么处理、由谁确认。</p></details></div>
-<div data-title="未来展望：本体与大模型如何协作？" data-note="以下是工程展望与试点建议。模型可以提出概念映射，业务人员审核定义，系统用历史案例回放验证。最终能否推广，要看错误、成本与维护工作量。" data-index="15   /   OUTLOOK 57   /   57 如果明天银行换了字段名，系统还能算对吗？ 当前可做 可追溯的语义层 维护版本与来源 检查证据完整率 近期试点 AI 推荐映射 人工确认后回放 检查错误合并率 长期探索 跨机构语义协作 保留各自权限边界 评估兼容与维护成本 试点方法：用同一批已核对的贷款样本，对比人工流程与模型辅助流程。 最后一问    当模型、数据或口径变化时，你能否重现当时的答案并说明依据？">
+<div hidden data-title="未来展望：本体与大模型如何协作？" data-note="以下是工程展望与试点建议。模型可以提出概念映射，业务人员审核定义，系统用历史案例回放验证。最终能否推广，要看错误、成本与维护工作量。" data-index="15   /   OUTLOOK 57   /   57 如果明天银行换了字段名，系统还能算对吗？ 当前可做 可追溯的语义层 维护版本与来源 检查证据完整率 近期试点 AI 推荐映射 人工确认后回放 检查错误合并率 长期探索 跨机构语义协作 保留各自权限边界 评估兼容与维护成本 试点方法：用同一批已核对的贷款样本，对比人工流程与模型辅助流程。 最后一问    当模型、数据或口径变化时，你能否重现当时的答案并说明依据？">
 <a href="diagrams/57.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/57.svg" alt="第一步保留今天已经能做的版本管理和来源追踪。第二步在只读环境评估模型推荐的映射。未来可探索跨机构语义协作，但要解决口径差异、隐私、授权和版本兼容。若错误合并增加或证据缺失，应回退到已审核的规则。"></a>
 <div class="credit">作者展望 · 来源追踪参考 <a href="https://www.w3.org/TR/prov-o/" target="_blank" rel="noopener">W3C · PROV-O ↗</a></div>
 <details><summary>读图说明</summary><p>第一步保留今天已经能做的版本管理和来源追踪。第二步在只读环境评估模型推荐的映射。未来可探索跨机构语义协作，但要解决口径差异、隐私、授权和版本兼容。若错误合并增加或证据缺失，应回退到已审核的规则。</p></details></div>
 </div>
-<div class="row" id="tools"><button id="prev">← 上一页</button><b id="count"></b><a href="slides/01.webp" target="_blank" rel="noopener" id="full">放大 ↗</a><button id="next">下一页 →</button></div>
+<div class="row" id="tools"><button id="prev">← 上一页</button><b id="count"></b><a target="_blank" rel="noopener" id="full" hidden>放大 ↗</a><button id="next">下一页 →</button></div>
 <p id="caption" aria-live="polite"></p></section>
-<aside hidden id="toc" aria-label="课件目录"><div class="row"><b>目录 · 57 页</b><button type="button" id="tocClose">收起目录</button></div><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
+<aside hidden id="toc" aria-label="课件目录"><div class="row"><b>目录 · <span id="total">57</span> 页</b><button type="button" id="tocClose">收起目录</button></div><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
 </div>
 <article id="agent"><small>扩展 01　/　从模型到系统</small>
 <h2>模型会翻译，为什么还会发出昨天的早报？</h2>
@@ -182,271 +657,18 @@ article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-widt
 <details><summary>查看参考答案</summary><p>仅凭这个行为无法认定。读取历史 ID 就能去重。要证明做过强化学习，还需要有依据奖励优化策略的训练过程。</p></details>
 <label>3. 同题四次都得 0 分，组内相对优势能告诉模型选哪条吗？<textarea rows="2" placeholder="从方差和奖励设计出发"></textarea></label>
 <details><summary>查看参考答案</summary><p>不能。标准差为零，直接相除无定义。常见实现加入稳定项后，这一组相对优势都为零。可检查验证器、降低任务难度或为可核验的中间结果提供反馈。</p></details>
-<label>4. C1 告警，D1 和 D2 提供同一版本 V7。为什么不能直接把 S2 列为受影响服务？<textarea rows="3" placeholder="写出服务到集群的路径，并说明还缺什么证据"></textarea></label>
-<details><summary>查看参考答案</summary><p>已知 S2 → D2 → C2，没有观察到 S2 到 C1 的部署路径。版本相同无法证明共享集群。仍要确认路由快照是否完整、及时，并核对实际流量和服务健康度。</p></details>
-<label>5. 缺少 D3 的 runsOn 记录，为什么 OWL 推理和 SHACL 校验会给出不同结果？<textarea rows="3" placeholder="分别从事实是否已知、数据是否合格来回答"></textarea></label>
-<details><summary>查看参考答案</summary><p>开放世界下，缺少记录不代表没有运行集群。示例形状要求至少一个值，所以当前数据违反约束。应先补查部署清单。</p></details>
+<label>4. 同一法人签了两份贷款合同，应统计多少个借款主体和多少份合同？<textarea rows="3" placeholder="写出统计粒度和去重依据"></textarea></label>
+<details><summary>查看参考答案</summary><p>一个借款主体，两份合同。分别按已核验的法人标识和合同标识计数。</p></details>
+<label>5. 合同 L3 没有借款人记录，为什么 OWL 推理和 SHACL 校验会给出不同结果？<textarea rows="3" placeholder="区分事实是否已知与数据是否合格"></textarea></label>
+<details><summary>查看参考答案</summary><p>未记录借款人不能推出借款人不存在。若校验规则要求至少一位借款人，当前快照就不合格，应补查合同材料。</p></details>
 <label>6. 为什么“集团 G 贷款余额”能出现 600、1,000 和 1,600 三个数字？<textarea rows="3" placeholder="分别说明范围和重复记录"></textarea></label>
 <details><summary>查看参考答案</summary><p>600 万元只算 A。1,000 万元是已核验的集团成员 A 和 B 的合同本金合计。1,600 万元把 L1 的报表副本又算了一次。若副本变为 620 万元，应按示例流程暂停并复核。</p></details>
 <label>7. 模型建议把“集团客户”映射成“借款人”，你会怎样验证？<textarea rows="3" placeholder="至少给出一个反例和一个验收指标"></textarea></label>
 <details><summary>查看参考答案</summary><p>用同一集团的两个借款法人作为反例。若把集团与借款人合并，会丢失合同归属。对已核验样本回放，比较错误合并率、漏匹配率和证据完整率，再由业务人员决定是否采用。</p></details>
 </article>
-<footer>第 35–57 页为教学图解，包含示意架构、虚构的银行案例和作者展望。<br>原稿《LLM Post-Training 进化指南》按页转为图片，目录、导读与扩展为新增内容。原图点击可放大，键盘左右键可翻页。<br>
+<footer>前 34 页为依据原稿改写的 HTML 讲义，可点击各页原图对照。扩展页含教学架构图、虚构银行案例和作者展望。键盘左右键可翻页。<br>
 延伸阅读　<a href="https://arxiv.org/abs/2305.18290">DPO</a> · <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a> · <a href="https://arxiv.org/abs/2411.15124">Tülu 3</a> · <a href="https://www.anthropic.com/engineering/building-effective-agents">Agent 与工作流</a> · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">长任务 Harness</a> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Agent 评测</a> · <a href="/ai-infra/">返回打卡</a></footer></main>
-<script>
-// 导读与原图按同一页码关联，搜索时保留原始顺序。
-const pages=[
- [
-  "从预训练到推理模型",
-  "从预测下一个词元开始，追踪示范、偏好和验证信号如何改变模型的输出。"
- ],
- [
-  "模型生命周期",
-  "区分两笔计算成本。训练时付费更新权重，推理时付费生成、搜索和检查候选答案。"
- ],
- [
-  "数据到部署",
-  "沿着数据流看每一阶段产出什么。部署中收集的失败样本可以进入下一轮训练。"
- ],
- [
-  "创造智能的人",
-  "原稿中的人物资料截图。阅读时可按研究方向整理，人物职务和排名请另行核实。"
- ],
- [
-  "Transformer 与预测",
-  "交叉熵衡量模型给真实词元分配了多少概率。概率越低，这一步的损失越大。"
- ],
- [
-  "SFT 与探索",
-  "监督微调以示范为目标。在线强化学习让模型先采样，再根据结果调整生成策略。"
- ],
- [
-  "示范的边界",
-  "换一种题型再测，才能区分模型学到了可迁移的方法，还是只记住了答案格式。"
- ],
- [
-  "从 MDP 到词元",
-  "把上下文看成状态，把生成下一个词元看成动作。多轮任务中，工具的返回值也会进入下一状态。"
- ],
- [
-  "策略梯度与 REINFORCE",
-  "奖励不必可微。用采样回报给动作的对数概率梯度加权，就能估计策略梯度。"
- ],
- [
-  "训练的四个难点",
-  "稀疏奖励、打分噪声、长序列和算力开销，分别影响反馈密度、可靠性、信用分配与成本。"
- ],
- [
-  "PPO 的四个角色",
-  "典型 RLHF 实现里，策略负责生成，价值模型估计回报，奖励模型打分，参考策略约束偏移。"
- ],
- [
-  "RLHF 与 RLVR",
-  "人类偏好适合评价表达，程序适合核对可测试结果。两类信号可以组合，验证器也会漏检。"
- ],
- [
-  "训练信号的组合",
-  "基础模型、示范和探索各有作用。图中的加法是概念示意，不能据此估算效果。"
- ],
- [
-  "DPO 与偏好对",
-  "对同一问题给出优选和落选答案，直接优化相对参考策略的偏好差距，无需单独拟合奖励模型。"
- ],
- [
-  "DeepSeekMath 与 GRPO",
-  "同题多次采样，用组内奖励形成比较基准。留意冷启动数据如何影响探索起点。"
- ],
- [
-  "算法对照表",
-  "选型先问能否在线采样、是否有偏好对、是否负担得起价值模型，再比较具体实现。"
- ],
- [
-  "同一道乘法题",
-  "25 × 4 等于 100。比较“示范 100”“偏好 100 胜过 10”和“采样后判分”三种反馈。"
- ],
- [
-  "训练资源与稳定性",
-  "图中高低是定性比较。实际显存还取决于序列长度、并发数、精度和模型是否共享。"
- ],
- [
-  "旧策略与参考策略",
-  "旧策略记录采样时的行为概率，参考策略用于衡量偏移。二者用途不同，即使初始权重相同。"
- ],
- [
-  "奖励模型与验证器",
-  "译文是否自然可以请人评分，链接是否来自原始列表则可以交给程序逐条比对。"
- ],
- [
-  "奖励、回报与优势",
-  "奖励是一步的反馈，回报聚合后续奖励，优势衡量某动作比基准好多少。得 80 分也可能是负优势。"
- ],
- [
-  "PPO 与 GRPO 的优势估计",
-  "PPO 常用价值估计和 GAE。GRPO 比较同题候选，组内全对或全错时缺少相对信号。"
- ],
- [
-  "策略损失与价值损失",
-  "策略目标控制哪些动作更可能出现，价值目标训练回报预测。裁剪并不能保证每一步都稳定。"
- ],
- [
-  "反向传播与聚合",
-  "先确认哪些词元参与损失。按词元平均和按序列平均对长答案的权重不同。"
- ],
- [
-  "训练指标诊断",
-  "把奖励、KL、熵、梯度范数、生成长度和独立验证结果放在一起读。单个阈值不能跨实验照搬。"
- ],
- [
-  "能力演进回顾",
-  "回看从续写到指令遵循、偏好对齐和可验证推理的变化。实际训练流程允许反复迭代。"
- ],
- [
-  "算法选择树",
-  "有优质示范可先做 SFT，有偏好对可试 DPO，有可靠验证器和采样预算再评估在线 RL。"
- ],
- [
-  "五个研究问题",
-  "如何找到更可靠的奖励？怎样把最终成败归因到中间动作？带着这两个问题进入多轮任务。"
- ],
- [
-  "推理与可验证奖励",
-  "数学题可以核对答案，程序可以运行测试。验证通过只说明满足了这些检查条件。"
- ],
- [
-  "过程与结果监督",
-  "结果监督看最终答案，过程监督看中间步骤。输出的推理文字并不完整呈现模型内部计算。"
- ],
- [
-  "GRPO 并行采样",
-  "同一提示生成多个候选并行验证。省去独立价值模型仍需支付采样成本，显存节省比例依实现而变。"
- ],
- [
-  "推理时计算",
-  "增加候选数或搜索深度需要更长时间。比较方法时应同时报告成功率、耗时和费用。"
- ],
- [
-  "Tülu 3 与蒸馏",
-  "分开读两条线。Tülu 3 展示 SFT、DPO 和 RLVR 的组合，多教师蒸馏是另一种可选设计。"
- ],
- [
-  "从工具调用到智能体",
-  "当输出变成对外部环境的操作，评估就要检查任务结果、权限、恢复能力和总成本。翻至第 35 页进入 Agent 与 Harness 架构图解。"
- ]
-];
-const el=id=>document.getElementById(id), num=n=>String(n).padStart(2,'0');
-// 图片与原生 HTML 共用页码、搜索、键盘导航及分享链接。
-const originals=pages.length, extra=Array.from(el('native').children);
-extra.forEach(card=>pages.push([card.dataset.title,card.dataset.note,card.dataset.index+card.textContent]));
-
-let page=1;
-function menu(){
- if(el('toc').hidden)return;
- const q=el('find').value.trim().toLowerCase(), list=el('list');
- list.replaceChildren();
- pages.forEach(([title,note,body=""],i)=>{
-  if(!(num(i+1)+title+note+body).toLowerCase().includes(q))return;
-  const b=document.createElement('button'),s=document.createElement('span');
-  s.textContent=num(i+1);b.append(s,title);
-  b.onclick=()=>{
-   show(i+1);
-   if(window.matchMedia('(max-width:800px)').matches)setDirectory(false);
-   el('reader').scrollIntoView();
-  };
-  list.append(b);if(i+1===page)b.setAttribute('aria-current','page');
- });
- if(!list.children.length)list.textContent='未匹配到导读，试试其他关键词。';
- const current=list.querySelector('[aria-current]');
- if(current)list.scrollTop+=current.getBoundingClientRect().top-list.getBoundingClientRect().top-64;
-}
-// 分享链接携带页码，翻页只请求当前图片。
-function show(n,update=true){
- page=Math.min(pages.length,Math.max(n,1));
- const [title,note]=pages[page-1];
- el('title').textContent=title;el('caption').textContent=note;
- el('part').textContent=page<=8?'01 / 模型基础':page<=18?'02 / 算法对照':page<=25?'03 / 训练工程':page<=originals?'04 / 推理与前沿':page<=42?'05 / AGENT 与 HARNESS　·　架构图解':page<=46?'06 / ONTOLOGY　·　起源与演进':page<=52?'06 / ONTOLOGY　·　建模与应用':page<=56?'06 / ONTOLOGY　·　金融案例':'06 / ONTOLOGY　·　未来展望';
- const html=page>originals;
- el('native').hidden=!html;
- el('zoom').hidden=html;
- if(html)el('full').href='diagrams/'+page+'.svg';
- extra.forEach((card,i)=>card.hidden=page!==originals+i+1);
- if(!html){
- el('slide').alt=title+' · '+note;
- el('slide').src=el('zoom').href=el('full').href='slides/'+num(page)+'.webp';
- }
- el('count').textContent=num(page)+' / '+pages.length;
- el('prev').disabled=page===1;el('next').disabled=page===pages.length;
- if(update)history.replaceState(null,'','?p='+page+'#reader');
- menu();
-}
-// 展开后重新定位当前页。收起时保留本次搜索，刷新页面则恢复收起状态。
-function setDirectory(open){
- const toggle=el('tocToggle');
- el('toc').hidden=!open;
- el('reader').classList.toggle('compact',!open);
- toggle.setAttribute('aria-expanded',String(open));
- toggle.textContent=open?'收起目录':'展开目录';
- if(open){
-  menu();
-  if(window.matchMedia('(max-width:800px)').matches)el('reader').scrollIntoView();
-  el('find').focus({preventScroll:true});
- }else toggle.focus({preventScroll:true});
-}
-el('tocToggle').onclick=()=>setDirectory(el('toc').hidden);
-el('tocClose').onclick=()=>setDirectory(false);
-el('reader').addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!el('toc').hidden)setDirectory(false);
-});
-el('find').oninput=menu;
-el('prev').onclick=()=>show(page-1);el('next').onclick=()=>show(page+1);
-document.addEventListener('keydown',e=>{
- if(e.target.matches('input,textarea,select')||e.altKey||e.metaKey||el('reader').getBoundingClientRect().bottom<100)return;
- if(e.key==='ArrowLeft')show(page-1);
- if(e.key==='ArrowRight')show(page+1);
-});
-show(parseInt(new URLSearchParams(location.search).get('p'))||1,false);
-// 练习区的选择仅触发本地反馈，不触发真实发布。
-const reasons=[
- '会误发。昨日缓存不符合当日抓取要求，译文再准确也不能补救。',
- '正确。只重试失败来源，检查新数据的日期、译文和链接，通过后发布。',
- '可以避免误发，但错过了一次可恢复的交付机会。预算用尽仍失败时再停止。'
-];
-Array.from(el('choices').children).forEach((button,i)=>{
- button.onclick=()=>{el('feedback').textContent=reasons[i]};
-});
-// 教学口径限定为同一报告日、同币种、每份合同一条余额。冲突时不输出确认值。
-function reconcile(){
- const group=el('scope').value==='group', copy=Number(el('copyAmount').value);
- const principal=600+(group?400:0);
- const raw=(principal+copy).toLocaleString('en-US');
- el('balance').textContent='直接相加 '+raw+' 万元。'+(copy!==600?
-  'L1 同键金额相差 '+Math.abs(copy-600)+' 万元，暂停汇总，核对来源和时点。':
-  '排除 L1 副本，'+(group?'集团 G 为 600 + 400 = 1,000 万元。':'法人 A 为 600 万元。'));
-}
-el('scope').onchange=el('copyAmount').onchange=reconcile;
-reconcile();
-// 在示例数据中按部署标识连接路由和集群，不访问真实基础设施。
-const routes=[['S1','D1'],['S1','D2'],['S2','D2']];
-const runsOn={D1:'C1',D2:'C2'};
-el('cluster').onchange=()=>{
- const cluster=el('cluster').value;
- el('paths').textContent=routes.filter(([,d])=>runsOn[d]===cluster)
-   .map(([s,d])=>[s,d,cluster].join(' → ')).join('\n');
-};
-// 模拟验收和重试，不调用外部接口。
-el('simulate').onclick=()=>{
- const n=el('scenario').selectedIndex, again=el('retry').checked;
- let log=['两源抓取成功 → 日期、译文、链接检查通过','HN 超时','发现空译文','链接与来源不符，立即拦截'][n];
- if(again&&n===1)log+=' → 重试抓取成功，复核通过';
- if(again&&n===2)log+=' → 重译后仍为空';
- el('result').textContent=log+((n===0||n===1&&again)?' → 发布今日版。':' → 停止发布，保留上次版本。');
-};
-// 自测记录与打卡进度使用不同的存储键。
-document.querySelectorAll('textarea').forEach((box,i)=>{
- const key='post-training-v1-'+i;
- function warn(){el('saved').textContent='本机存储不可用，请自行复制答案。'}
- try{box.value=localStorage.getItem(key)||''}catch{warn()}
- box.oninput=()=>{try{localStorage.setItem(key,box.value)}catch{warn()}};
-});
-</script></html>
+<script src="reader.js"></script>
+</html>
 
 

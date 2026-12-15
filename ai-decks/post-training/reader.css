@@ -1,0 +1,40 @@
+
+/* 阅读器和实操区共用配色，窄屏下目录放到图后。 */
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#172541;font:16px/1.75 system-ui,sans-serif}main,nav{width:min(1190px,94%);margin:auto}
+a{color:#424ac1;text-decoration:none}a:hover{text-decoration:underline}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{padding:16px 0;font-size:14px}nav b{font-size:18px}nav a:first-child{margin-right:auto}
+header{background:#122345;color:white;padding:30px 4%;border-radius:22px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:-50px;top:-40px;width:370px;height:270px;background:repeating-radial-gradient(ellipse at center,transparent 0 10px,#89ebda4a 11px 12px);transform:rotate(-28deg);mask-image:linear-gradient(90deg,transparent,#000)}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,44px);line-height:1.3;letter-spacing:-.03em}header p{color:#d3defb;margin:0;position:relative;z-index:1}small{font:bold 12px/2 monospace;letter-spacing:.12em;color:#4b52c2}header small{color:#82efd4}
+section,aside,article{background:white;border:1px solid #dfe5f0;border-radius:18px;padding:clamp(15px,2vw,26px);min-width:0}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:16px;margin:18px 0}img{width:100%;display:block;border-radius:9px;cursor:zoom-in;height:auto;background:#eee}
+button,input,textarea,select{font:inherit;color:inherit;padding:7px 12px;border:1px solid #ccd5e5;border-radius:10px;background:white;max-width:100%}button,select,summary{cursor:pointer}button:hover,button[aria-current]{background:#edefff;color:#383cb0}button:disabled{opacity:.4;cursor:default}input,textarea{width:100%}textarea{display:block;margin:12px 0}#next,.run{background:#464bc3;color:white}#tools{margin-top:16px;font-size:14px}#caption{margin:10px 0 0;color:#465775}
+aside{display:flex;flex-direction:column;gap:10px}#list{height:0;flex:1;overflow:auto}#list button{display:block;text-align:left;width:100%;border:0;font-size:14px;padding:9px}#list span{color:#666fac;font:13px monospace;margin-right:9px}
+article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-width:880px}h2{font-size:clamp(21px,3vw,30px);line-height:1.4}h3{margin-top:22px}section h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.grid div,blockquote,details{background:#f1f4ff;padding:16px;border-radius:12px}.grid b{display:block;color:#3943ad}blockquote{margin:14px 0;background:#e4f8f3;color:#14584f}details{margin:10px 0}summary{font-weight:bold}details p{margin:10px 0 0}footer{padding:10px 0 45px;color:#586580;font-size:14px}svg{display:block;width:min(100%,740px);margin:20px auto}li{margin-bottom:6px}
+@media(max-width:800px){.reader,.grid{grid-template-columns:1fr}#list{flex:none;height:180px}header:after{opacity:.28}nav{font-size:13px}nav b{font-size:14px}button{padding:7px}#tools{gap:5px}header{padding:22px}article{font-size:15px}}
+/* 扩展页使用可选取的原生文字，移动端改为纵向阅读。 */
+[hidden]{display:none!important}
+/* SVG 可独立打开，读图说明使用原生 HTML，方便手机阅读。 */
+#native .credit{font-size:14px;color:#546681;margin-top:10px;overflow-wrap:anywhere}
+#native details{padding:8px 14px;font-size:15px}
+#native details p{line-height:1.8}
+#choices{display:flex;flex-wrap:wrap;gap:10px}
+#feedback{display:block;margin:12px 0;color:#215f5e}
+/* 首次打开时目录不占宽度。手机上把展开的目录放在当前页上方。 */
+.reader.compact{grid-template-columns:minmax(0,1fr)}
+.readerTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#tocToggle,#tocClose{white-space:nowrap;font-size:14px;padding:5px 12px;color:#4148b5;background:#f1f4ff}
+#tocClose{display:none}
+@media(max-width:800px){#toc{grid-row:1}#tocClose{display:block}.readerTop small{letter-spacing:.04em}}
+.reconcile{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f1f4ff;border-radius:12px;padding:12px;margin-top:12px;font-size:14px}.reconcile output{width:100%;font-weight:600;color:#214678}
+
+/* 讲义卡片采用原生文字。窄屏下三个概念纵向排列。 */
+.lesson{padding:clamp(18px,4vw,52px);border-radius:16px;background:linear-gradient(130deg,#102341,#19385d);color:#e0eaf8}
+.lesson h3{font-size:clamp(22px,2.5vw,34px);line-height:1.4;margin:0 0 24px;color:white}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.blocks div{border-top:3px solid #8aaefa;padding:16px;background:#ffffff0b}
+.blocks div:nth-child(2){border-color:#cab1ff}.blocks div:last-child{border-color:#74e8cc}
+.blocks small{color:#89ead9}.blocks b{display:block;color:#fff;font-size:20px;margin:3px 0 8px}
+.blocks p{font-size:clamp(16px,1.4vw,19px);margin:0}
+.lesson .take{margin:24px 0 0;color:#90f3da;font-size:18px;font-weight:600}
+.source{display:inline-block;margin-top:10px;font-size:14px}
+#native pre{overflow:auto;font-size:15px}#native{overflow-wrap:anywhere}
+@media(max-width:760px){.blocks{grid-template-columns:1fr;gap:10px}.blocks div{padding:10px 14px}.blocks small{float:right}.blocks b{font-size:18px}.lesson h3{margin-bottom:14px}.lesson .take{font-size:16px;margin-top:14px}}

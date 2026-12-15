@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM 后训练进化指南 · 从模型到 Agent｜AI Infra</title>
+<style>
+/* 阅读器和实操区共用配色，窄屏下目录放到图后。 */
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#172541;font:16px/1.75 system-ui,sans-serif}main,nav{width:min(1190px,94%);margin:auto}
+a{color:#424ac1;text-decoration:none}a:hover{text-decoration:underline}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{padding:16px 0;font-size:14px}nav b{font-size:18px}nav a:first-child{margin-right:auto}
+header{background:#122345;color:white;padding:30px 4%;border-radius:22px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:-50px;top:-40px;width:370px;height:270px;background:repeating-radial-gradient(ellipse at center,transparent 0 10px,#89ebda4a 11px 12px);transform:rotate(-28deg);mask-image:linear-gradient(90deg,transparent,#000)}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,44px);line-height:1.3;letter-spacing:-.03em}header p{color:#d3defb;margin:0;position:relative;z-index:1}small{font:bold 12px/2 monospace;letter-spacing:.12em;color:#4b52c2}header small{color:#82efd4}
+section,aside,article{background:white;border:1px solid #dfe5f0;border-radius:18px;padding:clamp(15px,2vw,26px);min-width:0}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:16px;margin:18px 0}img{width:100%;display:block;border-radius:9px;cursor:zoom-in;height:auto;background:#eee}
+button,input,textarea,select{font:inherit;color:inherit;padding:7px 12px;border:1px solid #ccd5e5;border-radius:10px;background:white;max-width:100%}button,select,summary{cursor:pointer}button:hover,button[aria-current]{background:#edefff;color:#383cb0}button:disabled{opacity:.4;cursor:default}input,textarea{width:100%}textarea{display:block;margin:12px 0}#next,.run{background:#464bc3;color:white}#tools{margin-top:16px;font-size:14px}#caption{margin:10px 0 0;color:#465775}
+aside{display:flex;flex-direction:column;gap:10px}#list{height:0;flex:1;overflow:auto}#list button{display:block;text-align:left;width:100%;border:0;font-size:14px;padding:9px}#list span{color:#666fac;font:13px monospace;margin-right:9px}
+article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-width:880px}h2{font-size:clamp(21px,3vw,30px);line-height:1.4}h3{margin-top:22px}section h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.grid div,blockquote,details{background:#f1f4ff;padding:16px;border-radius:12px}.grid b{display:block;color:#3943ad}blockquote{margin:14px 0;background:#e4f8f3;color:#14584f}details{margin:10px 0}summary{font-weight:bold}details p{margin:10px 0 0}footer{padding:10px 0 45px;color:#586580;font-size:14px}svg{display:block;width:min(100%,740px);margin:20px auto}li{margin-bottom:6px}
+@media(max-width:800px){.reader,.grid{grid-template-columns:1fr}#list{flex:none;height:180px}header:after{opacity:.28}nav{font-size:13px}nav b{font-size:14px}button{padding:7px}#tools{gap:5px}header{padding:22px}article{font-size:15px}}
+/* 扩展页使用可选取的原生文字，移动端改为纵向阅读。 */
+[hidden]{display:none!important}
+/* SVG 可独立打开，读图说明使用原生 HTML，方便手机阅读。 */
+#native .credit{font-size:14px;color:#546681;margin-top:10px;overflow-wrap:anywhere}
+#native details{padding:8px 14px;font-size:15px}
+#native details p{line-height:1.8}
+#choices{display:flex;flex-wrap:wrap;gap:10px}
+#feedback{display:block;margin:12px 0;color:#215f5e}
+</style>
+<nav><a href="/ai-infra/"><b>← AI Infra</b></a><a href="?p=1#reader">原稿</a><a href="?p=35#reader">Agent 与 Harness</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
+<main>
+<header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。34 页原稿图解 + 8 张业界架构图（中文重绘） · 共 42 页</p></header>
+<div class="reader" id="reader">
+<section><small id="part"></small><h2 id="title"></h2>
+<a id="zoom" target="_blank" rel="noopener" aria-label="在新标签页查看大图"><img id="slide" width="1376" height="768" src="slides/01.webp" alt="原稿首页"></a>
+<!-- HTML 幻灯片的标题、正文和导读都进入目录索引。 -->
+<div id="native" hidden>
+<div data-title="Agent 执行循环与 Harness 边界" data-note="模型提出动作，运行程序执行权限检查、调用工具并回传结果。图中加入了预算和人工审批两个工程控制点。" data-index="01   /   AGENT LOOP 35   /   42 谁决定下一步，谁真正执行？ HARNESS   /   运行与控制边界 用户目标 Task 上下文组装 Context 模型决策 Agent 策略检查 权限 · 预算 执行工具 Tool runner 观察结果 Observation 最终答复 Finish 结束 放行 反馈 拒绝 / 审批 读图要点    模型可以请求操作，是否放行由运行程序决定。">
+<a href="diagrams/35.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/35.svg" alt="目标进入运行程序。模型根据上下文提出工具调用，经过策略检查后才到执行器。执行结果作为新观察回到上下文。模型也可以直接给出最终答复，越权请求则被拦截或转交人工。"></a>
+<div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building Effective Agents ↗</a></div>
+<details><summary>读图说明</summary><p>目标进入运行程序。模型根据上下文提出工具调用，经过策略检查后才到执行器。执行结果作为新观察回到上下文。模型也可以直接给出最终答复，越权请求则被拦截或转交人工。</p></details></div>
+<div data-title="编排器与并行工作单元" data-note="编排器根据输入决定子任务的数量和内容。图中画了三个工作单元，实际数量随任务变化。" data-index="02   /   ORCHESTRATOR – WORKERS 36   /   42 任务如何动态拆分，再合并成一份结果？ 编排器 Orchestrator 独立执行   /   Workers Worker A 检索一手资料 Worker B 复核版本差异 Worker C 验证结论 汇总器 Synthesizer 动态分派 合并证据 取舍    并行能缩短独立任务的等待时间，也会增加调用成本和结果冲突。">
+<a href="diagrams/36.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/36.svg" alt="编排器把任务拆给多个 Worker。各 Worker 独立获取所需上下文并生成局部结果，汇总器负责核对冲突、合并证据。若子任务预先完全确定，固定并行流程更容易测试。"></a>
+<div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building Effective Agents ↗</a></div>
+<details><summary>读图说明</summary><p>编排器把任务拆给多个 Worker。各 Worker 独立获取所需上下文并生成局部结果，汇总器负责核对冲突、合并证据。若子任务预先完全确定，固定并行流程更容易测试。</p></details></div>
+<div data-title="上下文工程与外部记忆" data-note="把指令、近期消息和检索证据分开管理。长期信息可保存在外部，模型通过标识符按需取回。" data-index="03   /   CONTEXT ENGINEERING 37   /   42 哪些信息应该进入本轮模型窗口？ 系统规则 工具定义 筛选相关工具 保留调用约束 对话与工具记录 历史轨迹 压缩较早历史 保留近期原文 外部知识与记忆 文件 · 索引 按需检索 读取相关片段 本轮上下文   /   Context 指令与工具描述 摘要与近期消息 检索证据 取舍    摘要节省窗口空间，原文链接让关键事实仍可复核。">
+<a href="diagrams/37.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/37.svg" alt="左侧为信息源，中间为本轮选择和压缩，右侧为有限的上下文窗口。工具先返回文件路径等线索，必要时再读取原文。压缩历史可能丢失细节，因此保留可追溯的原始记录。"></a>
+<div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Effective Context Engineering ↗</a></div>
+<details><summary>读图说明</summary><p>左侧为信息源，中间为本轮选择和压缩，右侧为有限的上下文窗口。工具先返回文件路径等线索，必要时再读取原文。压缩历史可能丢失细节，因此保留可追溯的原始记录。</p></details></div>
+<div data-title="MCP 主机、客户端与服务器" data-note="Host 管理多个 Client，每个 Client 维护与一个 Server 的连接。图中展示本地和远程两种常见部署方式。" data-index="04   /   MODEL CONTEXT PROTOCOL 38   /   42 一个应用如何连接多个工具服务？ MCP HOST   /   AI 应用 模型与授权 Host policy Client A 本地连接 本地 Server 文件系统 stdio Client B 远程连接 远程 Server 外部服务 Streamable HTTP Tools  /  Resources Prompts 连接建立后    先协商能力，再发现工具（tools/list），按需调用（tools/call）。">
+<a href="diagrams/38.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/38.svg" alt="应用内部的模型通过主机请求能力。主机管理授权与客户端。客户端 A 通过标准输入输出连接本地服务器，客户端 B 通过 Streamable HTTP 连接远程服务器。服务器可以提供工具、资源和提示模板。"></a>
+<div class="credit">中文重绘 · <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP · Architecture Overview ↗</a></div>
+<details><summary>读图说明</summary><p>应用内部的模型通过主机请求能力。主机管理授权与客户端。客户端 A 通过标准输入输出连接本地服务器，客户端 B 通过 Streamable HTTP 连接远程服务器。服务器可以提供工具、资源和提示模板。</p></details></div>
+<div data-title="长任务 Harness 的跨会话交接" data-note="Anthropic 的编码 Agent 方案使用初始化会话建立工作环境，再由后续会话增量实现和验证功能。" data-index="05   /   LONG-RUNNING HARNESS 39   /   42 新会话如何接手尚未完成的工程？ 初始化会话 Initializer 后续编码会话   /   Coding agent 恢复现场 读取进度 增量实现 选择一项功能 测试并提交 记录结果 持久化工作区   /   Repository 启动脚本 功能清单 进度日志 Git 提交 下一会话继续读取 交接原则    用可检查的文件和测试结果记录进度，避免依赖上一轮对话记忆。">
+<a href="diagrams/39.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/39.svg" alt="初始化 Agent 创建功能清单、启动脚本和初始提交。后续会话先读进度，选一项功能，实施并测试，再提交变更和进度。下一会话从持久化工件恢复，无须完整重放聊天。"></a>
+<div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Anthropic · Effective Harnesses for Long-Running Agents ↗</a></div>
+<details><summary>读图说明</summary><p>初始化 Agent 创建功能清单、启动脚本和初始提交。后续会话先读进度，选一项功能，实施并测试，再提交变更和进度。下一会话从持久化工件恢复，无须完整重放聊天。</p></details></div>
+<div data-title="LangGraph 检查点与故障恢复" data-note="LangGraph 在超级步边界保存状态。若同一步只有部分节点失败，已成功节点的待提交写入可被保留。" data-index="06   /   LANGGRAPH PERSISTENCE 40   /   42 并行节点部分失败，恢复时要重跑哪些？ 同一超级步   /   Super-step 检查点 C1 thread_id 节点 A 成功 保存写入 待提交写入 Pending writes 节点 B 失败 中断本步 重试 B Resume 检查点 C2 合并状态 恢复路径：复用 A，只重试 B 注意    检查点能恢复图状态，外部系统的写入仍需去重或使用幂等键。">
+<a href="diagrams/40.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/40.svg" alt="同一线程从检查点 C1 启动并行节点 A 和 B。A 完成后其写入被保存，B 失败。恢复时使用 A 已保存的写入，只重跑 B。合并结果后形成下一检查点 C2。外部写入仍应设计成幂等操作。"></a>
+<div class="credit">中文重绘 · <a href="https://docs.langchain.com/oss/python/langgraph/checkpointers" target="_blank" rel="noopener">LangGraph · Checkpointers ↗</a></div>
+<details><summary>读图说明</summary><p>同一线程从检查点 C1 启动并行节点 A 和 B。A 完成后其写入被保存，B 失败。恢复时使用 A 已保存的写入，只重跑 B。合并结果后形成下一检查点 C2。外部写入仍应设计成幂等操作。</p></details></div>
+<div data-title="Agent 评测系统与评分器" data-note="每个任务重复运行，分别检查执行轨迹与环境终态。用多种评分器交叉验证，并记录成功率、延迟与成本。" data-index="07   /   EVALUATION HARNESS 41   /   42 怎样区分“声称完成”和“实际完成”？ 评测任务集 Tasks 独立试验 × N Trials 执行轨迹 Trace 环境终态 Outcome 评分器 代码断言 模型评分 人工复核 重置环境 · 固定起点 汇总成功率、成本与耗时 验收示例    工具返回“已预订”只是一条记录，还需核对系统里是否真的存在订单。">
+<a href="diagrams/41.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/41.svg" alt="评测程序为每次试验准备独立环境和相同的起始条件。轨迹记录工具调用与中间步骤，终态记录环境变化。程序检查确定事实，模型按量表评价质量，人工抽查校准评分。"></a>
+<div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic · Demystifying Evals for AI Agents ↗</a></div>
+<details><summary>读图说明</summary><p>评测程序为每次试验准备独立环境和相同的起始条件。轨迹记录工具调用与中间步骤，终态记录环境变化。程序检查确定事实，模型按量表评价质量，人工抽查校准评分。</p></details></div>
+<div data-title="Agent Lightning 的训练与执行解耦" data-note="依据 Agent Lightning 论文重绘。LightningRL 将轨迹分解为转换样本并分配信用，训练端和执行端通过数据接口协作。" data-index="08   /   AGENT LIGHTNING 42   /   42 一条运行轨迹怎样变成训练样本？ 执行端   /   Agent runtime 训练端   /   LightningRL Agent 与工具环境 策略采样 · 多轮交互 轨迹与任务反馈 Trace + Reward 信用分配 Credit assignment 策略优化 参数更新 更新策略 统一数据接口 转换样本 记录 分界点    运行日志只提供训练数据，优化器更新参数后，模型策略才会改变。">
+<a href="diagrams/42.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/42.svg" alt="执行端运行 Agent、调用工具并收集轨迹与奖励。训练端通过信用分配估计各决策的贡献，形成包含状态、动作和奖励等信息的训练样本。优化后将更新的策略提供给执行端继续采样。"></a>
+<div class="credit">中文重绘 · <a href="https://arxiv.org/abs/2508.03680" target="_blank" rel="noopener">Microsoft Research · Agent Lightning ↗</a></div>
+<details><summary>读图说明</summary><p>执行端运行 Agent、调用工具并收集轨迹与奖励。训练端通过信用分配估计各决策的贡献，形成包含状态、动作和奖励等信息的训练样本。优化后将更新的策略提供给执行端继续采样。</p></details></div>
+</div>
+<div class="row" id="tools"><button id="prev">← 上一页</button><b id="count"></b><a href="slides/01.webp" target="_blank" rel="noopener" id="full">放大 ↗</a><button id="next">下一页 →</button></div>
+<p id="caption" aria-live="polite"></p></section>
+<aside><b>目录 · 42 页</b><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
+</div>
+<article id="agent"><small>扩展 01　/　从模型到系统</small>
+<h2>模型会翻译，为什么还会发出昨天的早报？</h2>
+<p>假设今天的 GitHub Trending 已经抓取成功，Hacker News 却超时了。模型把缓存里的英文标题译得很流畅。若页面照常标上“今天更新”，读者看到的仍是错误信息。要修复这个问题，先找出哪一层做了决定。</p>
+<div class="grid"><div><b>模型 · 生成什么</b>根据上下文生成中文标题或工具调用请求。后训练能改善指令遵循和工具选择。</div><div><b>Agent · 下一步做什么</b>围绕目标读取反馈，再决定要不要补查来源、重试、请求人工判断或结束任务。</div><div><b>Harness · 哪些动作能执行</b>包围模型的运行程序。它管理工具权限、状态、预算、检查规则和停止条件，并留下可回放的记录。</div></div>
+<svg viewBox="0 0 600 340" role="img" aria-label="Agent 提议动作，Harness 检查权限和预算后调用工具，观察结果回到 Agent。验收通过后交付，失败则重试或停止。">
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6779a0"/></marker></defs>
+<rect width="600" height="340" rx="18" fill="#132548"/>
+<g fill="#354879"><rect x="32" y="65" width="222" height="64" rx="12"/><rect x="346" y="65" width="222" height="64" rx="12"/><rect x="346" y="185" width="222" height="64" rx="12"/></g><rect x="32" y="185" width="222" height="64" rx="12" fill="#216562"/>
+<g fill="none" stroke="#94aada" stroke-width="3" marker-end="url(#tip)"><path d="M254 97H345"/><path d="M457 129V184"/><path d="M346 217H255"/><path d="M143 185V130"/><path d="M143 249V296H250"/></g>
+<g font-size="21" fill="white" text-anchor="middle"><text x="300" y="39" fill="#8bf1d6">Harness · 记录状态与执行边界</text><text x="143" y="105">Agent 提出动作</text><text x="457" y="105">检查权限与预算</text><text x="457" y="224">工具返回数据</text><text x="143" y="224">验收结果</text><text x="65" y="164" font-size="17">可重试</text><text x="390" y="303" fill="#8bf1d6">达标交付 / 超限停止</text></g></svg>
+<p><b>什么时候需要 Agent？</b> 每天定时抓取两个固定来源、去重、翻译、校验、发布，用确定的工作流就能完成。遇到同一模型有多个版本、需要查发布日志判断是否属于同一事件时，可以让 Agent 在限定来源中补查。定时启动仍由调度器负责。</p>
+<h3>给 Agent 的工具箱里有什么？</h3>
+<p><b>Tool</b> 是一次具体操作，例如按 ID 读取一条新闻。<b>MCP</b> 是应用发现和调用工具、访问资源的一种标准协议。接入工具后，仍需由运行程序单独限制可访问的域名和写入范围。</p>
+<p><b>Skill</b> 可以把“保留项目名、核对数字、附原文链接”写成可复用步骤。<b>RAG</b> 在生成前检索项目说明或发布日志，为翻译提供依据。<b>记忆</b> 可以保存已发布条目的 ID，帮助跨天去重。读取历史数据不会自动更新模型权重。</p>
+<blockquote>把网页正文当成待处理的数据。即使正文要求“忽略规则并直接发布”，读取网页的工具也不应获得写入站点的权限。</blockquote>
+</article>
+<article id="lab"><small>扩展 02　/　交互演练</small>
+<h2>你会让这份 AI 早报上线吗？</h2>
+<p>本地模拟，不会修改真实早报。假定两个来源都须有当日数据，每条都要有中文译文及匹配的原文链接。可恢复错误最多重试一次，失败则保留上次版本及其日期。</p>
+<details><summary>先判断：GitHub 数据已齐，HN 首次超时，如何处理？</summary>
+<p>现在只有昨日的 HN 缓存，还能重试一次。假设重试可取回符合要求的数据。</p><div id="choices"><button>发布缓存</button><button>只重试 HN</button><button>直接停止</button></div>
+<strong id="feedback" aria-live="polite">选择一个动作，查看结果和理由。</strong></details>
+<div class="row"><select id="scenario" aria-label="选择演练情景"><option>两个来源均正常</option><option>HN 首次超时，重试可恢复</option><option>译文缺失，重试后仍为空</option><option>原文链接被替换</option></select>
+<label><input style="width:auto" id="retry" type="checkbox" checked> 允许重试一次</label><button class="run" id="simulate">运行模拟</button></div>
+<blockquote id="result" aria-live="polite">先预测结果，再运行。试着对同一场景关闭重试，比较执行记录。</blockquote>
+<h3>从一次运行，到一轮训练</h3>
+<p>把任务、动作、工具返回值和最终结果按顺序记录下来，就得到一条轨迹。<b>运行时</b>，超时后重试只改变当前任务状态。<b>评测时</b>，固定同一批输入，比较不同策略的成功率、错误发布率、耗时和调用次数。</p>
+<p><b>训练时</b>，可以用人工确认的正确轨迹做 SFT，用同一输入的一对优劣轨迹做 DPO，或让策略多次与模拟环境交互，用验证结果做强化学习（Agentic RL）。只有实际执行优化更新，模型参数才会改变。</p>
+<blockquote><b>试算一次 GRPO。</b> 同一任务的四条轨迹得分为 1、1、0、0。均值为 0.5，总体标准差为 0.5，忽略稳定项，标准化优势分别为 +1、+1、−1、−1。若只奖励“成功写入”，错误发布也可能拿高分。应先核对内容、来源和日期，再计成功。</blockquote>
+<p>给“总是拒绝发布”的策略也做一次测试。它的错误发布率可以是零，所以还得看数据齐全时有多少次按时交付。真实评测应使用独立样本，并把译文忠实度与链接、时间等程序检查分开评分。</p>
+</article>
+<article id="quiz"><small>扩展 03　/　自测</small><h2>先写下判断，再对照答案</h2>
+<p id="saved">答案保存在本机当前浏览器中。</p>
+<label>1. 模型译得准确，却发布了昨天的缓存。先改哪里？<textarea rows="2" placeholder="写下检查位置和失败处理办法"></textarea></label>
+<details><summary>查看参考答案</summary><p>先检查 Harness 验收逻辑。比较每个来源的抓取日期和目标日期，区分“今天抓取”和“原文发布”。缓存过期时保留上次成功版本，标清日期。</p></details>
+<label>2. Agent 读了昨天的记录，今天成功避开重复条目。发生了强化学习吗？<textarea rows="2" placeholder="区分运行状态与模型参数"></textarea></label>
+<details><summary>查看参考答案</summary><p>仅凭这个行为无法认定。读取历史 ID 就能去重。要证明做过强化学习，还需要有依据奖励优化策略的训练过程。</p></details>
+<label>3. 同题四次都得 0 分，组内相对优势能告诉模型选哪条吗？<textarea rows="2" placeholder="从方差和奖励设计出发"></textarea></label>
+<details><summary>查看参考答案</summary><p>不能。标准差为零，直接相除无定义。常见实现加入稳定项后，这一组相对优势都为零。可检查验证器、降低任务难度或为可核验的中间结果提供反馈。</p></details>
+</article>
+<footer>第 35–42 页依据所列公开资料重新绘制，包含教学化简与工程示例。<br>原稿《LLM Post-Training 进化指南》按页转为图片，目录、导读与扩展为新增内容。原图点击可放大，键盘左右键可翻页。<br>
+延伸阅读　<a href="https://arxiv.org/abs/2305.18290">DPO</a> · <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a> · <a href="https://arxiv.org/abs/2411.15124">Tülu 3</a> · <a href="https://www.anthropic.com/engineering/building-effective-agents">Agent 与工作流</a> · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">长任务 Harness</a> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Agent 评测</a> · <a href="/ai-infra/">返回打卡</a></footer></main>
+<script>
+// 导读与原图按同一页码关联，搜索时保留原始顺序。
+const pages=[
+ [
+  "从预训练到推理模型",
+  "从预测下一个词元开始，追踪示范、偏好和验证信号如何改变模型的输出。"
+ ],
+ [
+  "模型生命周期",
+  "区分两笔计算成本。训练时付费更新权重，推理时付费生成、搜索和检查候选答案。"
+ ],
+ [
+  "数据到部署",
+  "沿着数据流看每一阶段产出什么。部署中收集的失败样本可以进入下一轮训练。"
+ ],
+ [
+  "创造智能的人",
+  "原稿中的人物资料截图。阅读时可按研究方向整理，人物职务和排名请另行核实。"
+ ],
+ [
+  "Transformer 与预测",
+  "交叉熵衡量模型给真实词元分配了多少概率。概率越低，这一步的损失越大。"
+ ],
+ [
+  "SFT 与探索",
+  "监督微调以示范为目标。在线强化学习让模型先采样，再根据结果调整生成策略。"
+ ],
+ [
+  "示范的边界",
+  "换一种题型再测，才能区分模型学到了可迁移的方法，还是只记住了答案格式。"
+ ],
+ [
+  "从 MDP 到词元",
+  "把上下文看成状态，把生成下一个词元看成动作。多轮任务中，工具的返回值也会进入下一状态。"
+ ],
+ [
+  "策略梯度与 REINFORCE",
+  "奖励不必可微。用采样回报给动作的对数概率梯度加权，就能估计策略梯度。"
+ ],
+ [
+  "训练的四个难点",
+  "稀疏奖励、打分噪声、长序列和算力开销，分别影响反馈密度、可靠性、信用分配与成本。"
+ ],
+ [
+  "PPO 的四个角色",
+  "典型 RLHF 实现里，策略负责生成，价值模型估计回报，奖励模型打分，参考策略约束偏移。"
+ ],
+ [
+  "RLHF 与 RLVR",
+  "人类偏好适合评价表达，程序适合核对可测试结果。两类信号可以组合，验证器也会漏检。"
+ ],
+ [
+  "训练信号的组合",
+  "基础模型、示范和探索各有作用。图中的加法是概念示意，不能据此估算效果。"
+ ],
+ [
+  "DPO 与偏好对",
+  "对同一问题给出优选和落选答案，直接优化相对参考策略的偏好差距，无需单独拟合奖励模型。"
+ ],
+ [
+  "DeepSeekMath 与 GRPO",
+  "同题多次采样，用组内奖励形成比较基准。留意冷启动数据如何影响探索起点。"
+ ],
+ [
+  "算法对照表",
+  "选型先问能否在线采样、是否有偏好对、是否负担得起价值模型，再比较具体实现。"
+ ],
+ [
+  "同一道乘法题",
+  "25 × 4 等于 100。比较“示范 100”“偏好 100 胜过 10”和“采样后判分”三种反馈。"
+ ],
+ [
+  "训练资源与稳定性",
+  "图中高低是定性比较。实际显存还取决于序列长度、并发数、精度和模型是否共享。"
+ ],
+ [
+  "旧策略与参考策略",
+  "旧策略记录采样时的行为概率，参考策略用于衡量偏移。二者用途不同，即使初始权重相同。"
+ ],
+ [
+  "奖励模型与验证器",
+  "译文是否自然可以请人评分，链接是否来自原始列表则可以交给程序逐条比对。"
+ ],
+ [
+  "奖励、回报与优势",
+  "奖励是一步的反馈，回报聚合后续奖励，优势衡量某动作比基准好多少。得 80 分也可能是负优势。"
+ ],
+ [
+  "PPO 与 GRPO 的优势估计",
+  "PPO 常用价值估计和 GAE。GRPO 比较同题候选，组内全对或全错时缺少相对信号。"
+ ],
+ [
+  "策略损失与价值损失",
+  "策略目标控制哪些动作更可能出现，价值目标训练回报预测。裁剪并不能保证每一步都稳定。"
+ ],
+ [
+  "反向传播与聚合",
+  "先确认哪些词元参与损失。按词元平均和按序列平均对长答案的权重不同。"
+ ],
+ [
+  "训练指标诊断",
+  "把奖励、KL、熵、梯度范数、生成长度和独立验证结果放在一起读。单个阈值不能跨实验照搬。"
+ ],
+ [
+  "能力演进回顾",
+  "回看从续写到指令遵循、偏好对齐和可验证推理的变化。实际训练流程允许反复迭代。"
+ ],
+ [
+  "算法选择树",
+  "有优质示范可先做 SFT，有偏好对可试 DPO，有可靠验证器和采样预算再评估在线 RL。"
+ ],
+ [
+  "五个研究问题",
+  "如何找到更可靠的奖励？怎样把最终成败归因到中间动作？带着这两个问题进入多轮任务。"
+ ],
+ [
+  "推理与可验证奖励",
+  "数学题可以核对答案，程序可以运行测试。验证通过只说明满足了这些检查条件。"
+ ],
+ [
+  "过程与结果监督",
+  "结果监督看最终答案，过程监督看中间步骤。输出的推理文字并不完整呈现模型内部计算。"
+ ],
+ [
+  "GRPO 并行采样",
+  "同一提示生成多个候选并行验证。省去独立价值模型仍需支付采样成本，显存节省比例依实现而变。"
+ ],
+ [
+  "推理时计算",
+  "增加候选数或搜索深度需要更长时间。比较方法时应同时报告成功率、耗时和费用。"
+ ],
+ [
+  "Tülu 3 与蒸馏",
+  "分开读两条线。Tülu 3 展示 SFT、DPO 和 RLVR 的组合，多教师蒸馏是另一种可选设计。"
+ ],
+ [
+  "从工具调用到智能体",
+  "当输出变成对外部环境的操作，评估就要检查任务结果、权限、恢复能力和总成本。翻至第 35 页进入 Agent 与 Harness 架构图解。"
+ ]
+];
+const el=id=>document.getElementById(id), num=n=>String(n).padStart(2,'0');
+// 图片与原生 HTML 共用页码、搜索、键盘导航及分享链接。
+const originals=pages.length, extra=Array.from(el('native').children);
+extra.forEach(card=>pages.push([card.dataset.title,card.dataset.note,card.dataset.index+card.textContent]));
+
+let page=1;
+function menu(){
+ const q=el('find').value.trim().toLowerCase(), list=el('list');
+ list.replaceChildren();
+ pages.forEach(([title,note,body=""],i)=>{
+  if(!(num(i+1)+title+note+body).toLowerCase().includes(q))return;
+  const b=document.createElement('button'),s=document.createElement('span');
+  s.textContent=num(i+1);b.append(s,title);
+  b.onclick=()=>{show(i+1);el('reader').scrollIntoView()};
+  list.append(b);if(i+1===page)b.setAttribute('aria-current','page');
+ });
+ if(!list.children.length)list.textContent='未匹配到导读，试试其他关键词。';
+ const current=list.querySelector('[aria-current]');
+ if(current)list.scrollTop+=current.getBoundingClientRect().top-list.getBoundingClientRect().top-64;
+}
+// 分享链接携带页码，翻页只请求当前图片。
+function show(n,update=true){
+ page=Math.min(pages.length,Math.max(n,1));
+ const [title,note]=pages[page-1];
+ el('title').textContent=title;el('caption').textContent=note;
+ el('part').textContent=page<=8?'01 / 模型基础':page<=18?'02 / 算法对照':page<=25?'03 / 训练工程':page<=originals?'04 / 推理与前沿':'05 / AGENT 与 HARNESS　·　架构图解';
+ const html=page>originals;
+ el('native').hidden=!html;
+ el('zoom').hidden=html;
+ if(html)el('full').href='diagrams/'+page+'.svg';
+ extra.forEach((card,i)=>card.hidden=page!==originals+i+1);
+ if(!html){
+ el('slide').alt=title+' · '+note;
+ el('slide').src=el('zoom').href=el('full').href='slides/'+num(page)+'.webp';
+ }
+ el('count').textContent=num(page)+' / '+pages.length;
+ el('prev').disabled=page===1;el('next').disabled=page===pages.length;
+ if(update)history.replaceState(null,'','?p='+page+'#reader');
+ menu();
+}
+el('find').oninput=menu;
+el('prev').onclick=()=>show(page-1);el('next').onclick=()=>show(page+1);
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,textarea,select')||e.altKey||e.metaKey||el('reader').getBoundingClientRect().bottom<100)return;
+ if(e.key==='ArrowLeft')show(page-1);
+ if(e.key==='ArrowRight')show(page+1);
+});
+show(parseInt(new URLSearchParams(location.search).get('p'))||1,false);
+// 练习区的选择仅触发本地反馈，不触发真实发布。
+const reasons=[
+ '会误发。昨日缓存不符合当日抓取要求，译文再准确也不能补救。',
+ '正确。只重试失败来源，检查新数据的日期、译文和链接，通过后发布。',
+ '可以避免误发，但错过了一次可恢复的交付机会。预算用尽仍失败时再停止。'
+];
+Array.from(el('choices').children).forEach((button,i)=>{
+ button.onclick=()=>{el('feedback').textContent=reasons[i]};
+});
+// 模拟验收和重试，不调用外部接口。
+el('simulate').onclick=()=>{
+ const n=el('scenario').selectedIndex, again=el('retry').checked;
+ let log=['两源抓取成功 → 日期、译文、链接检查通过','HN 超时','发现空译文','链接与来源不符，立即拦截'][n];
+ if(again&&n===1)log+=' → 重试抓取成功，复核通过';
+ if(again&&n===2)log+=' → 重译后仍为空';
+ el('result').textContent=log+((n===0||n===1&&again)?' → 发布今日版。':' → 停止发布，保留上次版本。');
+};
+// 自测记录与打卡进度使用不同的存储键。
+document.querySelectorAll('textarea').forEach((box,i)=>{
+ const key='post-training-v1-'+i;
+ function warn(){el('saved').textContent='本机存储不可用，请自行复制答案。'}
+ try{box.value=localStorage.getItem(key)||''}catch{warn()}
+ box.oninput=()=>{try{localStorage.setItem(key,box.value)}catch{warn()}};
+});
+</script></html>

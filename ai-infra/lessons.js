@@ -91,5 +91,6 @@ function renderLesson(item){
   const row=document.createElement('li'),time=document.createElement('b');
   time.textContent=labels[i];row.append(time,text);return row;
  }));
- $('material').href=item.url;
+ $('material').href='materials.html#'+title;
 }
+

@@ -5,7 +5,7 @@
 <marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
 </defs><rect width="1200" height="680" fill="#0a1931"/>
 <text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">14   /   AUDIT TRAIL</text>
-<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">56   /   57</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">56</text>
 <text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">如果两张表里的 L1 相差 20 万元怎么办？</text>
 <rect x="37" y="171" width="241" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
 <text x="157.5" y="215.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">台账 L1</text>

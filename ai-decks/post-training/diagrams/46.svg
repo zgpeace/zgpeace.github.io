@@ -5,7 +5,7 @@
 <marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
 </defs><rect width="1200" height="680" fill="#0a1931"/>
 <text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">04   /   MODELING STEPS</text>
-<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">46   /   57</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">46</text>
 <text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">怎样让“客户”变成一个可以验证的查询？</text>
 <rect x="46" y="175" width="295" height="114" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
 <text x="193.5" y="228.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">1 · 术语表</text>

@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LLM 后训练进化指南 · 从模型到 Agent 与 Ontology｜AI Infra</title>
-<link rel="stylesheet" href="reader.css">
-<nav><a href="/ai-infra/"><b>← AI Infra</b></a><a href="?p=1#reader">后训练</a><a href="?p=35#reader">Agent 与 Harness</a><a href="?p=43#reader">Ontology 本体</a><a href="?p=53#reader">金融案例</a><a href="?p=57#reader">展望</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
+<link rel="stylesheet" href="reader.css?v=65">
+<nav><a href="/ai-infra/"><b>← AI Infra</b></a><a href="?p=1#reader">后训练</a><a href="?p=35#reader">Agent 与 Harness</a><a href="?p=43#reader">Ontology 本体</a><a href="?p=53#reader">金融案例</a><a href="?p=58#reader">AI 的极限与职业</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
 <main>
-<header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。后训练 · Agent 与 Harness · Ontology · 银行对账实操</p></header>
+<header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。后训练 · Agent 与 Harness · Ontology · 银行对账 · 个人与企业的选择</p></header>
 <div class="reader compact" id="reader">
 <section><div class="readerTop"><small id="part"></small><button type="button" id="tocToggle" aria-controls="toc" aria-expanded="false">展开目录</button></div><h2 id="title"></h2>
 <!-- 维护说明：native 的每个直接子元素是一页，依次自动编号。标题和导读写在 data-title 与 data-note，正文用普通 HTML。 -->
@@ -451,51 +451,51 @@
 </div>
 <a class="source" target="_blank" rel="noopener" href="slides/34.webp">查看第 34 页原图 ↗</a>
 </div>
-<div hidden data-title="Agent 执行循环与 Harness 边界" data-note="模型提出动作，运行程序执行权限检查、调用工具并回传结果。图中加入了预算和人工审批两个工程控制点。" data-index="01   /   AGENT LOOP 35   /   57 谁决定下一步，谁真正执行？ HARNESS   /   运行与控制边界 用户目标 Task 上下文组装 Context 模型决策 Agent 策略检查 权限 · 预算 执行工具 Tool runner 观察结果 Observation 最终答复 Finish 结束 放行 反馈 拒绝 / 审批 读图要点    模型可以请求操作，是否放行由运行程序决定。">
+<div hidden data-title="Agent 执行循环与 Harness 边界" data-note="模型提出动作，运行程序执行权限检查、调用工具并回传结果。图中加入了预算和人工审批两个工程控制点。" data-index="01   /   AGENT LOOP 35 谁决定下一步，谁真正执行？ HARNESS   /   运行与控制边界 用户目标 Task 上下文组装 Context 模型决策 Agent 策略检查 权限 · 预算 执行工具 Tool runner 观察结果 Observation 最终答复 Finish 结束 放行 反馈 拒绝 / 审批 读图要点    模型可以请求操作，是否放行由运行程序决定。">
 <a href="diagrams/35.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/35.svg" alt="目标进入运行程序。模型根据上下文提出工具调用，经过策略检查后才到执行器。执行结果作为新观察回到上下文。模型也可以直接给出最终答复，越权请求则被拦截或转交人工。"></a>
 <div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building Effective Agents ↗</a></div>
 <details><summary>读图说明</summary><p>目标进入运行程序。模型根据上下文提出工具调用，经过策略检查后才到执行器。执行结果作为新观察回到上下文。模型也可以直接给出最终答复，越权请求则被拦截或转交人工。</p></details></div>
-<div hidden data-title="编排器与并行工作单元" data-note="编排器根据输入决定子任务的数量和内容。图中画了三个工作单元，实际数量随任务变化。" data-index="02   /   ORCHESTRATOR – WORKERS 36   /   57 任务如何动态拆分，再合并成一份结果？ 编排器 Orchestrator 独立执行   /   Workers Worker A 检索一手资料 Worker B 复核版本差异 Worker C 验证结论 汇总器 Synthesizer 动态分派 合并证据 取舍    并行能缩短独立任务的等待时间，也会增加调用成本和结果冲突。">
+<div hidden data-title="编排器与并行工作单元" data-note="编排器根据输入决定子任务的数量和内容。图中画了三个工作单元，实际数量随任务变化。" data-index="02   /   ORCHESTRATOR – WORKERS 36 任务如何动态拆分，再合并成一份结果？ 编排器 Orchestrator 独立执行   /   Workers Worker A 检索一手资料 Worker B 复核版本差异 Worker C 验证结论 汇总器 Synthesizer 动态分派 合并证据 取舍    并行能缩短独立任务的等待时间，也会增加调用成本和结果冲突。">
 <a href="diagrams/36.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/36.svg" alt="编排器把任务拆给多个 Worker。各 Worker 独立获取所需上下文并生成局部结果，汇总器负责核对冲突、合并证据。若子任务预先完全确定，固定并行流程更容易测试。"></a>
 <div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building Effective Agents ↗</a></div>
 <details><summary>读图说明</summary><p>编排器把任务拆给多个 Worker。各 Worker 独立获取所需上下文并生成局部结果，汇总器负责核对冲突、合并证据。若子任务预先完全确定，固定并行流程更容易测试。</p></details></div>
-<div hidden data-title="上下文工程与外部记忆" data-note="把指令、近期消息和检索证据分开管理。长期信息可保存在外部，模型通过标识符按需取回。" data-index="03   /   CONTEXT ENGINEERING 37   /   57 哪些信息应该进入本轮模型窗口？ 系统规则 工具定义 筛选相关工具 保留调用约束 对话与工具记录 历史轨迹 压缩较早历史 保留近期原文 外部知识与记忆 文件 · 索引 按需检索 读取相关片段 本轮上下文   /   Context 指令与工具描述 摘要与近期消息 检索证据 取舍    摘要节省窗口空间，原文链接让关键事实仍可复核。">
+<div hidden data-title="上下文工程与外部记忆" data-note="把指令、近期消息和检索证据分开管理。长期信息可保存在外部，模型通过标识符按需取回。" data-index="03   /   CONTEXT ENGINEERING 37 哪些信息应该进入本轮模型窗口？ 系统规则 工具定义 筛选相关工具 保留调用约束 对话与工具记录 历史轨迹 压缩较早历史 保留近期原文 外部知识与记忆 文件 · 索引 按需检索 读取相关片段 本轮上下文   /   Context 指令与工具描述 摘要与近期消息 检索证据 取舍    摘要节省窗口空间，原文链接让关键事实仍可复核。">
 <a href="diagrams/37.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/37.svg" alt="左侧为信息源，中间为本轮选择和压缩，右侧为有限的上下文窗口。工具先返回文件路径等线索，必要时再读取原文。压缩历史可能丢失细节，因此保留可追溯的原始记录。"></a>
 <div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Effective Context Engineering ↗</a></div>
 <details><summary>读图说明</summary><p>左侧为信息源，中间为本轮选择和压缩，右侧为有限的上下文窗口。工具先返回文件路径等线索，必要时再读取原文。压缩历史可能丢失细节，因此保留可追溯的原始记录。</p></details></div>
-<div hidden data-title="MCP 主机、客户端与服务器" data-note="Host 管理多个 Client，每个 Client 维护与一个 Server 的连接。图中展示本地和远程两种常见部署方式。" data-index="04   /   MODEL CONTEXT PROTOCOL 38   /   57 一个应用如何连接多个工具服务？ MCP HOST   /   AI 应用 模型与授权 Host policy Client A 本地连接 本地 Server 文件系统 stdio Client B 远程连接 远程 Server 外部服务 Streamable HTTP Tools  /  Resources Prompts 连接建立后    先协商能力，再发现工具（tools/list），按需调用（tools/call）。">
+<div hidden data-title="MCP 主机、客户端与服务器" data-note="Host 管理多个 Client，每个 Client 维护与一个 Server 的连接。图中展示本地和远程两种常见部署方式。" data-index="04   /   MODEL CONTEXT PROTOCOL 38 一个应用如何连接多个工具服务？ MCP HOST   /   AI 应用 模型与授权 Host policy Client A 本地连接 本地 Server 文件系统 stdio Client B 远程连接 远程 Server 外部服务 Streamable HTTP Tools  /  Resources Prompts 连接建立后    先协商能力，再发现工具（tools/list），按需调用（tools/call）。">
 <a href="diagrams/38.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/38.svg" alt="应用内部的模型通过主机请求能力。主机管理授权与客户端。客户端 A 通过标准输入输出连接本地服务器，客户端 B 通过 Streamable HTTP 连接远程服务器。服务器可以提供工具、资源和提示模板。"></a>
 <div class="credit">中文重绘 · <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP · Architecture Overview ↗</a></div>
 <details><summary>读图说明</summary><p>应用内部的模型通过主机请求能力。主机管理授权与客户端。客户端 A 通过标准输入输出连接本地服务器，客户端 B 通过 Streamable HTTP 连接远程服务器。服务器可以提供工具、资源和提示模板。</p></details></div>
-<div hidden data-title="长任务 Harness 的跨会话交接" data-note="Anthropic 的编码 Agent 方案使用初始化会话建立工作环境，再由后续会话增量实现和验证功能。" data-index="05   /   LONG-RUNNING HARNESS 39   /   57 新会话如何接手尚未完成的工程？ 初始化会话 Initializer 后续编码会话   /   Coding agent 恢复现场 读取进度 增量实现 选择一项功能 测试并提交 记录结果 持久化工作区   /   Repository 启动脚本 功能清单 进度日志 Git 提交 下一会话继续读取 交接原则    用可检查的文件和测试结果记录进度，避免依赖上一轮对话记忆。">
+<div hidden data-title="长任务 Harness 的跨会话交接" data-note="Anthropic 的编码 Agent 方案使用初始化会话建立工作环境，再由后续会话增量实现和验证功能。" data-index="05   /   LONG-RUNNING HARNESS 39 新会话如何接手尚未完成的工程？ 初始化会话 Initializer 后续编码会话   /   Coding agent 恢复现场 读取进度 增量实现 选择一项功能 测试并提交 记录结果 持久化工作区   /   Repository 启动脚本 功能清单 进度日志 Git 提交 下一会话继续读取 交接原则    用可检查的文件和测试结果记录进度，避免依赖上一轮对话记忆。">
 <a href="diagrams/39.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/39.svg" alt="初始化 Agent 创建功能清单、启动脚本和初始提交。后续会话先读进度，选一项功能，实施并测试，再提交变更和进度。下一会话从持久化工件恢复，无须完整重放聊天。"></a>
 <div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Anthropic · Effective Harnesses for Long-Running Agents ↗</a></div>
 <details><summary>读图说明</summary><p>初始化 Agent 创建功能清单、启动脚本和初始提交。后续会话先读进度，选一项功能，实施并测试，再提交变更和进度。下一会话从持久化工件恢复，无须完整重放聊天。</p></details></div>
-<div hidden data-title="LangGraph 检查点与故障恢复" data-note="LangGraph 在超级步边界保存状态。若同一步只有部分节点失败，已成功节点的待提交写入可被保留。" data-index="06   /   LANGGRAPH PERSISTENCE 40   /   57 并行节点部分失败，恢复时要重跑哪些？ 同一超级步   /   Super-step 检查点 C1 thread_id 节点 A 成功 保存写入 待提交写入 Pending writes 节点 B 失败 中断本步 重试 B Resume 检查点 C2 合并状态 恢复路径：复用 A，只重试 B 注意    检查点能恢复图状态，外部系统的写入仍需去重或使用幂等键。">
+<div hidden data-title="LangGraph 检查点与故障恢复" data-note="LangGraph 在超级步边界保存状态。若同一步只有部分节点失败，已成功节点的待提交写入可被保留。" data-index="06   /   LANGGRAPH PERSISTENCE 40 并行节点部分失败，恢复时要重跑哪些？ 同一超级步   /   Super-step 检查点 C1 thread_id 节点 A 成功 保存写入 待提交写入 Pending writes 节点 B 失败 中断本步 重试 B Resume 检查点 C2 合并状态 恢复路径：复用 A，只重试 B 注意    检查点能恢复图状态，外部系统的写入仍需去重或使用幂等键。">
 <a href="diagrams/40.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/40.svg" alt="同一线程从检查点 C1 启动并行节点 A 和 B。A 完成后其写入被保存，B 失败。恢复时使用 A 已保存的写入，只重跑 B。合并结果后形成下一检查点 C2。外部写入仍应设计成幂等操作。"></a>
 <div class="credit">中文重绘 · <a href="https://docs.langchain.com/oss/python/langgraph/checkpointers" target="_blank" rel="noopener">LangGraph · Checkpointers ↗</a></div>
 <details><summary>读图说明</summary><p>同一线程从检查点 C1 启动并行节点 A 和 B。A 完成后其写入被保存，B 失败。恢复时使用 A 已保存的写入，只重跑 B。合并结果后形成下一检查点 C2。外部写入仍应设计成幂等操作。</p></details></div>
-<div hidden data-title="Agent 评测系统与评分器" data-note="每个任务重复运行，分别检查执行轨迹与环境终态。用多种评分器交叉验证，并记录成功率、延迟与成本。" data-index="07   /   EVALUATION HARNESS 41   /   57 怎样区分“声称完成”和“实际完成”？ 评测任务集 Tasks 独立试验 × N Trials 执行轨迹 Trace 环境终态 Outcome 评分器 代码断言 模型评分 人工复核 重置环境 · 固定起点 汇总成功率、成本与耗时 验收示例    工具返回“已预订”只是一条记录，还需核对系统里是否真的存在订单。">
+<div hidden data-title="Agent 评测系统与评分器" data-note="每个任务重复运行，分别检查执行轨迹与环境终态。用多种评分器交叉验证，并记录成功率、延迟与成本。" data-index="07   /   EVALUATION HARNESS 41 怎样区分“声称完成”和“实际完成”？ 评测任务集 Tasks 独立试验 × N Trials 执行轨迹 Trace 环境终态 Outcome 评分器 代码断言 模型评分 人工复核 重置环境 · 固定起点 汇总成功率、成本与耗时 验收示例    工具返回“已预订”只是一条记录，还需核对系统里是否真的存在订单。">
 <a href="diagrams/41.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/41.svg" alt="评测程序为每次试验准备独立环境和相同的起始条件。轨迹记录工具调用与中间步骤，终态记录环境变化。程序检查确定事实，模型按量表评价质量，人工抽查校准评分。"></a>
 <div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic · Demystifying Evals for AI Agents ↗</a></div>
 <details><summary>读图说明</summary><p>评测程序为每次试验准备独立环境和相同的起始条件。轨迹记录工具调用与中间步骤，终态记录环境变化。程序检查确定事实，模型按量表评价质量，人工抽查校准评分。</p></details></div>
-<div hidden data-title="Agent Lightning 的训练与执行解耦" data-note="依据 Agent Lightning 论文重绘。LightningRL 将轨迹分解为转换样本并分配信用，训练端和执行端通过数据接口协作。" data-index="08   /   AGENT LIGHTNING 42   /   57 一条运行轨迹怎样变成训练样本？ 执行端   /   Agent runtime 训练端   /   LightningRL Agent 与工具环境 策略采样 · 多轮交互 轨迹与任务反馈 Trace + Reward 信用分配 Credit assignment 策略优化 参数更新 更新策略 统一数据接口 转换样本 记录 分界点    运行日志只提供训练数据，优化器更新参数后，模型策略才会改变。">
+<div hidden data-title="Agent Lightning 的训练与执行解耦" data-note="依据 Agent Lightning 论文重绘。LightningRL 将轨迹分解为转换样本并分配信用，训练端和执行端通过数据接口协作。" data-index="08   /   AGENT LIGHTNING 42 一条运行轨迹怎样变成训练样本？ 执行端   /   Agent runtime 训练端   /   LightningRL Agent 与工具环境 策略采样 · 多轮交互 轨迹与任务反馈 Trace + Reward 信用分配 Credit assignment 策略优化 参数更新 更新策略 统一数据接口 转换样本 记录 分界点    运行日志只提供训练数据，优化器更新参数后，模型策略才会改变。">
 <a href="diagrams/42.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/42.svg" alt="执行端运行 Agent、调用工具并收集轨迹与奖励。训练端通过信用分配估计各决策的贡献，形成包含状态、动作和奖励等信息的训练样本。优化后将更新的策略提供给执行端继续采样。"></a>
 <div class="credit">中文重绘 · <a href="https://arxiv.org/abs/2508.03680" target="_blank" rel="noopener">Microsoft Research · Agent Lightning ↗</a></div>
 <details><summary>读图说明</summary><p>执行端运行 Agent、调用工具并收集轨迹与奖励。训练端通过信用分配估计各决策的贡献，形成包含状态、动作和奖励等信息的训练样本。优化后将更新的策略提供给执行端继续采样。</p></details></div>
-<div hidden data-title="Ontology 的来历：从哲学到知识工程" data-note="哲学中的本体论追问世界里有哪些事物、它们如何分类。知识工程把问题缩小到一个领域，让不同团队和程序明确约定各自说的是什么。" data-index="01   /   ORIGINS 43   /   57 为什么两套系统都认识“客户”，却没法一起算账？ 哲学问题 什么存在？如何分类？ 知识工程问题 不同系统能否共享知识？ 领域模型 类、关系、属性与公理 把抽象问题落到银行的客户主数据里 客户是谁？ 公司 A 扮演什么角色？ 合同 L1 的借款人 与谁有关联？ 集团 G 的并表成员 思考    公司 A 签了两份合同。客户数量和合同数量应该一样吗？">
+<div hidden data-title="Ontology 的来历：从哲学到知识工程" data-note="哲学中的本体论追问世界里有哪些事物、它们如何分类。知识工程把问题缩小到一个领域，让不同团队和程序明确约定各自说的是什么。" data-index="01   /   ORIGINS 43 为什么两套系统都认识“客户”，却没法一起算账？ 哲学问题 什么存在？如何分类？ 知识工程问题 不同系统能否共享知识？ 领域模型 类、关系、属性与公理 把抽象问题落到银行的客户主数据里 客户是谁？ 公司 A 扮演什么角色？ 合同 L1 的借款人 与谁有关联？ 集团 G 的并表成员 思考    公司 A 签了两份合同。客户数量和合同数量应该一样吗？">
 <a href="diagrams/43.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/43.svg" alt="20 世纪 90 年代初，知识库常依赖各自的表示语言。Gruber 在 1993 年发表的论文讨论如何让知识描述跨系统共享和复用。工程里的本体就是把领域概念、关系和约定写清楚，让人能审核、程序能使用。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://tomgruber.org/writing/ontolingua-kaj-1993.pdf" target="_blank" rel="noopener">Gruber · Portable Ontology Specifications ↗</a> · <a target="_blank" rel="noopener" href="https://plato.stanford.edu/entries/logic-ontology/">哲学背景 ↗</a></div>
 <details><summary>读图说明</summary><p>20 世纪 90 年代初，知识库常依赖各自的表示语言。Gruber 在 1993 年发表的论文讨论如何让知识描述跨系统共享和复用。工程里的本体就是把领域概念、关系和约定写清楚，让人能审核、程序能使用。</p></details></div>
-<div hidden data-title="本体解决的问题：同名异义与重复统计" data-note="系统共享字段名，并不保证每行代表同一种事物。先解释业务含义和记录粒度，再设计映射、身份核验与去重规则。" data-index="02   /   SEMANTIC MISMATCH 44   /   57 三张表都有 customer_id，能直接关联吗？ 客户管理 C17 · 一家企业 法人 A 统一主体标识 贷款台账 B09 · 借款方编号 借款人角色 通过合同 L1 指向 A 集团报表 G01 · 汇总客户 集团 G 按报告日确认成员 可比较的口径 同一主体 · 同一时点 边界    本体说明应该匹配什么，具体记录是否同一主体仍要靠标识和证据核验。">
+<div hidden data-title="本体解决的问题：同名异义与重复统计" data-note="系统共享字段名，并不保证每行代表同一种事物。先解释业务含义和记录粒度，再设计映射、身份核验与去重规则。" data-index="02   /   SEMANTIC MISMATCH 44 三张表都有 customer_id，能直接关联吗？ 客户管理 C17 · 一家企业 法人 A 统一主体标识 贷款台账 B09 · 借款方编号 借款人角色 通过合同 L1 指向 A 集团报表 G01 · 汇总客户 集团 G 按报告日确认成员 可比较的口径 同一主体 · 同一时点 边界    本体说明应该匹配什么，具体记录是否同一主体仍要靠标识和证据核验。">
 <a href="diagrams/44.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/44.svg" alt="假设 CRM 一行代表一个法人，贷款台账一行代表一份合同，报表一行代表一个集团。同样叫客户的字段可能引用三种不同对象。跨系统需要核对标识来源，确认一条记录究竟代表谁，以及在哪个时间点有效。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://tomgruber.org/writing/ontolingua-kaj-1993.pdf" target="_blank" rel="noopener">Gruber · Portable Ontology Specifications ↗</a></div>
 <details><summary>读图说明</summary><p>假设 CRM 一行代表一个法人，贷款台账一行代表一份合同，报表一行代表一个集团。同样叫客户的字段可能引用三种不同对象。跨系统需要核对标识来源，确认一条记录究竟代表谁，以及在哪个时间点有效。</p></details></div>
-<div hidden data-title="演进时间线：从共享知识到可校验数据" data-note="这些年份标记论文或标准发布节点。RDF、OWL、SPARQL 和 SHACL 可以配合使用，各自承担不同职责。" data-index="03   /   MILESTONES 45   /   57 每一步标准化，解决了哪个新问题？ 1993 Gruber 如何复用知识？ 1999 RDF 如何写下事实？ 2004 OWL 能推出什么？ 2008 SPARQL 如何查找路径？ 2017 SHACL 数据合格吗？ 今天    业务平台把语义接到动作，Agent 可以据此查询和提议操作。">
+<div hidden data-title="演进时间线：从共享知识到可校验数据" data-note="这些年份标记论文或标准发布节点。RDF、OWL、SPARQL 和 SHACL 可以配合使用，各自承担不同职责。" data-index="03   /   MILESTONES 45 每一步标准化，解决了哪个新问题？ 1993 Gruber 如何复用知识？ 1999 RDF 如何写下事实？ 2004 OWL 能推出什么？ 2008 SPARQL 如何查找路径？ 2017 SHACL 数据合格吗？ 今天    业务平台把语义接到动作，Agent 可以据此查询和提议操作。">
 <a href="diagrams/45.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/45.svg" alt="1993 年的知识复用研究关注跨系统共享。1999 年 RDF 规范提供统一的关系表达。2004 年 OWL 让类与关系的逻辑含义更明确。2008 年 SPARQL 规范统一图查询。2017 年 SHACL 规范把数据约束和校验结果表达出来。实际项目可按需选择。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://www.w3.org/TR/1999/REC-rdf-syntax-19990222/" target="_blank" rel="noopener">W3C · RDF 1999 ↗</a> · <a target="_blank" rel="noopener" href="https://tomgruber.org/writing/ontolingua-kaj-1993.pdf">1993 ↗</a> · <a target="_blank" rel="noopener" href="https://www.w3.org/TR/2004/REC-owl-features-20040210/">OWL ↗</a> · <a target="_blank" rel="noopener" href="https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/">SPARQL ↗</a> · <a target="_blank" rel="noopener" href="https://www.w3.org/TR/2017/REC-shacl-20170720/">SHACL ↗</a></div>
 <details><summary>读图说明</summary><p>1993 年的知识复用研究关注跨系统共享。1999 年 RDF 规范提供统一的关系表达。2004 年 OWL 让类与关系的逻辑含义更明确。2008 年 SPARQL 规范统一图查询。2017 年 SHACL 规范把数据约束和校验结果表达出来。实际项目可按需选择。</p></details></div>
-<div hidden data-title="建模步骤：从术语表到受控动作" data-note="先写一个能验收的问题，再逐层增加表达能力。下图是项目实施顺序，历史上这些技术存在长期重叠。" data-index="04   /   MODELING STEPS 46   /   57 怎样让“客户”变成一个可以验证的查询？ 1 · 术语表 定义贷款余额 2 · 分类 企业属于组织 3 · 本体 借款人关联合同 4 · 实例图 法人 A 借入 L1 5 · 查询与验证 余额是否有重复？ 6 · 受控动作 提交差异工单 验收问题：法人 A 在报告日有多少未偿本金？ 下面先从银行合同出发，逐步建立可复核的业务模型。">
+<div hidden data-title="建模步骤：从术语表到受控动作" data-note="先写一个能验收的问题，再逐层增加表达能力。下图是项目实施顺序，历史上这些技术存在长期重叠。" data-index="04   /   MODELING STEPS 46 怎样让“客户”变成一个可以验证的查询？ 1 · 术语表 定义贷款余额 2 · 分类 企业属于组织 3 · 本体 借款人关联合同 4 · 实例图 法人 A 借入 L1 5 · 查询与验证 余额是否有重复？ 6 · 受控动作 提交差异工单 验收问题：法人 A 在报告日有多少未偿本金？ 下面先从银行合同出发，逐步建立可复核的业务模型。">
 <a href="diagrams/46.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/46.svg" alt="术语表解释词义，分类树区分类型，本体还可以表达跨类型的关系与逻辑。实例图写入具体数据，查询和校验给出证据。动作层另行控制权限。若只要做一张单表统计，统一字段字典和 SQL 可能已经足够。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://spec.edmcouncil.org/fibo/" target="_blank" rel="noopener">EDM Council · FIBO ↗</a></div>
 <details><summary>读图说明</summary><p>术语表解释词义，分类树区分类型，本体还可以表达跨类型的关系与逻辑。实例图写入具体数据，查询和校验给出证据。动作层另行控制权限。若只要做一张单表统计，统一字段字典和 SQL 可能已经足够。</p></details></div>
@@ -589,15 +589,15 @@ SELECT ?firm ?loan ?balance WHERE {
 </div>
 <div class="credit">教学示意 · 参考 <a href="https://www.palantir.com/docs/foundry/action-types/overview/" target="_blank" rel="noopener">Palantir · Action Types ↗</a></div>
 </div>
-<div hidden data-title="金融背景：为什么银行关心跨系统汇总？" data-note="2007 年开始的金融危机暴露了多家银行难以及时、准确汇总风险数据的问题。巴塞尔委员会于 2013 年发布 BCBS 239。这里用一个简化的余额核对任务说明数据治理难点。" data-index="11   /   BANKING 53   /   57 银行问“集团一共借了多少”，难点在哪里？ 虚构案例   /   甲银行 · 6 月 30 日 · 人民币万元 对象范围 只看法人 A？ 还是包括子公司 B？ 金额口径 未偿本金？ 还是授信额度？ 时间与来源 当天台账？ 还是昨日同步副本？ 本次问题：集团 G 的已核验成员，在报告日还有多少未偿本金？ 先固定范围、金额定义和报告日，再汇总。下面所有数字均为教学示例。">
+<div hidden data-title="金融背景：为什么银行关心跨系统汇总？" data-note="2007 年开始的金融危机暴露了多家银行难以及时、准确汇总风险数据的问题。巴塞尔委员会于 2013 年发布 BCBS 239。这里用一个简化的余额核对任务说明数据治理难点。" data-index="11   /   BANKING 53 银行问“集团一共借了多少”，难点在哪里？ 虚构案例   /   甲银行 · 6 月 30 日 · 人民币万元 对象范围 只看法人 A？ 还是包括子公司 B？ 金额口径 未偿本金？ 还是授信额度？ 时间与来源 当天台账？ 还是昨日同步副本？ 本次问题：集团 G 的已核验成员，在报告日还有多少未偿本金？ 先固定范围、金额定义和报告日，再汇总。下面所有数字均为教学示例。">
 <a href="diagrams/53.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/53.svg" alt="本例为虚构业务练习。只算指定报告日、同币种、同一银行账上的未偿贷款本金。集团范围采用教学设定的已核验并表成员名单。该数字不含未用额度等项目，不能当成监管风险暴露。BCBS 239 没有要求使用某一种本体技术。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://www.bis.org/publ/bcbs239.htm" target="_blank" rel="noopener">巴塞尔委员会 · BCBS 239 ↗</a></div>
 <details><summary>读图说明</summary><p>本例为虚构业务练习。只算指定报告日、同币种、同一银行账上的未偿贷款本金。集团范围采用教学设定的已核验并表成员名单。该数字不含未用额度等项目，不能当成监管风险暴露。BCBS 239 没有要求使用某一种本体技术。</p></details></div>
-<div hidden data-title="FIBO 与 LEI：把主体、角色和合同连起来" data-note="FIBO 提供金融业务概念和关系的共同语言。LEI 用于识别法律实体，GLEIF 二级数据可提供直接和最终会计并表母公司关系。两者的用途不同。" data-index="12   /   FINANCIAL ONTOLOGY 54   /   57 名字相似的两家公司，应该汇总到同一集团吗？ 集团 G 已核验报告范围 法人 A 主体标识 A 合同 L1 未偿本金 600 借款人 法人 B 主体标识 B 合同 L2 未偿本金 400 借款人 成员 单位：人民币万元 别把名称相似当作并表依据。主体匹配、集团归属、合同归属需要分别核实。">
+<div hidden data-title="FIBO 与 LEI：把主体、角色和合同连起来" data-note="FIBO 提供金融业务概念和关系的共同语言。LEI 用于识别法律实体，GLEIF 二级数据可提供直接和最终会计并表母公司关系。两者的用途不同。" data-index="12   /   FINANCIAL ONTOLOGY 54 名字相似的两家公司，应该汇总到同一集团吗？ 集团 G 已核验报告范围 法人 A 主体标识 A 合同 L1 未偿本金 600 借款人 法人 B 主体标识 B 合同 L2 未偿本金 400 借款人 成员 单位：人民币万元 别把名称相似当作并表依据。主体匹配、集团归属、合同归属需要分别核实。">
 <a href="diagrams/54.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/54.svg" alt="下图借鉴金融本体的建模方法，使用虚构标识和简化关系。集团 G 的报告名单已核验 A、B 两个成员。实务中应核对来源、有效期和报告例外。会计并表关系不能单独证明最终受益所有权，也不能直接替代某项监管分组规则。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://spec.edmcouncil.org/fibo/" target="_blank" rel="noopener">EDM Council · FIBO ↗</a> · <a target="_blank" rel="noopener" href="https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-who-owns-whom">GLEIF · LEI ↗</a></div>
 <details><summary>读图说明</summary><p>下图借鉴金融本体的建模方法，使用虚构标识和简化关系。集团 G 的报告名单已核验 A、B 两个成员。实务中应核对来源、有效期和报告例外。会计并表关系不能单独证明最终受益所有权，也不能直接替代某项监管分组规则。</p></details></div>
-<div hidden data-title="交互核对：600、1,000、1,600，哪个数对？" data-note="本例每份合同只有一笔余额。L1 在报表里又出现了一次。相同金额不一定重复，需用合同标识、报告日和币种等键核对，再按来源规则取数。" data-index="13   /   RECONCILIATION 55   /   57 三行数据为何只有两笔贷款？ 贷款台账 A · L1 · 600 计入 600 报表副本 A · L1 · 600 重复，排除 贷款台账 B · L2 · 400 计入 400 集团余额 1,000 人民币万元 只看 A 得到 600；直接相加得到 1,600；按集团范围去重后得到 1,000 万元。">
+<div hidden data-title="交互核对：600、1,000、1,600，哪个数对？" data-note="本例每份合同只有一笔余额。L1 在报表里又出现了一次。相同金额不一定重复，需用合同标识、报告日和币种等键核对，再按来源规则取数。" data-index="13   /   RECONCILIATION 55 三行数据为何只有两笔贷款？ 贷款台账 A · L1 · 600 计入 600 报表副本 A · L1 · 600 重复，排除 贷款台账 B · L2 · 400 计入 400 集团余额 1,000 人民币万元 只看 A 得到 600；直接相加得到 1,600；按集团范围去重后得到 1,000 万元。">
 <a href="diagrams/55.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/55.svg" alt="对账顺序为先确定成员，再按合同、日期和币种核对重复记录。这里规定台账为权威来源，副本完全相同才可排除。如果同键金额冲突，应中止自动合计并复核。真实分笔提款场景还需加入借据等明细标识。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://www.bis.org/publ/bcbs239.htm" target="_blank" rel="noopener">巴塞尔委员会 · BCBS 239 ↗</a></div>
 <div class="reconcile"><b>动手核对 · 虚构数据</b>
@@ -605,18 +605,101 @@ SELECT ?firm ?loan ?balance WHERE {
 <label>报表副本 <select id="copyAmount"><option value="600">L1 · 600 万元</option><option value="620">L1 · 620 万元</option></select></label>
 <output id="balance" aria-live="polite"></output></div>
 <details><summary>读图说明</summary><p>对账顺序为先确定成员，再按合同、日期和币种核对重复记录。这里规定台账为权威来源，副本完全相同才可排除。如果同键金额冲突，应中止自动合计并复核。真实分笔提款场景还需加入借据等明细标识。</p></details></div>
-<div hidden data-title="银行 Agent：给出数字，也交付证据" data-note="改变一个条件：台账是 600，副本是 620。这个差异可能源于同步时间或业务调整。本例设置了冲突即暂停的内部规则，不能静默选数。" data-index="14   /   AUDIT TRAIL 56   /   57 如果两张表里的 L1 相差 20 万元怎么办？ 台账 L1 600 万元 副本 L1 620 万元 同键金额冲突 差额 20 万元 暂停自动汇总 记录来源与快照 人工复核后重算 保留确认人与依据 复核 可审计的回答    哪些合同已纳入？哪些记录被排除？哪一项差异仍未解决？">
+<div hidden data-title="银行 Agent：给出数字，也交付证据" data-note="改变一个条件：台账是 600，副本是 620。这个差异可能源于同步时间或业务调整。本例设置了冲突即暂停的内部规则，不能静默选数。" data-index="14   /   AUDIT TRAIL 56 如果两张表里的 L1 相差 20 万元怎么办？ 台账 L1 600 万元 副本 L1 620 万元 同键金额冲突 差额 20 万元 暂停自动汇总 记录来源与快照 人工复核后重算 保留确认人与依据 复核 可审计的回答    哪些合同已纳入？哪些记录被排除？哪一项差异仍未解决？">
 <a href="diagrams/56.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/56.svg" alt="Agent 输出冲突合同和两份记录的来源。Harness 按权限限制写入，生成待复核工单。复核人员核查时点和明细，确认后再计算。可用 PROV-O 的实体、活动和责任主体思路记录数据从哪里来、经过什么处理、由谁确认。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://www.w3.org/TR/prov-o/" target="_blank" rel="noopener">W3C · PROV-O ↗</a></div>
 <details><summary>读图说明</summary><p>Agent 输出冲突合同和两份记录的来源。Harness 按权限限制写入，生成待复核工单。复核人员核查时点和明细，确认后再计算。可用 PROV-O 的实体、活动和责任主体思路记录数据从哪里来、经过什么处理、由谁确认。</p></details></div>
-<div hidden data-title="未来展望：本体与大模型如何协作？" data-note="以下是工程展望与试点建议。模型可以提出概念映射，业务人员审核定义，系统用历史案例回放验证。最终能否推广，要看错误、成本与维护工作量。" data-index="15   /   OUTLOOK 57   /   57 如果明天银行换了字段名，系统还能算对吗？ 当前可做 可追溯的语义层 维护版本与来源 检查证据完整率 近期试点 AI 推荐映射 人工确认后回放 检查错误合并率 长期探索 跨机构语义协作 保留各自权限边界 评估兼容与维护成本 试点方法：用同一批已核对的贷款样本，对比人工流程与模型辅助流程。 最后一问    当模型、数据或口径变化时，你能否重现当时的答案并说明依据？">
+<div hidden data-title="未来展望：本体与大模型如何协作？" data-note="以下是工程展望与试点建议。模型可以提出概念映射，业务人员审核定义，系统用历史案例回放验证。最终能否推广，要看错误、成本与维护工作量。" data-index="15   /   OUTLOOK 57 如果明天银行换了字段名，系统还能算对吗？ 当前可做 可追溯的语义层 维护版本与来源 检查证据完整率 近期试点 AI 推荐映射 人工确认后回放 检查错误合并率 长期探索 跨机构语义协作 保留各自权限边界 评估兼容与维护成本 试点方法：用同一批已核对的贷款样本，对比人工流程与模型辅助流程。 最后一问    当模型、数据或口径变化时，你能否重现当时的答案并说明依据？">
 <a href="diagrams/57.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/57.svg" alt="第一步保留今天已经能做的版本管理和来源追踪。第二步在只读环境评估模型推荐的映射。未来可探索跨机构语义协作，但要解决口径差异、隐私、授权和版本兼容。若错误合并增加或证据缺失，应回退到已审核的规则。"></a>
 <div class="credit">作者展望 · 来源追踪参考 <a href="https://www.w3.org/TR/prov-o/" target="_blank" rel="noopener">W3C · PROV-O ↗</a></div>
 <details><summary>读图说明</summary><p>第一步保留今天已经能做的版本管理和来源追踪。第二步在只读环境评估模型推荐的映射。未来可探索跨机构语义协作，但要解决口径差异、隐私、授权和版本兼容。若错误合并增加或证据缺失，应回退到已审核的规则。</p></details></div>
+<!-- 第 58 页 -->
+<div hidden data-title="AI 会替代谁？先分清任务、岗位与公司" data-note="本章是情景分析。没有证据能够保证某个职业或公司永远安全。每次判断都要说明任务、时点与替代方案。">
+<div class="lesson"><h3>一份报告只要五分钟，谁还愿意付钱？</h3>
+<div class="blocks"><div><small>01</small><b>任务</b><p>如果客户能自己生成同等质量的报告，写初稿的价格就会承压。</p></div>
+<div><small>02</small><b>岗位</b><p>客户仍要核对来源、处理矛盾和决定行动。剩余工作可能交给更少的人。</p></div>
+<div><small>03</small><b>公司</b><p>客户若能绕过原服务商直接解决问题，公司即使内部更高效，也可能失去收入。</p></div>
+</div>
+<p class="take">相对稳健的位置，通常在发现真实问题、取得可靠证据、协调各方并对结果负责的环节。</p></div>
+
+</div>
+<!-- 第 59 页 -->
+<div hidden data-title="研究证据：任务暴露、效率与就业" data-note="不同国家、企业、岗位和经验水平的结果可能不同。评估自身业务时，补看客户需求、复购和招聘变化。">
+<div class="lesson"><h3>四分之一与 15%，分别告诉我们什么？</h3>
+<div class="blocks"><div><small>01</small><b>全球职业暴露</b><p>ILO 2025 年估计，全球约四分之一的劳动者所在职业有一定程度的生成式 AI 暴露。</p></div>
+<div><small>02</small><b>一项企业研究</b><p>针对 5,172 名客服人员的研究发现，使用 AI 助手后，平均每小时解决的问题增加了 15%。</p></div>
+<div><small>03</small><b>就业结果仍取决于需求</b><p>节省的时间可能用来接更多工单、提高服务质量，也可能减少招聘。要看企业怎样使用产能。</p></div>
+</div>
+<p class="take">前一个数字衡量潜在影响，后一个数字衡量特定场景的产出。两者都不能当作裁员比例。</p></div>
+<div class="credit">研究资料 · <a href="https://www.ilo.org/sites/default/files/2025-05/Research%20brief_GenAI%202025%20Update.pdf" target="_blank" rel="noopener">ILO 2025 ↗</a> · <a href="https://academic.oup.com/qje/article/140/2/889/7990658" target="_blank" rel="noopener">Generative AI at Work，QJE 2025 ↗</a></div>
+</div>
+<!-- 第 60 页 -->
+<div hidden data-title="发展方向：从回答问题到受托执行" data-note="未来存在分支。校验成本下降会扩大自动化范围；若系统集成、纠错或获客更贵，企业仍可能保留人工服务。">
+<div class="lesson"><h3>能力继续增强，哪道门会先打开？</h3>
+<div class="blocks"><div><small>01</small><b>辅助生成</b><p>模型能起草、比较与总结。任务交给人验收。看改稿时间和遗漏率。</p></div>
+<div><small>02</small><b>受控执行</b><p>Agent 连接系统，Harness 限制权限，本体统一口径。看无需人工返工的完成率。</p></div>
+<div><small>03</small><b>跨流程委托</b><p>如果证据可查、执行可撤销、责任明确，更多环节才有条件连起来。看严重错误与总成本。</p></div>
+</div>
+<p class="take">这三种方式可以长期并存。能力更强后，是否扩大授权仍取决于实际失败的代价。</p></div>
+<div class="credit">评测边界 · <a href="https://metr.org/time-horizons/" target="_blank" rel="noopener">METR · Time Horizons ↗</a></div>
+</div>
+<!-- 第 61 页 -->
+<div hidden data-title="AI 的极限：缺失事实、价值冲突与授权" data-note="物理操作、长任务可靠性与成本也在变化。对未来通用智能的最终上限和到达时间，目前无法给出可靠结论。">
+<div class="lesson"><h3>哪些困难不能只靠提高模型分数解决？</h3>
+<div class="blocks"><div><small>01</small><b>信息边界</b><p>两个世界呈现相同的合同文本，但其中一个已口头变更。若没有其他证据，单看文本无法区分。</p></div>
+<div><small>02</small><b>目标边界</b><p>同一家庭可能同时追求公平、照护和企业控制权。AI 能比较方案，排序仍需要当事人表达和协商。</p></div>
+<div><small>03</small><b>制度边界</b><p>系统可以模拟签批意见。谁有权代表机构作出承诺、谁承担后果，要看授权和治理安排。</p></div>
+</div>
+<p class="take">接入新证据能缓解信息不足，明确目标能减少歧义，制度也会改变。今天的限制不能直接当成永久优势。</p></div>
+
+</div>
+<!-- 第 62 页 -->
+<div hidden data-title="交互实验：单步 99%，整条流程能成功吗？" data-note="实验中的 99% 是可调假设，不代表任何产品的实测准确率。不要用这个结果估算职业替代率。">
+<div class="lesson"><h3>如果每一步都必须正确</h3>
+<div class="blocks"><div><small>01</small><b>设定</b><p>假设各步独立、成功率相同，任一步失败都导致整体失败，没有复核或重试。</p></div>
+<div><small>02</small><b>计算</b><p>连续 n 步全部成功的概率为 pⁿ。把步骤数从 1 调到 20，再调到 100。</p></div>
+<div><small>03</small><b>改进</b><p>在高代价步骤前加入独立验证、检查点或人工复核，再用真实任务回放测效果。</p></div>
+</div>
+<p class="take">这只是概率模型，用来解释误差累积。真实流程会出现相关错误、重试和恢复。</p></div>
+<div class="experiment">
+<label>单步成功率 <output id="probText">99%</output><input type="range" id="prob" min="90" max="100" step="0.1" value="99"></label>
+<label>步骤数 <output id="stepsText">20</output><input type="range" id="steps" min="1" max="100" value="20"></label>
+<div><b>全部成功</b> <output id="overall" aria-live="polite"></output><progress id="successBar" max="100" value="0" aria-label="完整任务成功率"></progress></div></div>
+</div>
+<!-- 第 63 页 -->
+<div hidden data-title="个人：怎样判断自己的工作有多容易被替代？" data-note="资历、创造力和人际沟通都可能被工具部分替代。更有用的指标是你解决了哪些难例，减少了多少返工，赢得了多少重复委托。">
+<div class="lesson"><h3>拆开上周的任务，别只看职位名称</h3>
+<div class="blocks"><div><small>01</small><b>先交给 AI 试做</b><p>输入清晰、结果容易验收、错误能撤回。例如从测试记录中生成周报。</p></div>
+<div><small>02</small><b>人机协作</b><p>证据分散、结果能查证，但错误代价高。例如分析银行余额冲突，列出待核实记录。</p></div>
+<div><small>03</small><b>优先练习</b><p>问出未说出口的需求，核验关键事实，谈妥冲突目标，处理例外并跟踪结果。</p></div>
+</div>
+<p class="take">压力测试：如果同事也能用同一个模型，客户为什么还愿意点名找你？请用一次可核查的结果回答。</p></div>
+
+</div>
+<!-- 第 64 页 -->
+<div hidden data-title="公司：模型便宜十倍后，利润留给谁？" data-note="在固定成本和其他条件不变的假设下，需要两倍订单才能维持原有总贡献。此例只演示商业逻辑。数据、品牌和牌照都不自动保证利润。">
+<div class="lesson"><h3>同样的工具，客户为什么继续向你付费？</h3>
+<div class="blocks"><div><small>01</small><b>客户入口</b><p>客户直接找你，还是经由一个随时能替换供应商的平台？看直接续约与转介绍。</p></div>
+<div><small>02</small><b>履约能力</b><p>能否合法取得一手信息，连接业务系统，处理异常并完成交付？看同行需要多久才能复现。</p></div>
+<div><small>03</small><b>反馈与成本</b><p>能否把结果持续转为有授权的评测样本？把模型、人工复核、获客和返工都记入单笔成本。</p></div>
+</div>
+<p class="take">假设每单收入从 100 降到 60，可变成本从 70 降到 45。虽然成本下降，单笔贡献仍从 30 降到 15。</p></div>
+
+</div>
+<!-- 第 65 页 -->
+<div hidden data-title="银行与律所：下一步把时间投在哪里？" data-note="这两个例子是工作设计建议。即使最终需要人负责，团队人数仍可能减少。用下面的自测把判断落到自己的工作上。">
+<div class="lesson"><h3>如果明天初稿免费，客户还缺什么？</h3>
+<div class="blocks"><div><small>01</small><b>银行技术负责人</b><p>AI 找到 20 万元差异。你要确认权威数据、协调业务口径、制定回退条件，并检查修复后是否再发。</p></div>
+<div><small>02</small><b>家族传承律师</b><p>AI 列出条款差异。你要分别听取意愿，查明事实，发现利益冲突，推动各方形成能执行的安排。</p></div>
+<div><small>03</small><b>未来 30 天</b><p>挑一个重复任务，先测人工基线，再做小范围对照。记录总用时、重大遗漏、复核成本和客户反馈。</p></div>
+</div>
+<p class="take">把能标准化的步骤交给工具，把省下的时间投向证据、判断、关系和交付。每次扩大自动化范围前，都要重新验证。</p></div>
+<p><a href="#futureQuiz">填写个人与公司自测，查看参考答案 ↓</a></p>
+</div>
 </div>
 <div class="row" id="tools"><button id="prev">← 上一页</button><b id="count"></b><a target="_blank" rel="noopener" id="full" hidden>放大 ↗</a><button id="next">下一页 →</button></div>
 <p id="caption" aria-live="polite"></p></section>
-<aside hidden id="toc" aria-label="课件目录"><div class="row"><b>目录 · <span id="total">57</span> 页</b><button type="button" id="tocClose">收起目录</button></div><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
+<aside hidden id="toc" aria-label="课件目录"><div class="row"><b>目录 · <span id="total">65</span> 页</b><button type="button" id="tocClose">收起目录</button></div><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
 </div>
 <article id="agent"><small>扩展 01　/　从模型到系统</small>
 <h2>模型会翻译，为什么还会发出昨天的早报？</h2>
@@ -665,10 +748,15 @@ SELECT ?firm ?loan ?balance WHERE {
 <details><summary>查看参考答案</summary><p>600 万元只算 A。1,000 万元是已核验的集团成员 A 和 B 的合同本金合计。1,600 万元把 L1 的报表副本又算了一次。若副本变为 620 万元，应按示例流程暂停并复核。</p></details>
 <label>7. 模型建议把“集团客户”映射成“借款人”，你会怎样验证？<textarea rows="3" placeholder="至少给出一个反例和一个验收指标"></textarea></label>
 <details><summary>查看参考答案</summary><p>用同一集团的两个借款法人作为反例。若把集团与借款人合并，会丢失合同归属。对已核验样本回放，比较错误合并率、漏匹配率和证据完整率，再由业务人员决定是否采用。</p></details>
+<h3 id="futureQuiz">AI 替代风险 · 个人与公司</h3>
+<label>8. 选一项每周都做的工作。哪一步能交给 AI，哪一步还需要你？<textarea rows="3" placeholder="任务、判定标准、出错代价、需要补的证据"></textarea></label>
+<details><summary>查看参考答案</summary><p>例如核对余额，工具负责找差异，负责人核对权威来源。先在历史样本上测漏报率和总复核时间，异额未解释时暂停出具结论。</p></details>
+<label>9. 如果竞争者也能使用相同模型，公司还剩什么优势？怎样验证？<textarea rows="3" placeholder="用客户续约、结果质量或交付成本说明"></textarea></label>
+<details><summary>查看参考答案</summary><p>例如律所持续协调家庭成员并跟踪方案执行。回访客户，区分他们为文件、协调还是执行付费，再比较同类事项的复购与转介绍、返工时间和单笔贡献。</p></details>
 </article>
 <footer>前 34 页为依据原稿改写的 HTML 讲义，可点击各页原图对照。扩展页含教学架构图、虚构银行案例和作者展望。键盘左右键可翻页。<br>
 延伸阅读　<a href="https://arxiv.org/abs/2305.18290">DPO</a> · <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a> · <a href="https://arxiv.org/abs/2411.15124">Tülu 3</a> · <a href="https://www.anthropic.com/engineering/building-effective-agents">Agent 与工作流</a> · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">长任务 Harness</a> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Agent 评测</a> · <a href="/ai-infra/">返回打卡</a></footer></main>
-<script src="reader.js"></script>
+<script src="reader.js?v=65"></script>
 </html>
 
 

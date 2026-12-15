@@ -21,12 +21,18 @@ article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-widt
 #native details p{line-height:1.8}
 #choices{display:flex;flex-wrap:wrap;gap:10px}
 #feedback{display:block;margin:12px 0;color:#215f5e}
+/* 首次打开时目录不占宽度。手机上把展开的目录放在当前页上方。 */
+.reader.compact{grid-template-columns:minmax(0,1fr)}
+.readerTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#tocToggle,#tocClose{white-space:nowrap;font-size:14px;padding:5px 12px;color:#4148b5;background:#f1f4ff}
+#tocClose{display:none}
+@media(max-width:800px){#toc{grid-row:1}#tocClose{display:block}.readerTop small{letter-spacing:.04em}}
 </style>
 <nav><a href="/ai-infra/"><b>← AI Infra</b></a><a href="?p=1#reader">原稿</a><a href="?p=35#reader">Agent 与 Harness</a><a href="?p=43#reader">Ontology 本体</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
 <main>
 <header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。34 页原稿图解 + 14 张架构图 · Agent、Harness 与 Ontology · 共 48 页</p></header>
-<div class="reader" id="reader">
-<section><small id="part"></small><h2 id="title"></h2>
+<div class="reader compact" id="reader">
+<section><div class="readerTop"><small id="part"></small><button type="button" id="tocToggle" aria-controls="toc" aria-expanded="false">展开目录</button></div><h2 id="title"></h2>
 <a id="zoom" target="_blank" rel="noopener" aria-label="在新标签页查看大图"><img id="slide" width="1376" height="768" src="slides/01.webp" alt="原稿首页"></a>
 <!-- HTML 幻灯片的标题、正文和导读都进入目录索引。 -->
 <div id="native" hidden>
@@ -94,7 +100,7 @@ article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-widt
 </div>
 <div class="row" id="tools"><button id="prev">← 上一页</button><b id="count"></b><a href="slides/01.webp" target="_blank" rel="noopener" id="full">放大 ↗</a><button id="next">下一页 →</button></div>
 <p id="caption" aria-live="polite"></p></section>
-<aside><b>目录 · 48 页</b><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
+<aside hidden id="toc" aria-label="课件目录"><div class="row"><b>目录 · 48 页</b><button type="button" id="tocClose">收起目录</button></div><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
 </div>
 <article id="agent"><small>扩展 01　/　从模型到系统</small>
 <h2>模型会翻译，为什么还会发出昨天的早报？</h2>
@@ -289,13 +295,18 @@ extra.forEach(card=>pages.push([card.dataset.title,card.dataset.note,card.datase
 
 let page=1;
 function menu(){
+ if(el('toc').hidden)return;
  const q=el('find').value.trim().toLowerCase(), list=el('list');
  list.replaceChildren();
  pages.forEach(([title,note,body=""],i)=>{
   if(!(num(i+1)+title+note+body).toLowerCase().includes(q))return;
   const b=document.createElement('button'),s=document.createElement('span');
   s.textContent=num(i+1);b.append(s,title);
-  b.onclick=()=>{show(i+1);el('reader').scrollIntoView()};
+  b.onclick=()=>{
+   show(i+1);
+   if(window.matchMedia('(max-width:800px)').matches)setDirectory(false);
+   el('reader').scrollIntoView();
+  };
   list.append(b);if(i+1===page)b.setAttribute('aria-current','page');
  });
  if(!list.children.length)list.textContent='未匹配到导读，试试其他关键词。';
@@ -322,6 +333,24 @@ function show(n,update=true){
  if(update)history.replaceState(null,'','?p='+page+'#reader');
  menu();
 }
+// 展开后重新定位当前页。收起时保留本次搜索，刷新页面则恢复收起状态。
+function setDirectory(open){
+ const toggle=el('tocToggle');
+ el('toc').hidden=!open;
+ el('reader').classList.toggle('compact',!open);
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.textContent=open?'收起目录':'展开目录';
+ if(open){
+  menu();
+  if(window.matchMedia('(max-width:800px)').matches)el('reader').scrollIntoView();
+  el('find').focus({preventScroll:true});
+ }else toggle.focus({preventScroll:true});
+}
+el('tocToggle').onclick=()=>setDirectory(el('toc').hidden);
+el('tocClose').onclick=()=>setDirectory(false);
+el('reader').addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!el('toc').hidden)setDirectory(false);
+});
 el('find').oninput=menu;
 el('prev').onclick=()=>show(page-1);el('next').onclick=()=>show(page+1);
 document.addEventListener('keydown',e=>{

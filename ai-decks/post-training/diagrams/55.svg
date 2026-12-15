@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>交互核对：600、1,000、1,600，哪个数对？</title><desc>对账顺序为先确定成员，再按合同、日期和币种核对重复记录。这里规定台账为权威来源，副本完全相同才可排除。如果同键金额冲突，应中止自动合计并复核。真实分笔提款场景还需加入借据等明细标识。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">13   /   RECONCILIATION</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">55   /   57</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">三行数据为何只有两笔贷款？</text>
+<rect x="43" y="152" width="272" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="179.0" y="196.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">贷款台账</text>
+<text x="179.0" y="227.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">A · L1 · 600</text>
+<rect x="414" y="152" width="284" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="556.0" y="208.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">计入 600</text>
+<path d="M315 200H414" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="43" y="297" width="272" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="179.0" y="341.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">报表副本</text>
+<text x="179.0" y="372.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">A · L1 · 600</text>
+<rect x="414" y="297" width="284" height="96" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
+<text x="556.0" y="353.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">重复，排除</text>
+<path d="M315 345H414" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="43" y="442" width="272" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="179.0" y="486.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">贷款台账</text>
+<text x="179.0" y="517.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">B · L2 · 400</text>
+<rect x="414" y="442" width="284" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="556.0" y="498.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">计入 400</text>
+<path d="M315 490H414" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="847" y="283" width="304" height="124" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="999.0" y="341.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">集团余额 1,000</text>
+<text x="999.0" y="372.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">人民币万元</text>
+<path d="M698 200H775V317H847" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M698 490H775V374H847" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">只看 A 得到 600；直接相加得到 1,600；按集团范围去重后得到 1,000 万元。</text>
+</svg>

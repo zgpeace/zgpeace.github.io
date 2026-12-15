@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>FIBO 与 LEI：把主体、角色和合同连起来</title><desc>下图借鉴金融本体的建模方法，使用虚构标识和简化关系。集团 G 的报告名单已核验 A、B 两个成员。实务中应核对来源、有效期和报告例外。会计并表关系不能单独证明最终受益所有权，也不能直接替代某项监管分组规则。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">12   /   FINANCIAL ONTOLOGY</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">54   /   57</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">名字相似的两家公司，应该汇总到同一集团吗？</text>
+<rect x="45" y="303" width="263" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="176.5" y="347.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">集团 G</text>
+<text x="176.5" y="378.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">已核验报告范围</text>
+<rect x="465" y="175" width="264" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="597.0" y="219.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">法人 A</text>
+<text x="597.0" y="250.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">主体标识 A</text>
+<rect x="886" y="175" width="264" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="1018.0" y="219.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">合同 L1</text>
+<text x="1018.0" y="250.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">未偿本金 600</text>
+<path d="M308 351H388V223H465" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M729 223H886" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<text x="807" y="200" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">借款人</text>
+<rect x="465" y="432" width="264" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="597.0" y="476.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">法人 B</text>
+<text x="597.0" y="507.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">主体标识 B</text>
+<rect x="886" y="432" width="264" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="1018.0" y="476.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">合同 L2</text>
+<text x="1018.0" y="507.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">未偿本金 400</text>
+<path d="M308 351H388V480H465" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M729 480H886" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<text x="807" y="457" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">借款人</text>
+<text x="388" y="325" font-size="19" fill="#bfd1ea" font-weight="400" text-anchor="end">成员</text>
+<text x="813" y="355" font-size="22" fill="#bfd1ea" font-weight="400" text-anchor="middle">单位：人民币万元</text>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">别把名称相似当作并表依据。主体匹配、集团归属、合同归属需要分别核实。</text>
+</svg>

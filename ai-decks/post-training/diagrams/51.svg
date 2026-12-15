@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>Palantir Foundry 的业务本体</title><desc>从集群监控和部署清单读取数据，用稳定标识关联 Cluster、Deployment、Service。在这个教学设计里，Agent 只能提出新建排查工单的请求。动作先校验提交条件与用户权限，再生成关联 S1 的工单，生产流量保持不变。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">09   /   OPERATIONAL ONTOLOGY</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">51   /   57</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">怎样把依赖关系接到可执行的业务动作？</text>
+<rect x="37" y="152" width="282" height="399" rx="20" fill="#102542" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="57" y="186" font-size="21" fill="#8bb8ff" font-weight="700" text-anchor="start">来源   /   Data</text>
+<rect x="375" y="152" width="448" height="399" rx="20" fill="#102542" stroke="#cab2ff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="395" y="186" font-size="21" fill="#cab2ff" font-weight="700" text-anchor="start">业务语义   /   Ontology</text>
+<rect x="883" y="152" width="283" height="399" rx="20" fill="#102542" stroke="#71ebcc" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="903" y="186" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">业务应用   /   App</text>
+<rect x="57" y="211" width="241" height="74" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="177.5" y="256.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">集群监控</text>
+<rect x="57" y="322" width="241" height="74" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="177.5" y="367.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">部署清单</text>
+<rect x="57" y="433" width="241" height="74" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="177.5" y="478.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">路由配置</text>
+<rect x="402" y="210" width="395" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="599.5" y="254.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">对象与属性</text>
+<text x="599.5" y="285.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">集群 C1 · 状态告警</text>
+<rect x="402" y="335" width="395" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="599.5" y="379.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">对象间的链接</text>
+<text x="599.5" y="410.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">S1 → D1 → C1</text>
+<rect x="402" y="461" width="395" height="67" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
+<text x="599.5" y="502.5" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">动作类型 · 创建工单</text>
+<rect x="905" y="212" width="239" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="1024.5" y="256.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">排查界面</text>
+<text x="1024.5" y="287.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">展示影响路径</text>
+<rect x="905" y="430" width="239" height="96" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
+<text x="1024.5" y="474.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">提交请求</text>
+<text x="1024.5" y="505.0" font-size="20" fill="#ffd08c" font-weight="400" text-anchor="middle">权限与条件</text>
+<path d="M319 351H375" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M823 260H905" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M1025 308V430" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M905 494H797" stroke="#ffd08c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#affd08c)"/>
+<path d="M600 461V431" stroke="#ffd08c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 7" marker-end="url(#affd08c)"/>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">区分    W3C 标准定义知识表达与校验方式，业务平台还要管理动作、权限和写入。</text>
+</svg>

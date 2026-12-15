@@ -1,47 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>本体与知识图谱：从类型到实例</title><desc>记录 D1 runsOn C1 表示部署 D1 运行在集群 C1。S1 同时路由至 D1、D2，S2 只记录了到 D2 的路由。两份部署都提供 V7 版本。若 C1 告警，追踪 runsOn 和 routesTo 即可找到 S1。</desc><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>本体解决的问题：同名异义与重复统计</title><desc>假设 CRM 一行代表一个法人，贷款台账一行代表一份合同，报表一行代表一个集团。同样叫客户的字段可能引用三种不同对象。跨系统需要核对标识来源，确认一条记录究竟代表谁，以及在哪个时间点有效。</desc><defs>
 <marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
 <marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
 <marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
 <marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
 </defs><rect width="1200" height="680" fill="#0a1931"/>
-<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">02   /   RDF KNOWLEDGE GRAPH</text>
-<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">44   /   48</text>
-<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">同一个模型版本，两份部署，两条依赖路径</text>
-<rect x="45" y="165" width="215" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
-<text x="152.5" y="209.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">服务 S1</text>
-<text x="152.5" y="240.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">Service</text>
-<rect x="456" y="165" width="225" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
-<text x="568.5" y="209.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">部署 D1</text>
-<text x="568.5" y="240.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">Deployment</text>
-<rect x="936" y="165" width="220" height="96" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
-<text x="1046.0" y="209.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">集群 C1</text>
-<text x="1046.0" y="240.0" font-size="20" fill="#ffd08c" font-weight="400" text-anchor="middle">告警</text>
-<path d="M260 213H456" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
-<text x="357" y="192" font-size="21" fill="#bfd1ea" font-weight="400" text-anchor="middle">routesTo</text>
-<path d="M681 213H936" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
-<text x="808" y="192" font-size="21" fill="#71ebcc" font-weight="400" text-anchor="middle">runsOn</text>
-<rect x="45" y="434" width="215" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
-<text x="152.5" y="478.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">服务 S2</text>
-<text x="152.5" y="509.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">Service</text>
-<rect x="456" y="434" width="225" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
-<text x="568.5" y="478.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">部署 D2</text>
-<text x="568.5" y="509.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">Deployment</text>
-<rect x="936" y="434" width="220" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
-<text x="1046.0" y="478.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">集群 C2</text>
-<text x="1046.0" y="509.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">正常</text>
-<path d="M260 482H456" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
-<text x="357" y="461" font-size="21" fill="#bfd1ea" font-weight="400" text-anchor="middle">routesTo</text>
-<path d="M681 482H936" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
-<text x="808" y="461" font-size="21" fill="#71ebcc" font-weight="400" text-anchor="middle">runsOn</text>
-<path d="M153 261V353H370V449H456" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
-<text x="263" y="335" font-size="21" fill="#bfd1ea" font-weight="400" text-anchor="middle">routesTo</text>
-<rect x="779" y="302" width="247" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
-<text x="902.5" y="346.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">版本 V7</text>
-<text x="902.5" y="377.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">ModelVersion</text>
-<path d="M568 261V323H779" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
-<path d="M568 434V376H779" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
-<text x="674" y="309" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">serves</text>
-<text x="674" y="405" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">serves</text>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">02   /   SEMANTIC MISMATCH</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">44   /   57</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">三张表都有 customer_id，能直接关联吗？</text>
+<rect x="46" y="157" width="303" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="197.5" y="201.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">客户管理</text>
+<text x="197.5" y="232.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">C17 · 一家企业</text>
+<rect x="461" y="157" width="295" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="608.5" y="201.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">法人 A</text>
+<text x="608.5" y="232.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">统一主体标识</text>
+<path d="M349 205H461" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="46" y="299" width="303" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="197.5" y="343.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">贷款台账</text>
+<text x="197.5" y="374.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">B09 · 借款方编号</text>
+<rect x="461" y="299" width="295" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="608.5" y="343.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">借款人角色</text>
+<text x="608.5" y="374.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">通过合同 L1 指向 A</text>
+<path d="M349 347H461" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="46" y="441" width="303" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="197.5" y="485.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">集团报表</text>
+<text x="197.5" y="516.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">G01 · 汇总客户</text>
+<rect x="461" y="441" width="295" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="608.5" y="485.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">集团 G</text>
+<text x="608.5" y="516.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">按报告日确认成员</text>
+<path d="M349 489H461" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="881" y="299" width="275" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="1018.5" y="343.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">可比较的口径</text>
+<text x="1018.5" y="374.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">同一主体 · 同一时点</text>
+<path d="M756 205H819V347H881" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M756 347H819V347H881" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M756 489H819V347H881" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
 <path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
-<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">读图    S1 有一条路径经过 C1，另一条经过 C2。S2 仅记录了到 C2 的路径。</text>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">边界    本体说明应该匹配什么，具体记录是否同一主体仍要靠标识和证据核验。</text>
 </svg>

@@ -1,33 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>Ontology 本体：定义概念和关系</title><desc>例子中，模型版本是可部署的制品，部署是运行中的实例，集群提供算力，服务负责接收请求。同一版本可以有多份部署。把版本和部署混为一谈，容易把另一个集群上的副本也算进故障范围。</desc><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>Ontology 的来历：从哲学到知识工程</title><desc>20 世纪 90 年代初，知识库常依赖各自的表示语言。Gruber 在 1993 年发表的论文讨论如何让知识描述跨系统共享和复用。工程里的本体就是把领域概念、关系和约定写清楚，让人能审核、程序能使用。</desc><defs>
 <marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
 <marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
 <marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
 <marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
 </defs><rect width="1200" height="680" fill="#0a1931"/>
-<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">01   /   DOMAIN ONTOLOGY</text>
-<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">43   /   48</text>
-<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">GPU 集群告警，哪些推理服务可能受影响？</text>
-<rect x="35" y="145" width="1130" height="417" rx="20" fill="#102542" stroke="#cab2ff" stroke-width="2" stroke-dasharray="7 6"/>
-<text x="55" y="179" font-size="21" fill="#cab2ff" font-weight="700" text-anchor="start">概念层   /   类与对象属性</text>
-<rect x="76" y="292" width="228" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
-<text x="190.0" y="336.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">推理服务</text>
-<text x="190.0" y="367.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">Service</text>
-<rect x="470" y="292" width="237" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
-<text x="588.5" y="336.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">部署</text>
-<text x="588.5" y="367.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">Deployment</text>
-<rect x="889" y="199" width="232" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
-<text x="1005.0" y="243.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">算力集群</text>
-<text x="1005.0" y="274.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">Cluster</text>
-<rect x="889" y="415" width="232" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
-<text x="1005.0" y="459.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">模型版本</text>
-<text x="1005.0" y="490.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">ModelVersion</text>
-<path d="M304 340H470" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
-<text x="387" y="317" font-size="21" fill="#bfd1ea" font-weight="400" text-anchor="middle">routesTo</text>
-<path d="M707 320H765V247H889" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
-<text x="823" y="227" font-size="21" fill="#71ebcc" font-weight="400" text-anchor="middle">runsOn</text>
-<path d="M707 360H765V463H889" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
-<text x="823" y="444" font-size="21" fill="#71ebcc" font-weight="400" text-anchor="middle">serves</text>
-<text x="390" y="485" font-size="23" fill="#bfd1ea" font-weight="400" text-anchor="middle">数据属性示例    部署 → 副本数 → 整数</text>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">01   /   ORIGINS</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">43   /   57</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">为什么两套系统都认识“客户”，却没法一起算账？</text>
+<rect x="48" y="183" width="317" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="206.5" y="227.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">哲学问题</text>
+<text x="206.5" y="258.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">什么存在？如何分类？</text>
+<rect x="442" y="183" width="317" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="600.5" y="227.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">知识工程问题</text>
+<text x="600.5" y="258.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">不同系统能否共享知识？</text>
+<rect x="834" y="183" width="317" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="992.5" y="227.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">领域模型</text>
+<text x="992.5" y="258.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">类、关系、属性与公理</text>
+<path d="M365 231H442" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M759 231H834" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<rect x="48" y="336" width="1103" height="216" rx="20" fill="#102542" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="68" y="370" font-size="21" fill="#8bb8ff" font-weight="700" text-anchor="start">把抽象问题落到银行的客户主数据里</text>
+<rect x="76" y="405" width="277" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="214.5" y="449.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">客户是谁？</text>
+<text x="214.5" y="480.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">公司 A</text>
+<rect x="461" y="405" width="277" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="599.5" y="449.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">扮演什么角色？</text>
+<text x="599.5" y="480.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">合同 L1 的借款人</text>
+<rect x="846" y="405" width="277" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="984.5" y="449.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">与谁有关联？</text>
+<text x="984.5" y="480.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">集团 G 的并表成员</text>
 <path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
-<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">建模关键    一个版本可以部署多次。要判断故障影响，需要定位具体部署。</text>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">思考    公司 A 签了两份合同。客户数量和合同数量应该一样吗？</text>
 </svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>未来展望：本体与大模型如何协作？</title><desc>第一步保留今天已经能做的版本管理和来源追踪。第二步在只读环境评估模型推荐的映射。未来可探索跨机构语义协作，但要解决口径差异、隐私、授权和版本兼容。若错误合并增加或证据缺失，应回退到已审核的规则。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">15   /   OUTLOOK</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">57   /   57</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">如果明天银行换了字段名，系统还能算对吗？</text>
+<rect x="42" y="173" width="332" height="121" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="208.0" y="229.5" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">当前可做</text>
+<text x="208.0" y="260.5" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">可追溯的语义层</text>
+<text x="208" y="349" font-size="23" fill="#bfd1ea" font-weight="400" text-anchor="middle">维护版本与来源</text>
+<text x="208" y="400" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="middle">检查证据完整率</text>
+<rect x="433" y="173" width="332" height="121" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="599.0" y="229.5" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">近期试点</text>
+<text x="599.0" y="260.5" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">AI 推荐映射</text>
+<text x="599" y="349" font-size="23" fill="#bfd1ea" font-weight="400" text-anchor="middle">人工确认后回放</text>
+<text x="599" y="400" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="middle">检查错误合并率</text>
+<rect x="824" y="173" width="332" height="121" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="990.0" y="229.5" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">长期探索</text>
+<text x="990.0" y="260.5" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">跨机构语义协作</text>
+<text x="990" y="349" font-size="23" fill="#bfd1ea" font-weight="400" text-anchor="middle">保留各自权限边界</text>
+<text x="990" y="400" font-size="22" fill="#f5f9ff" font-weight="700" text-anchor="middle">评估兼容与维护成本</text>
+<rect x="80" y="465" width="1040" height="85" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="600.0" y="515.5" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">试点方法：用同一批已核对的贷款样本，对比人工流程与模型辅助流程。</text>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">最后一问    当模型、数据或口径变化时，你能否重现当时的答案并说明依据？</text>
+</svg>

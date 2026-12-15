@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>银行 Agent：给出数字，也交付证据</title><desc>Agent 输出冲突合同和两份记录的来源。Harness 按权限限制写入，生成待复核工单。复核人员核查时点和明细，确认后再计算。可用 PROV-O 的实体、活动和责任主体思路记录数据从哪里来、经过什么处理、由谁确认。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">14   /   AUDIT TRAIL</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">56   /   57</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">如果两张表里的 L1 相差 20 万元怎么办？</text>
+<rect x="37" y="171" width="241" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="157.5" y="215.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">台账 L1</text>
+<text x="157.5" y="246.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">600 万元</text>
+<rect x="37" y="420" width="241" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="157.5" y="464.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">副本 L1</text>
+<text x="157.5" y="495.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">620 万元</text>
+<rect x="401" y="293" width="311" height="96" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
+<text x="556.5" y="337.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">同键金额冲突</text>
+<text x="556.5" y="368.0" font-size="20" fill="#ffd08c" font-weight="400" text-anchor="middle">差额 20 万元</text>
+<path d="M278 219H340V323H401" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M278 468H340V362H401" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="850" y="165" width="302" height="96" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
+<text x="1001.0" y="209.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">暂停自动汇总</text>
+<text x="1001.0" y="240.0" font-size="20" fill="#ffd08c" font-weight="400" text-anchor="middle">记录来源与快照</text>
+<rect x="850" y="415" width="302" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="1001.0" y="459.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">人工复核后重算</text>
+<text x="1001.0" y="490.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">保留确认人与依据</text>
+<path d="M712 341H780V213H850" stroke="#ffd08c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#affd08c)"/>
+<path d="M1001 261V415" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<text x="1035" y="347" font-size="21" fill="#71ebcc" font-weight="400" text-anchor="middle">复核</text>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">可审计的回答    哪些合同已纳入？哪些记录被排除？哪一项差异仍未解决？</text>
+</svg>

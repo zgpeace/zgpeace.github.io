@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>金融背景：为什么银行关心跨系统汇总？</title><desc>本例为虚构业务练习。只算指定报告日、同币种、同一银行账上的未偿贷款本金。集团范围采用教学设定的已核验并表成员名单。该数字不含未用额度等项目，不能当成监管风险暴露。BCBS 239 没有要求使用某一种本体技术。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">11   /   BANKING</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">53   /   57</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">银行问“集团一共借了多少”，难点在哪里？</text>
+<rect x="38" y="149" width="1124" height="405" rx="20" fill="#102542" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="58" y="183" font-size="21" fill="#8bb8ff" font-weight="700" text-anchor="start">虚构案例   /   甲银行 · 6 月 30 日 · 人民币万元</text>
+<rect x="70" y="223" width="328" height="114" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="234.0" y="276.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">对象范围</text>
+<text x="234.0" y="307.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">只看法人 A？</text>
+<text x="234" y="386" font-size="23" fill="#bfd1ea" font-weight="400" text-anchor="middle">还是包括子公司 B？</text>
+<rect x="435" y="223" width="328" height="114" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="599.0" y="276.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">金额口径</text>
+<text x="599.0" y="307.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">未偿本金？</text>
+<text x="599" y="386" font-size="23" fill="#bfd1ea" font-weight="400" text-anchor="middle">还是授信额度？</text>
+<rect x="800" y="223" width="328" height="114" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="964.0" y="276.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">时间与来源</text>
+<text x="964.0" y="307.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">当天台账？</text>
+<text x="964" y="386" font-size="23" fill="#bfd1ea" font-weight="400" text-anchor="middle">还是昨日同步副本？</text>
+<rect x="125" y="441" width="950" height="80" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="600.0" y="489.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">本次问题：集团 G 的已核验成员，在报告日还有多少未偿本金？</text>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">先固定范围、金额定义和报告日，再汇总。下面所有数字均为教学示例。</text>
+</svg>

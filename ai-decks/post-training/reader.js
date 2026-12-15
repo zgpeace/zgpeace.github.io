@@ -31,7 +31,7 @@ function show(n,update=true){
  const [title,note]=pages[page-1];
  el('title').textContent=title;el('caption').textContent=note;
  el('part').textContent=page<=8?'01 / 模型基础':page<=18?'02 / 算法对照':page<=25?'03 / 训练工程':page<=34?'04 / 推理与前沿':page<=42?'05 / AGENT 与 HARNESS　·　架构图解':page<=46?'06 / ONTOLOGY　·　起源与演进':page<=52?'06 / ONTOLOGY　·　建模与应用':page<=56?'06 / ONTOLOGY　·　金融案例':page===57?'06 / ONTOLOGY　·　未来展望':page<=62?'07 / AI 的发展与边界':'07 / 个人与公司的选择';
- // 原稿只通过链接打开，架构图在对应页首次显示时再加载。
+ // 原稿和架构图共用放大入口，浏览器按需加载图片。
  cards.forEach((card,i)=>card.hidden=i!==page-1);
  const image=cards[page-1].querySelector('img');
  el('full').hidden=!image;

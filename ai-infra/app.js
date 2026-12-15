@@ -105,6 +105,7 @@ function stats(){
 }
 // 根据当前选择同步任务、周列表、阶段进度和月历，避免跳转后显示旧状态。
 function render(){
+ if(window.renderLesson && $("steps"))renderLesson(plan[selected]);
  const {n,q,w,name,task,url}=plan[selected],r=records[n],s=stats(), pct=s.count/length*100;
  $('day').textContent=code(n);$('stage').textContent='M'+q+' · '+(w===0?'收尾':'W'+pad(w,3));
  $('date').textContent=(day(n)===local()?'今天 · ':'')+day(n)+' · 周'+'日一二三四五六'[new Date(day(n)).getUTCDay()];
@@ -127,7 +128,7 @@ function render(){
   el.innerHTML='<span class="badge"></span><span><b></b><small></small></span><span></span><em>›</em>';
   el.firstChild.textContent=records[i]?'✓':'';el.querySelector('b').textContent=code(i);
   el.querySelector('small').textContent=day(i).slice(5);el.children[2].textContent=plan[i].task;
-  el.onclick=()=>select(i);list.append(el)
+  el.onclick=()=>select(i,true);list.append(el)
  }
  calendar();$('origin').textContent=loaded.has(q)?'已读取 GitHub · M'+q:'内置计划 · M'+q;
 }
@@ -146,7 +147,7 @@ function calendar(){
   else{count++;if(records[n]){done++;btn.classList.add('ok')}
    if(day(n)===local())btn.classList.add('now');
    if(n===selected)btn.classList.add('focus');
-   btn.setAttribute('aria-label',day(n)+' '+code(n)+' '+plan[n].name+(records[n]?' 已完成':''));btn.onclick=()=>select(n)}
+   btn.setAttribute('aria-label',day(n)+' '+code(n)+' '+plan[n].name+(records[n]?' 已完成':''));btn.onclick=()=>select(n,true)}
   grid.append(btn)
  }
  $('summary').textContent='本月任务 '+done+'/'+count;
@@ -163,10 +164,14 @@ async function refresh(q){
  }catch{/* The embedded snapshot stays usable. */}
 }
 // 所有日期跳转共用这个入口，保证选中的任务与月历同步。
-function select(n){
+function select(n,detail=false,fromHash=false){
  if(!plan[n])return;
  selected=n;month=monthIndex(n);$('modal').close();render();refresh(plan[n].q);
- window.scrollTo({top:0,behavior:'instant'})
+ if(!fromHash)history.pushState(null,'','#'+code(n));
+ if(detail && $('lesson')){
+  $('lesson').focus({preventScroll:true});
+  $('lesson').scrollIntoView({block:'start'});
+ }else window.scrollTo({top:0,behavior:'instant'})
 }
 function popup(title,html){$('title').textContent=title;$('body').innerHTML=html;if(!$('modal').open)$('modal').showModal()}
 $('close').onclick=()=>$('modal').close();
@@ -176,7 +181,7 @@ $('resume').onclick=()=>{const x=plan.slice(1).find(i=>!records[i.n]);if(x)selec
 // 每阶段固定 30 天，编号从 1 起算。
 $('browse').onclick=()=>{
  popup('学习路线 · 180 天','<p>选择阶段，或输入任务编号跳转。</p><form class="row" id="jump"><input aria-label="任务编号" id="jumpn" type="number" inputmode="numeric" min="1" max="180" required placeholder="1 – 180"><button class="pill">前往</button></form><div id="phases"></div>');
- $('jump').onsubmit=e=>{e.preventDefault();select(Number($('jumpn').value))};
+ $('jump').onsubmit=e=>{e.preventDefault();select(Number($('jumpn').value),true)};
  labels.forEach((title,i)=>{
   const b=document.createElement('button'),begin=i*30+1,end=begin+29;b.className='phase spread';
   b.innerHTML='<span>M'+(i+1)+'　'+title+'</span><small>'+code(begin)+' – '+code(end)+'</small>';b.onclick=()=>select(begin);$('phases').append(b)
@@ -242,3 +247,20 @@ for(const [name,href] of [['GitHub · 完整学习路线',tree],['课程、论�
  const a=document.createElement('a');a.textContent=name;a.href=href;a.target='_blank';a.rel='noopener';const arrow=document.createElement('span');arrow.textContent='↗';a.append(arrow);$('links').append(a)
 }
 render();refresh(plan[selected].q);
+
+
+// 同一个编号也可重复点击。浏览器前进、后退和外部直达链接共用同一入口。
+if($('lesson')){
+ const openHash=()=>{
+  const match=location.hash.match(/^#D(\d{3})$/i);
+  if(match && plan[+match[1]])select(+match[1],true,true);
+  else if(!location.hash)select(current(),false,true);
+ };
+ for(const id of ['day','task'])$(id).onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();select(selected,true,location.hash==='#'+code(selected));
+ };
+ $('logLesson').onclick=()=>$('finish').click();
+ window.addEventListener('hashchange',openHash);
+ if(location.hash)openHash();
+}

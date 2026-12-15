@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>SPARQL 查询：沿依赖路径找证据</title><desc>从固定对象 C1 出发，先匹配部署变量 ?d，再匹配服务变量 ?s。两条语句必须命中同一个 ?d。查询只返回 S1 和 D1。若把共同版本 V7 当作连接条件，就会错误扩大影响范围。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">03   /   SPARQL GRAPH PATTERN</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">45   /   48</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">怎样查到 S1，却不把 S2 算进去？</text>
+<rect x="37" y="145" width="646" height="416" rx="20" fill="#102542" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="57" y="179" font-size="21" fill="#8bb8ff" font-weight="700" text-anchor="start">SPARQL   /   在第 44 页的实例图中查询</text>
+<text x="79" y="246" font-size="25" fill="#f5f9ff" font-weight="400" text-anchor="start">PREFIX : &lt;https://example.org/ai/&gt;</text>
+<text x="79" y="303" font-size="25" fill="#f5f9ff" font-weight="400" text-anchor="start">SELECT DISTINCT ?s ?d WHERE {</text>
+<text x="79" y="360" font-size="25" fill="#71ebcc" font-weight="400" text-anchor="start">   ?d :runsOn :C1 .</text>
+<text x="79" y="417" font-size="25" fill="#71ebcc" font-weight="400" text-anchor="start">   ?s :routesTo ?d .</text>
+<text x="79" y="474" font-size="25" fill="#f5f9ff" font-weight="400" text-anchor="start">}</text>
+<rect x="782" y="153" width="332" height="96" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
+<text x="948.0" y="197.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">固定目标</text>
+<text x="948.0" y="228.0" font-size="20" fill="#ffd08c" font-weight="400" text-anchor="middle">集群 C1</text>
+<rect x="782" y="309" width="332" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="948.0" y="353.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">匹配 ?d = D1</text>
+<text x="948.0" y="384.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">D1 runsOn C1</text>
+<rect x="782" y="465" width="332" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="948.0" y="509.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">匹配 ?s = S1</text>
+<text x="948.0" y="540.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">S1 routesTo D1</text>
+<path d="M948 249V309" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M948 405V465" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">证据边界    查询结果支持“存在依赖”。判定服务中断还要检查流量、健康度和容量。</text>
+</svg>

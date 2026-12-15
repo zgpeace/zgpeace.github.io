@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LLM 后训练进化指南 · 从模型到 Agent｜AI Infra</title>
+<title>LLM 后训练进化指南 · 从模型到 Agent 与 Ontology｜AI Infra</title>
 <style>
 /* 阅读器和实操区共用配色，窄屏下目录放到图后。 */
 *{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#172541;font:16px/1.75 system-ui,sans-serif}main,nav{width:min(1190px,94%);margin:auto}
@@ -22,9 +22,9 @@ article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-widt
 #choices{display:flex;flex-wrap:wrap;gap:10px}
 #feedback{display:block;margin:12px 0;color:#215f5e}
 </style>
-<nav><a href="/ai-infra/"><b>← AI Infra</b></a><a href="?p=1#reader">原稿</a><a href="?p=35#reader">Agent 与 Harness</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
+<nav><a href="/ai-infra/"><b>← AI Infra</b></a><a href="?p=1#reader">原稿</a><a href="?p=35#reader">Agent 与 Harness</a><a href="?p=43#reader">Ontology 本体</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
 <main>
-<header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。34 页原稿图解 + 8 张业界架构图（中文重绘） · 共 42 页</p></header>
+<header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。34 页原稿图解 + 14 张架构图 · Agent、Harness 与 Ontology · 共 48 页</p></header>
 <div class="reader" id="reader">
 <section><small id="part"></small><h2 id="title"></h2>
 <a id="zoom" target="_blank" rel="noopener" aria-label="在新标签页查看大图"><img id="slide" width="1376" height="768" src="slides/01.webp" alt="原稿首页"></a>
@@ -62,10 +62,39 @@ article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-widt
 <a href="diagrams/42.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/42.svg" alt="执行端运行 Agent、调用工具并收集轨迹与奖励。训练端通过信用分配估计各决策的贡献，形成包含状态、动作和奖励等信息的训练样本。优化后将更新的策略提供给执行端继续采样。"></a>
 <div class="credit">中文重绘 · <a href="https://arxiv.org/abs/2508.03680" target="_blank" rel="noopener">Microsoft Research · Agent Lightning ↗</a></div>
 <details><summary>读图说明</summary><p>执行端运行 Agent、调用工具并收集轨迹与奖励。训练端通过信用分配估计各决策的贡献，形成包含状态、动作和奖励等信息的训练样本。优化后将更新的策略提供给执行端继续采样。</p></details></div>
+<div data-title="Ontology 本体：定义概念和关系" data-note="本体用共享的类、属性、关系和公理表达领域知识。先写出希望系统回答的问题，再决定要建哪些概念。" data-index="01   /   DOMAIN ONTOLOGY 43   /   48 GPU 集群告警，哪些推理服务可能受影响？ 概念层   /   类与对象属性 推理服务 Service 部署 Deployment 算力集群 Cluster 模型版本 ModelVersion routesTo runsOn serves 数据属性示例    部署 → 副本数 → 整数 建模关键    一个版本可以部署多次。要判断故障影响，需要定位具体部署。">
+<a href="diagrams/43.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/43.svg" alt="例子中，模型版本是可部署的制品，部署是运行中的实例，集群提供算力，服务负责接收请求。同一版本可以有多份部署。把版本和部署混为一谈，容易把另一个集群上的副本也算进故障范围。"></a>
+<div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/owl2-primer/" target="_blank" rel="noopener">W3C · OWL 2 Primer ↗</a></div>
+<details><summary>读图说明</summary><p>例子中，模型版本是可部署的制品，部署是运行中的实例，集群提供算力，服务负责接收请求。同一版本可以有多份部署。把版本和部署混为一谈，容易把另一个集群上的副本也算进故障范围。</p></details></div>
+<div data-title="本体与知识图谱：从类型到实例" data-note="本体说明关系的含义，实例图记录具体事实。RDF 以“主语、谓语、宾语”三元组表示一条事实。知识图谱也可以包含本体定义。" data-index="02   /   RDF KNOWLEDGE GRAPH 44   /   48 同一个模型版本，两份部署，两条依赖路径 服务 S1 Service 部署 D1 Deployment 集群 C1 告警 routesTo runsOn 服务 S2 Service 部署 D2 Deployment 集群 C2 正常 routesTo runsOn routesTo 版本 V7 ModelVersion serves serves 读图    S1 有一条路径经过 C1，另一条经过 C2。S2 仅记录了到 C2 的路径。">
+<a href="diagrams/44.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/44.svg" alt="记录 D1 runsOn C1 表示部署 D1 运行在集群 C1。S1 同时路由至 D1、D2，S2 只记录了到 D2 的路由。两份部署都提供 V7 版本。若 C1 告警，追踪 runsOn 和 routesTo 即可找到 S1。"></a>
+<div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/rdf11-concepts/" target="_blank" rel="noopener">W3C · RDF 1.1 Concepts ↗</a></div>
+<details><summary>读图说明</summary><p>记录 D1 runsOn C1 表示部署 D1 运行在集群 C1。S1 同时路由至 D1、D2，S2 只记录了到 D2 的路由。两份部署都提供 V7 版本。若 C1 告警，追踪 runsOn 和 routesTo 即可找到 S1。</p></details></div>
+<div data-title="SPARQL 查询：沿依赖路径找证据" data-note="查询把两个三元组模式通过同一个部署变量连接。这里展示的是当前快照中的已知依赖，不预测实时可用性。" data-index="03   /   SPARQL GRAPH PATTERN 45   /   48 怎样查到 S1，却不把 S2 算进去？ SPARQL   /   在第 44 页的实例图中查询 PREFIX : &lt;https://example.org/ai/&gt; SELECT DISTINCT ?s ?d WHERE {    ?d :runsOn :C1 .    ?s :routesTo ?d . } 固定目标 集群 C1 匹配 ?d = D1 D1 runsOn C1 匹配 ?s = S1 S1 routesTo D1 证据边界    查询结果支持“存在依赖”。判定服务中断还要检查流量、健康度和容量。">
+<a href="diagrams/45.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/45.svg" alt="从固定对象 C1 出发，先匹配部署变量 ?d，再匹配服务变量 ?s。两条语句必须命中同一个 ?d。查询只返回 S1 和 D1。若把共同版本 V7 当作连接条件，就会错误扩大影响范围。"></a>
+<div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/sparql11-query/" target="_blank" rel="noopener">W3C · SPARQL 1.1 ↗</a></div>
+<details><summary>切换告警集群，查看依赖路径</summary>
+<p>本地模拟第 44 页的三条路由，只改变告警位置。</p>
+<label>告警集群 <select id="cluster"><option>C1</option><option>C2</option></select></label>
+<blockquote id="paths" aria-live="polite" style="white-space:pre-line">S1 → D1 → C1</blockquote>
+<p>同一模型版本不一定共用算力。路径只说明已知依赖，不能单独证明停机。</p></details>
+<details><summary>读图说明</summary><p>从固定对象 C1 出发，先匹配部署变量 ?d，再匹配服务变量 ?s。两条语句必须命中同一个 ?d。查询只返回 S1 和 D1。若把共同版本 V7 当作连接条件，就会错误扩大影响范围。</p></details></div>
+<div data-title="OWL 推理与 SHACL 数据校验" data-note="OWL 使用开放世界假设，缺失记录可能只是未知。SHACL 可以对给定数据图施加明确的完整性要求。两者回答的问题不同。" data-index="04   /   OWL &amp; SHACL 46   /   48 没有记录运行集群，能推断部署没有集群吗？ 新增记录：D3 属于 Deployment 未提供 runsOn 关系 OWL   /   可推导的知识 SHACL   /   输入是否合格 未记录 ≠ 不存在 D3 可能运行在某个未知集群上 结论：实际位置未知 sh:path :runsOn sh:minCount 1 结论：当前数据未通过校验 处置    标记 D3 的信息缺口并补查来源，避免把“还不知道”写成“确认没有”。">
+<a href="diagrams/46.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/46.svg" alt="假设 D3 只有 Deployment 类型，没有已知的 runsOn 值。OWL 中未声明该关系无法推出它不存在。示例 SHACL 形状要求每个部署至少有一个 runsOn 值，D3 因此产生校验违规。违规描述的是记录质量，不能据此断定真实部署已下线。"></a>
+<div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/shacl/" target="_blank" rel="noopener">W3C · SHACL ↗</a> · <a href="https://www.w3.org/TR/owl2-primer/" target="_blank" rel="noopener">OWL 2 ↗</a></div>
+<details><summary>读图说明</summary><p>假设 D3 只有 Deployment 类型，没有已知的 runsOn 值。OWL 中未声明该关系无法推出它不存在。示例 SHACL 形状要求每个部署至少有一个 runsOn 值，D3 因此产生校验违规。违规描述的是记录质量，不能据此断定真实部署已下线。</p></details></div>
+<div data-title="Palantir Foundry 的业务本体" data-note="Foundry 的 Ontology 把业务对象、属性、链接和动作接到应用中。此处借用其产品概念设计示例，不假定它以 OWL 或 RDF 实现。" data-index="05   /   OPERATIONAL ONTOLOGY 47   /   48 怎样把依赖关系接到可执行的业务动作？ 来源   /   Data 业务语义   /   Ontology 业务应用   /   App 集群监控 部署清单 路由配置 对象与属性 集群 C1 · 状态告警 对象间的链接 S1 → D1 → C1 动作类型 · 创建工单 排查界面 展示影响路径 提交请求 权限与条件 区分    W3C 标准定义知识表达与校验方式，业务平台还要管理动作、权限和写入。">
+<a href="diagrams/47.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/47.svg" alt="从集群监控和部署清单读取数据，用稳定标识关联 Cluster、Deployment、Service。在这个教学设计里，Agent 只能提出新建排查工单的请求。动作先校验提交条件与用户权限，再生成关联 S1 的工单，生产流量保持不变。"></a>
+<div class="credit">教学示意 · 参考 <a href="https://www.palantir.com/docs/foundry/ontology/overview/" target="_blank" rel="noopener">Palantir · Ontology ↗</a></div>
+<details><summary>读图说明</summary><p>从集群监控和部署清单读取数据，用稳定标识关联 Cluster、Deployment、Service。在这个教学设计里，Agent 只能提出新建排查工单的请求。动作先校验提交条件与用户权限，再生成关联 S1 的工单，生产流量保持不变。</p></details></div>
+<div data-title="本体、Agent 与 Harness 如何协作" data-note="这是组合架构示例。本体约束术语，查询提供证据，Agent 提议动作，Harness 在执行前检查权限、证据时效和重复请求。" data-index="06   /   ONTOLOGY-AWARE AGENT 48   /   48 从集群告警到工单，哪个环节能写入？ 告警事件 集群 C1 本体与实例图 查询依赖路径 Agent 提出工单请求 只读 证据 HARNESS   /   受控写入 执行前检查 授权 · 时效 · 去重 工单动作 创建或复用 结果回读 工单 ID · 审计 过期则补查 执行边界    查到受影响的服务，不代表有权改动生产路由。可执行动作由外部策略决定。">
+<a href="diagrams/48.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/48.svg" alt="只读查询提供 S1 到 C1 的依赖路径和快照时间。Agent 只能请求为 S1 创建排查工单。运行程序独立检查授权和时效，并按事件与服务组成的键去重。检查失败时补查或停止；成功后记录工单号并回读确认。"></a>
+<div class="credit">教学示意 · 参考 <a href="https://www.palantir.com/docs/foundry/action-types/overview/" target="_blank" rel="noopener">Palantir · Action Types ↗</a></div>
+<details><summary>读图说明</summary><p>只读查询提供 S1 到 C1 的依赖路径和快照时间。Agent 只能请求为 S1 创建排查工单。运行程序独立检查授权和时效，并按事件与服务组成的键去重。检查失败时补查或停止；成功后记录工单号并回读确认。</p></details></div>
 </div>
 <div class="row" id="tools"><button id="prev">← 上一页</button><b id="count"></b><a href="slides/01.webp" target="_blank" rel="noopener" id="full">放大 ↗</a><button id="next">下一页 →</button></div>
 <p id="caption" aria-live="polite"></p></section>
-<aside><b>目录 · 42 页</b><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
+<aside><b>目录 · 48 页</b><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
 </div>
 <article id="agent"><small>扩展 01　/　从模型到系统</small>
 <h2>模型会翻译，为什么还会发出昨天的早报？</h2>
@@ -106,8 +135,12 @@ article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-widt
 <details><summary>查看参考答案</summary><p>仅凭这个行为无法认定。读取历史 ID 就能去重。要证明做过强化学习，还需要有依据奖励优化策略的训练过程。</p></details>
 <label>3. 同题四次都得 0 分，组内相对优势能告诉模型选哪条吗？<textarea rows="2" placeholder="从方差和奖励设计出发"></textarea></label>
 <details><summary>查看参考答案</summary><p>不能。标准差为零，直接相除无定义。常见实现加入稳定项后，这一组相对优势都为零。可检查验证器、降低任务难度或为可核验的中间结果提供反馈。</p></details>
+<label>4. C1 告警，D1 和 D2 提供同一版本 V7。为什么不能直接把 S2 列为受影响服务？<textarea rows="3" placeholder="写出服务到集群的路径，并说明还缺什么证据"></textarea></label>
+<details><summary>查看参考答案</summary><p>已知 S2 → D2 → C2，没有观察到 S2 到 C1 的部署路径。版本相同无法证明共享集群。仍要确认路由快照是否完整、及时，并核对实际流量和服务健康度。</p></details>
+<label>5. 缺少 D3 的 runsOn 记录，为什么 OWL 推理和 SHACL 校验会给出不同结果？<textarea rows="3" placeholder="分别从事实是否已知、数据是否合格来回答"></textarea></label>
+<details><summary>查看参考答案</summary><p>开放世界下，缺少记录不代表没有运行集群。示例形状要求至少一个值，所以当前数据违反约束。应先补查部署清单。</p></details>
 </article>
-<footer>第 35–42 页依据所列公开资料重新绘制，包含教学化简与工程示例。<br>原稿《LLM Post-Training 进化指南》按页转为图片，目录、导读与扩展为新增内容。原图点击可放大，键盘左右键可翻页。<br>
+<footer>第 35–48 页依据所列公开资料重新绘制，包含教学化简与工程示例。<br>原稿《LLM Post-Training 进化指南》按页转为图片，目录、导读与扩展为新增内容。原图点击可放大，键盘左右键可翻页。<br>
 延伸阅读　<a href="https://arxiv.org/abs/2305.18290">DPO</a> · <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a> · <a href="https://arxiv.org/abs/2411.15124">Tülu 3</a> · <a href="https://www.anthropic.com/engineering/building-effective-agents">Agent 与工作流</a> · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">长任务 Harness</a> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Agent 评测</a> · <a href="/ai-infra/">返回打卡</a></footer></main>
 <script>
 // 导读与原图按同一页码关联，搜索时保留原始顺序。
@@ -274,7 +307,7 @@ function show(n,update=true){
  page=Math.min(pages.length,Math.max(n,1));
  const [title,note]=pages[page-1];
  el('title').textContent=title;el('caption').textContent=note;
- el('part').textContent=page<=8?'01 / 模型基础':page<=18?'02 / 算法对照':page<=25?'03 / 训练工程':page<=originals?'04 / 推理与前沿':'05 / AGENT 与 HARNESS　·　架构图解';
+ el('part').textContent=page<=8?'01 / 模型基础':page<=18?'02 / 算法对照':page<=25?'03 / 训练工程':page<=originals?'04 / 推理与前沿':page<=42?'05 / AGENT 与 HARNESS　·　架构图解':'06 / ONTOLOGY　·　领域本体';
  const html=page>originals;
  el('native').hidden=!html;
  el('zoom').hidden=html;
@@ -306,6 +339,14 @@ const reasons=[
 Array.from(el('choices').children).forEach((button,i)=>{
  button.onclick=()=>{el('feedback').textContent=reasons[i]};
 });
+// 在示例数据中按部署标识连接路由和集群，不访问真实基础设施。
+const routes=[['S1','D1'],['S1','D2'],['S2','D2']];
+const runsOn={D1:'C1',D2:'C2'};
+el('cluster').onchange=()=>{
+ const cluster=el('cluster').value;
+ el('paths').textContent=routes.filter(([,d])=>runsOn[d]===cluster)
+   .map(([s,d])=>[s,d,cluster].join(' → ')).join('\n');
+};
 // 模拟验收和重试，不调用外部接口。
 el('simulate').onclick=()=>{
  const n=el('scenario').selectedIndex, again=el('retry').checked;
@@ -322,3 +363,4 @@ document.querySelectorAll('textarea').forEach((box,i)=>{
  box.oninput=()=>{try{localStorage.setItem(key,box.value)}catch{warn()}};
 });
 </script></html>
+

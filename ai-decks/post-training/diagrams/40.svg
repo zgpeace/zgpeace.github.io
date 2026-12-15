@@ -5,7 +5,7 @@
 <marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
 </defs><rect width="1200" height="680" fill="#0a1931"/>
 <text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">06   /   LANGGRAPH PERSISTENCE</text>
-<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">40   /   42</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">40   /   48</text>
 <text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">并行节点部分失败，恢复时要重跑哪些？</text>
 <rect x="307" y="144" width="565" height="412" rx="20" fill="#102542" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="7 6"/>
 <text x="327" y="178" font-size="21" fill="#8bb8ff" font-weight="700" text-anchor="start">同一超级步   /   Super-step</text>

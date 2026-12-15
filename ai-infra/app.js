@@ -1,28 +1,29 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const base='https://github.com/zgpeace/AgentToybox/', docs=base+'blob/main/AI-Infra/', tree=base+'tree/main/AI-Infra/';
-const K='ai-infra.study.v1', length=731, ms=86400000, epoch=Date.UTC(2026,11,14);
+const oldWeeks=[1, 2, 3, 6, 4, 7, 8, 11, 66, 76, 75, 12, 13, 14, 15, 16, 23, 17, 18, 19, 20, 24, 25, 27, 30, 26, 67, 68, 70, 71, 53, 55, 56, 57, 62, 63, 69, 77, 78, 40, 41, 43, 49, 50, 51, 93, 94, 95, 96, 98, 84, 99],version='infra365-v1',legacyKey='ai-infra.study.v1';
+const K='ai-infra.study.v2', length=365, ms=86400000, epoch=Date.UTC(2026,11,14);
 const pad=(n,k=2)=>String(n).padStart(k,'0'), code=n=>'D'+pad(n,3);
 const day=n=>new Date(epoch+(n-1)*ms).toISOString().slice(0,10);
 function local(){const d=new Date();return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')}
 const idFor=s=>1+(Date.parse(s+'T00:00:00Z')-epoch)/ms;
 const current=()=>Math.max(1,Math.min(length,idFor(local())));
 const monthIndex=n=>{const s=day(n);return (+s.slice(0,4)-2026)*12+Number(s.slice(5,7))-12};
-const labels=['推理性能基础','LLM 推理引擎','GPU 与算子','分布式训练与 RL','容器与 GPU 集群','生产可靠性与成本','开源贡献与专项深化','综合项目与求职'];
+const labels=['推理压测、质量与成本', '推理引擎与 GPU 性能', '部署、监控与故障恢复', '分布式训练、GRPO 与综合项目'];
 function parse(md,q){
  let w=0,name='',url='',items=[];
  for(const l of md.split(/\r?\n/)){
   const week=l.match(/^## W(\d+)/), ref=l.match(/^\*\*(.+?)\*\* · \[.*?\]\((.+)\)$/);
   if(week)w=Number(week[1]);
   if(ref){name=ref[1];url=ref[2].startsWith('../')?docs+ref[2].slice(3):ref[2]}
-  if(l==='## 收尾'){name='两年学习收尾';url=tree;w=105}
+  if(l==='## 收尾'){name='年度复验';url=tree;w=53}
   const d=l.match(/^- \[.\] D(\d{3}) · (\d{4}-\d{2}-\d{2}) · (.+)$/);
   if(!d)continue;
   const n=+d[1];
   if(n!==(q-1)*91+items.length+1||d[2]!==day(n)||!name||w!==Math.ceil(n/7)||!url.startsWith('https://'))throw Error('plan');
   items.push({n,q,w,name,url,task:d[3]})
  }
- if(items.length!==(q===8?94:91))throw Error('length');
+ if(items.length!==(q===4?92:91))throw Error('length');
  return items;
 }
 const plan=[null,...window.infraPlan.flatMap((md,i)=>parse(md,i+1))];
@@ -32,22 +33,40 @@ function toast(s){clearTimeout(notice);$('toast').textContent=s;$('toast').hidde
 function validate(r){
  if(!r||!Number.isInteger(r.day)||r.day<1||r.day>length||typeof r.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(r.date)||!isFinite(idFor(r.date))||day(idFor(r.date))!==r.date||r.date>local()||typeof r.note!=='string'||r.note.length>5000)throw Error('record');
  if(r.minutes!=null&&(!Number.isInteger(r.minutes)||r.minutes<0||r.minutes>1440))throw Error('time');
- return {day:r.day,date:r.date,minutes:r.minutes??null,note:r.note};
+ return {plan:version,day:r.day,date:r.date,minutes:r.minutes??null,note:r.note};
 }
 function decode(s){
  let rows;
  try {let j=JSON.parse(s);rows=Array.isArray(j)?j:j.records??[j]}
  catch{rows=s.trim().split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x))}
- if(!Array.isArray(rows)||!rows.length||rows.length>length)throw Error('file');
- const o={};for(const item of rows){const r=validate(item);if(o[r.day])throw Error('duplicate');o[r.day]=r}return o
+ if(!Array.isArray(rows)||!rows.length||rows.length>1100)throw Error('file');
+ const o={},seen=new Set();
+ for(const item of rows){
+  let n=item.day;
+  if(!Number.isInteger(n)||n<1||n>731)throw Error('day');
+  if(item.plan===undefined){
+   const idx=oldWeeks.indexOf(Math.ceil(n/7));
+   if(idx<0)continue;
+   n=idx*7+(n-1)%7+1;
+  }else if(item.plan!==version)throw Error('version');
+  const id=(item.plan||'old')+':'+n;
+  if(seen.has(id))throw Error('duplicate');
+  seen.add(id);
+  const r=validate({...item,day:n});
+  if(!o[n]||item.plan===version)o[n]=r;
+ }
+ return o
 }
 function read(){
- try{const raw=localStorage.getItem(K);records=raw?decode(raw):{}}
+ try{const raw=localStorage.getItem(K);
+  if(raw!=null){records=raw==='[]'?{}:decode(raw);return}
+  const old=localStorage.getItem(legacyKey);
+  if(old){records=decode(old);localStorage.setItem(K,JSON.stringify(Object.values(records)));warn('已按原题迁移 '+Object.keys(records).length+' 条。旧记录可在记录管理中单独导出。')}}
  catch{useStorage=false;warn('浏览器存储不可用或旧记录无法读取。本次更改仅在当前页面有效，请及时导出备份。')}
 }
 read();
 function save(o){records=o;
- if(useStorage)try{if(Object.keys(o).length)localStorage.setItem(K,JSON.stringify(Object.values(o)));else localStorage.removeItem(K)}
+ if(useStorage)try{if(Object.keys(o).length)localStorage.setItem(K,JSON.stringify(Object.values(o)));else localStorage.setItem(K,'[]')}
  catch{useStorage=false;warn('存储空间不足，请在关闭页面前导出备份。')}
  render()
 }
@@ -61,9 +80,9 @@ function stats(){
 }
 function render(){
  const {n,q,w,name,task,url}=plan[selected],r=records[n],s=stats(), pct=s.count/length*100;
- $('day').textContent=code(n);$('stage').textContent='Q'+q+' · '+(w===105?'收尾':'W'+pad(w,3));
+ $('day').textContent=code(n);$('stage').textContent='Q'+q+' · '+(w===53?'收尾':'W'+pad(w,3));
  $('date').textContent=(day(n)===local()?'今天 · ':'')+day(n)+' · 周'+'日一二三四五六'[new Date(day(n)).getUTCDay()];
- $('subtitle').textContent=labels[q-1]+'  /  '+(w===105?'收尾':'第 '+w+' 周');
+ $('subtitle').textContent=labels[q-1]+'  /  '+(w===53?'收尾':'第 '+w+' 周');
  $('topic').textContent=name;$('task').textContent=task;$('ref').href=url;
  $('finish').textContent=r?'✓ 已打卡 · 编辑':'✓ 完成打卡';$('finish').classList.toggle('checked',!!r);
  $('evidence').hidden=!r;$('evidence').textContent=r?r.date+' · '+(r.minutes===null?'时长未记录':r.minutes+' 分钟')+(r.note?'\n'+r.note:''):'';
@@ -71,9 +90,9 @@ function render(){
  $('count').textContent=s.count;$('streak').textContent=s.streak;$('hours').textContent=s.hours;
  $('storage').textContent=(useStorage?'仅保存在当前浏览器 · 换设备前请导出':'本次仅在内存中 · 请导出')+(s.unknown?' · '+s.unknown+' 项无时长':'');
  $('fill').style.width=pct+'%';$('pct').textContent=Number(pct.toFixed(2))+'%';
- $('phase').textContent='Q'+q+' 已完成 '+plan.slice(1).filter(i=>i.q===q&&records[i.n]).length+' / '+(q===8?94:91);
- $('weekname').textContent=w===105?'收尾任务':'第 '+w+' 周任务';
- $('weeklink').href=docs+'plan/Q'+q+'.md'+(w===105?'':'#w'+pad(w,3));
+ $('phase').textContent='Q'+q+' 已完成 '+plan.slice(1).filter(i=>i.q===q&&records[i.n]).length+' / '+(q===4?92:91);
+ $('weekname').textContent=w===53?'收尾任务':'第 '+w+' 周任务';
+ $('weeklink').href=docs+'plan/Q'+q+'.md'+(w===53?'':'#w'+pad(w,3));
  const list=$('weeklist');list.replaceChildren();
  for(let i=(w-1)*7+1;i<=Math.min(w*7,length);i++){
   const el=document.createElement('button');el.className='weekrow'+(records[i]?' ok':'')+(i===n?' focus':'');
@@ -87,7 +106,7 @@ function render(){
 function calendar(){
  const y=2026+Math.floor((month+11)/12),m=(month+11)%12;
  const grid=$('cal');grid.replaceChildren();$('month').textContent=y+' 年 '+(m+1)+' 月';
- $('pm').disabled=month<=0;$('nm').disabled=month>=24;
+ $('pm').disabled=month<=0;$('nm').disabled=month>=12;
  for(const ch of '一二三四五六日'){const el=document.createElement('small');el.textContent=ch;grid.append(el)}
  const start=Date.UTC(y,m,1),offset=(new Date(start).getUTCDay()+6)%7;
  for(let j=0;j<offset;j++)grid.append(document.createElement('span'));
@@ -108,7 +127,7 @@ async function refresh(q){
  try{
   const res=await fetch('https://raw.githubusercontent.com/zgpeace/AgentToybox/main/AI-Infra/plan/Q'+q+'.md',{credentials:'omit',referrerPolicy:'no-referrer'});
   if(!res.ok)throw Error('offline');
-  const items=parse(await res.text(),q);for(const item of items)plan[item.n]=item;
+  const md=await res.text();if(!md.startsWith('# Q'+q+' · '+labels[q-1]+'\n'))throw Error('revision');const items=parse(md,q);for(const item of items)plan[item.n]=item;
   loaded.add(q);if(plan[selected].q===q)render()
  }catch{/* The embedded snapshot stays usable. */}
 }
@@ -121,12 +140,12 @@ function popup(title,html){$('title').textContent=title;$('body').innerHTML=html
 $('close').onclick=()=>$('modal').close();
 $('prev').onclick=()=>select(selected-1);$('next').onclick=()=>select(selected+1);$('today').onclick=()=>select(current());
 $('pm').onclick=()=>{month--;calendar()};$('nm').onclick=()=>{month++;calendar()};
-$('resume').onclick=()=>{const x=plan.slice(1).find(i=>!records[i.n]);if(x)select(x.n);else toast('731 项任务已完成！')};
+$('resume').onclick=()=>{const x=plan.slice(1).find(i=>!records[i.n]);if(x)select(x.n);else toast('365 项任务已完成！')};
 $('browse').onclick=()=>{
- popup('学习路线 · 731 天','<p>选择阶段，或输入任务编号跳转。</p><form class="row" id="jump"><input aria-label="任务编号" id="jumpn" type="number" inputmode="numeric" min="1" max="731" required placeholder="1 – 731"><button class="pill">前往</button></form><div id="phases"></div>');
+ popup('学习路线 · 365 天','<p>选择阶段，或输入任务编号跳转。</p><form class="row" id="jump"><input aria-label="任务编号" id="jumpn" type="number" inputmode="numeric" min="1" max="365" required placeholder="1 – 365"><button class="pill">前往</button></form><div id="phases"></div>');
  $('jump').onsubmit=e=>{e.preventDefault();select(Number($('jumpn').value))};
  labels.forEach((title,i)=>{
-  const b=document.createElement('button'),begin=i*91+1,end=i===7?731:begin+90;b.className='phase spread';
+  const b=document.createElement('button'),begin=i*91+1,end=i===3?365:begin+90;b.className='phase spread';
   b.innerHTML='<span>Q'+(i+1)+'　'+title+'</span><small>'+code(begin)+' – '+code(end)+'</small>';b.onclick=()=>select(begin);$('phases').append(b)
  })
 };
@@ -143,9 +162,14 @@ function download(cli){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.download='ai-infra-'+local()+(cli?'.jsonl':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 $('sync').onclick=()=>{
- popup('记录管理','<p>记录保存在当前浏览器。换设备、清除网站数据或退出无痕模式前，请先导出。两台设备间没有自动同步。</p><div class="row"><button class="pill" id="json">导出 JSON</button><button class="pill" id="jsonl">导出 JSONL</button></div><div class="rule"></div><label>导入网页备份或 study.py 的 checkins.jsonl<input id="file" type="file" accept=".json,.jsonl,.txt"></label><p id="preview" role="status">按任务编号合并，已有记录优先。旧版脚本未记录分钟的项目不计时长。</p><div class="end"><button class="primary" disabled id="merge">导入新记录</button></div>');
+ popup('记录管理','<p>记录保存在当前浏览器。换设备、清除网站数据或退出无痕模式前，请先导出。两台设备间没有自动同步。</p><div class="row"><button class="pill" id="json">导出 JSON</button><button class="pill" id="jsonl">导出 JSONL</button><button id="oldExport" class="pill" hidden>导出旧版备份</button></div><div class="rule"></div><label>导入网页备份或 study.py 的 checkins.jsonl<input id="file" type="file" accept=".json,.jsonl,.txt"></label><p id="preview" role="status">无版本号的旧记录按原题匹配，未入选题跳过。已有记录优先。旧版脚本未记录分钟的项目不计时长。</p><div class="end"><button class="primary" disabled id="merge">导入新记录</button></div>');
  $('json').onclick=()=>download(false);$('jsonl').onclick=()=>download(true);
  const merge=$('merge'),input=$('file'),preview=$('preview');
+ try{
+ const old=localStorage.getItem(legacyKey);
+ if(old){$('oldExport').hidden=false;$('oldExport').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([old],{type:'application/json'}));a.download='infra-legacy.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}}
+ }catch{}
  merge.disabled=!Object.keys(records).length;$('json').disabled=$('jsonl').disabled=merge.disabled;merge.disabled=true;
  input.onchange=async()=>{
   merge.disabled=true;const f=input.files[0];if(!f)return;

@@ -1,0 +1,20 @@
+{
+  "github": {
+    "date": "2026-12-15",
+    "items": [
+      {"name":"AlexsJones/llmfit","title":"这台电脑能跑哪些大模型？","summary":"用一条命令对照本机硬件和模型需求，筛选适合在本地运行的模型。","url":"https://github.com/AlexsJones/llmfit"},
+      {"name":"mksglu/context-mode","title":"让编程助手按需检索工具输出","summary":"这款本地插件把大段工具输出留在沙箱中，通过 SQLite 全文检索取回相关片段，减少上下文占用。","url":"https://github.com/mksglu/context-mode"},
+      {"name":"openai/skills","title":"Codex 技能目录","summary":"集中查看 Codex 可用的技能，了解如何把重复工作整理成可复用的任务说明。","url":"https://github.com/openai/skills"},
+      {"name":"heygen-com/hyperframes","title":"用 HTML 编排视频并渲染为 MP4","summary":"开源视频编辑工具，可配合 Claude Code 或 Codex 剪辑已有素材，也提供可视化编辑界面。","url":"https://github.com/heygen-com/hyperframes"}
+    ]
+  },
+  "hn": {
+    "date": "2026-12-15",
+    "items": [
+      {"name":"LLM Memory Calculator","title":"大模型推理需要多少显存？","summary":"Sebastian Raschka 的计算器分别估算权重与 KV 缓存的占用。可以改变上下文长度，观察同一模型的显存需求如何变化。","url":"https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/","discussion":"https://news.ycombinator.com/item?id=50891904"},
+      {"name":"DeepSeek-v4.1-Flash-1214","title":"DeepSeek 更新 Flash 模型，重点改进长任务执行","summary":"据官方更新日志，模型更新到 V4.1-Flash-1214，API 调用名称和价格保持不变。","url":"https://api-docs.deepseek.com/zh-cn/updates/","discussion":"https://news.ycombinator.com/item?id=50889013"},
+      {"name":"Simon Willison","title":"GPT-6.3 Astra 的视频创作与三维建模体验","summary":"Simon Willison 分享了用模型创作视频和三维内容的体验。这些案例呈现的是作者个人的测试结果。","url":"https://simonwillison.net/2026/Dec/13/astra-is-a-beast/","discussion":"https://news.ycombinator.com/item?id=50899404"},
+      {"name":"Launch HN · AgentJam","title":"让智能体与其他网站的智能体对话","summary":"AgentJam 在 Hacker News 介绍了跨网站的智能体通信方案，并邀请开发者讨论使用场景。","url":"https://agentjam.com/","discussion":"https://news.ycombinator.com/item?id=50891739"}
+    ]
+  }
+}

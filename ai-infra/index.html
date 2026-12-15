@@ -16,6 +16,23 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 @media(max-width:900px){.wrap{width:94%}.grid,.col{gap:14px}.grid{grid-template-columns:minmax(0,1fr) 320px}.card{padding:17px}.hero .copy{width:76%}.hero h2{font-size:25px}.hero .art{top:30px;right:-8%}.brandtag{display:none}.navday{gap:5px}nav{gap:16px}}
 @media(max-width:730px){.wrap{width:calc(100% - 30px);max-width:570px}header .wrap{height:58px}.brand{font-size:18px;gap:7px}nav{gap:14px}nav a,nav button{font-size:13px}nav .wide,.wide{display:none}.heading{margin:19px 0 15px;gap:5px}.heading h1{font-size:22px}.heading p{font-size:12px}.grid{display:flex;flex-direction:column;align-items:stretch}.col{display:contents}.hero{order:1;padding:20px}.stats{order:2}.timing{order:3}.calendar{order:4}.week{order:5}.community{order:6}.hero .copy{width:100%;min-height:118px}.hero h2{font-size:24px;max-width:76%}.hero .art{width:39%;top:-5px;right:-4%}.task{font-size:15px;margin-top:18px}.hero .date{font-size:12px}.hero .actions{gap:8px;margin-top:14px}.hero .primary,.secondary{font-size:14px;padding:10px 13px;min-height:42px}.timerctl{font-size:13px;padding:7px 3px}.metrics{margin:9px 0 10px}.metrics b{font-size:23px}.cal>*{height:38px}.card{border-radius:16px}.weekrow{gap:9px;padding:11px 6px}.weekrow span:nth-child(2){width:47px}.weekrow span:nth-child(3){font-size:13px}.timewords{font-size:12px}.timewords b{font-size:13px}.pill{font-size:13px;padding:6px 9px}footer{font-size:12px}h2{font-size:16px}.timebar{margin-top:11px}}
 @media(max-width:380px){.brand{font-size:16px}nav{gap:9px}.hero .art{width:35%}.hero .timerctl{font-size:12px}.hero .actions{gap:5px}.heading h1{font-size:20px}.hero .primary,.secondary{padding:9px}.navday{gap:3px}}
+
+/* 资讯默认各展示一条，展开后阅读中文摘要。窄屏按来源纵向排列。 */
+#daily{margin-bottom:18px;padding:15px 20px}
+#daily .spread,#daily h3{flex-wrap:wrap;gap:6px}
+#daily h2{font-size:16px}
+#daily button{color:var(--blue);font-weight:600;font-size:14px;padding:5px}
+#daily small,#daily [role=status],#daily article div{font-size:12px;font-weight:400;color:#5c6982}
+#daily .daily-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:8px}
+#daily h3{display:flex;align-items:baseline;font-size:13px;letter-spacing:0;gap:10px}
+#daily h3 a{color:#4350bb}
+#daily section+section{border-left:1px solid var(--line);padding-left:24px}
+#daily article{padding-top:4px;overflow-wrap:anywhere}
+#daily article>a{font-size:15px;font-weight:600;color:#172847}
+#daily article p{color:#465575;font-size:14px;margin:5px 0}
+#daily article+article{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+#daily:not(.expanded) article:not(:first-of-type),#daily:not(.expanded) article p,#daily:not(.expanded) article div{display:none}
+@media(max-width:730px){#daily .daily-columns{grid-template-columns:1fr;gap:12px}#daily section+section{border-left:none;border-top:1px solid var(--line);padding:10px 0 0}#daily{padding:12px 15px}}
 </style>
 </head>
 <body>
@@ -27,6 +44,11 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 <div id="warning" class="warning" hidden></div>
 <div class="spread heading"><div><h1>180 天挑战</h1><p id="subtitle" class="muted">AI Infrastructure · 180 天共学计划</p></div><div class="navday"><button class="iconbtn" aria-label="前一天" id="prev">‹</button><button class="pill" id="today">今天</button><button class="iconbtn" aria-label="后一天" id="next">›</button></div></div>
 <noscript>请启用 JavaScript 进行互动打卡，或在 <a href="https://github.com/zgpeace/AgentToybox/tree/main/AI-Infra">GitHub 查看计划</a>。</noscript>
+<!-- 资讯只读取公开摘要，打卡任务和个人进度独立运行。 -->
+<section id="daily" class="card" aria-label="AI 资讯">
+<div class="spread"><h2>AI 早报　<small>每日中文精选</small></h2><span role="status"></span><button type="button" aria-controls="daily-stories" aria-expanded="false" hidden>展开全部 ↓</button></div>
+<div id="daily-stories" class="daily-columns"></div>
+</section>
 <div class="grid">
 <div class="col">
 <!-- 当前任务卡。下方机架插画仅作装饰，读屏时跳过。 -->
@@ -62,4 +84,5 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 <!-- 先加载课程快照，再初始化打卡逻辑。两个脚本的顺序不能交换。 -->
 <script src="plan.js?v=180"></script>
 <script src="app.js?v=180"></script>
+<script src="daily.js?v=1"></script>
 </body></html>

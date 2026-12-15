@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f6fa">
-<title>AI Infra · 每天一小时</title>
+<title>AI Infra · 180 天挑战</title>
 <!-- 页面样式涵盖任务卡、日历、进度和弹窗，窄屏布局在样式表末尾调整。 -->
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#1c263c;font:15px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--blue:#494ddd;--muted:#657189;--line:#e4e7ef;--mono:ui-monospace,Menlo,monospace}button,input,textarea,select{font:inherit;color:inherit}button,a{touch-action:manipulation;cursor:pointer;text-decoration:none;transition:background .15s,color .15s}button{border:0;background:none;padding:0}a{color:var(--blue)}a:hover{text-decoration:underline}button:disabled{opacity:.38;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #949aff;outline-offset:2px}h1,h2,h3,p{margin:0}h2{font-size:18px;letter-spacing:-.4px}svg{display:block;flex-shrink:0}.wrap{max-width:1136px;width:92%;margin:auto}.row,nav,.spread,.actions,.brand{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.brand{font-size:21px;letter-spacing:-.6px;font-weight:800;color:#1e2947}.brand strong{color:var(--blue)}.brand:hover{text-decoration:none}header{background:white;border-bottom:1px solid var(--line)}header .wrap{height:72px}nav{gap:24px}nav a,nav button{font-size:14px;color:#4f5e76;font-weight:550}nav button:hover{color:var(--blue)}.pill,.iconbtn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:#fff;padding:7px 13px;gap:6px;white-space:nowrap;font-size:14px;font-weight:550}.pill:hover,.iconbtn:hover{background:#f1f3ff;text-decoration:none}.iconbtn{width:33px;height:33px;padding:0;font-size:20px}.muted,small{color:var(--muted);font-size:13px}.eyebrow{font:600 12px/1.5 var(--mono);letter-spacing:1.3px;color:var(--blue)}.heading{margin:30px 0 21px;flex-wrap:wrap}.heading h1{font-size:29px;letter-spacing:-1px}.heading p{font-size:14px;margin-top:3px}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);align-items:start;gap:20px}.col{display:grid;gap:20px;min-width:0}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 4px 14px #28356104;min-width:0}
@@ -25,7 +25,7 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 <main class="wrap">
 <!-- 浏览器存储异常或记录迁移时，由脚本在这里显示提示。 -->
 <div id="warning" class="warning" hidden></div>
-<div class="spread heading"><div><h1>每天一小时</h1><p id="subtitle" class="muted">AI Infrastructure · 365 天共学计划</p></div><div class="navday"><button class="iconbtn" aria-label="前一天" id="prev">‹</button><button class="pill" id="today">今天</button><button class="iconbtn" aria-label="后一天" id="next">›</button></div></div>
+<div class="spread heading"><div><h1>180 天挑战</h1><p id="subtitle" class="muted">AI Infrastructure · 180 天共学计划</p></div><div class="navday"><button class="iconbtn" aria-label="前一天" id="prev">‹</button><button class="pill" id="today">今天</button><button class="iconbtn" aria-label="后一天" id="next">›</button></div></div>
 <noscript>请启用 JavaScript 进行互动打卡，或在 <a href="https://github.com/zgpeace/AgentToybox/tree/main/AI-Infra">GitHub 查看计划</a>。</noscript>
 <div class="grid">
 <div class="col">
@@ -47,10 +47,10 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 <!-- 一小时分配与倒计时阶段保持一致，依次为阅读、实践、验证和记录。 -->
 <section class="card timing"><div class="spread"><h2>一小时安排</h2><span class="muted" id="mode">60 min</span></div>
 <div class="timebar"><i style="flex:10;background:#aab5ff"></i><i style="flex:35;background:#535ae3"></i><i style="flex:10;background:#55bfa9"></i><i style="flex:5;background:#f2b266"></i></div><div class="timewords"><span>阅读 <b>10′</b></span><span>动手实践 <b>35′</b></span><span>验证 <b>10′</b></span><span>记录 <b>5′</b></span></div></section>
-<section class="card week"><div class="spread weekhead"><h2 id="weekname">本周任务</h2><a id="weeklink" class="link" target="_blank" rel="noopener">查看原文 ↗</a></div><div id="weeklist"></div></section></div>
+<section class="card week"><div class="spread weekhead"><h2 id="weekname">本单元任务</h2><a id="weeklink" class="link" target="_blank" rel="noopener">查看原文 ↗</a></div><div id="weeklist"></div></section></div>
 <div class="col">
 <!-- 进度按完成任务数计算，连续打卡按实际日期计算。 -->
-<section class="card stats"><div class="spread"><h2>我的进度</h2><button id="resume" class="link">继续学习 →</button></div><div class="metrics"><div><b id="count">0</b><span>完成 / 365 天</span></div><div><b id="streak">0</b><span>连续打卡天数</span></div><div><b id="hours">0</b><span>累计小时</span></div></div><div class="track"><i id="fill"></i></div><div class="spread" style="margin-top:9px"><small id="phase"></small><small id="pct">0%</small></div></section>
+<section class="card stats"><div class="spread"><h2>我的进度</h2><button id="resume" class="link">继续学习 →</button></div><div class="metrics"><div><b id="count">0</b><span>完成 / 180 天</span></div><div><b id="streak">0</b><span>连续打卡天数</span></div><div><b id="hours">0</b><span>累计小时</span></div></div><div class="track"><i id="fill"></i></div><div class="spread" style="margin-top:9px"><small id="phase"></small><small id="pct">0%</small></div></section>
 <section class="card calendar"><div class="spread"><h2 id="month"></h2><div class="navday"><button class="iconbtn" id="pm" aria-label="上个月">‹</button><button class="iconbtn" id="nm" aria-label="下个月">›</button></div></div><div id="cal" class="cal"></div><div class="rule"></div><div class="spread"><div class="legend"><span><i class="dot mint"></i>已打卡</span><span><i class="dot"></i>选中任务</span></div><small id="summary"></small></div></section>
 <section class="card community"><h2>共学与维护</h2><div class="rule"></div><div id="links" class="links"></div></section>
 </div></div>
@@ -60,6 +60,6 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 <dialog id="modal" aria-labelledby="title"><div class="spread"><h2 id="title"></h2><button class="iconbtn" id="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
 <div class="toast" hidden id="toast" role="status"></div>
 <!-- 先加载课程快照，再初始化打卡逻辑。两个脚本的顺序不能交换。 -->
-<script src="plan.js?v=365"></script>
-<script src="app.js?v=365"></script>
+<script src="plan.js?v=180"></script>
+<script src="app.js?v=180"></script>
 </body></html>

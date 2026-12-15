@@ -13,16 +13,108 @@ button,input,textarea,select{font:inherit;color:inherit;padding:7px 12px;border:
 aside{display:flex;flex-direction:column;gap:10px}#list{height:0;flex:1;overflow:auto}#list button{display:block;text-align:left;width:100%;border:0;font-size:14px;padding:9px}#list span{color:#666fac;font:13px monospace;margin-right:9px}
 article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-width:880px}h2{font-size:clamp(21px,3vw,30px);line-height:1.4}h3{margin-top:22px}section h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.grid div,blockquote,details{background:#f1f4ff;padding:16px;border-radius:12px}.grid b{display:block;color:#3943ad}blockquote{margin:14px 0;background:#e4f8f3;color:#14584f}details{margin:10px 0}summary{font-weight:bold}details p{margin:10px 0 0}footer{padding:10px 0 45px;color:#586580;font-size:14px}svg{display:block;width:min(100%,740px);margin:20px auto}li{margin-bottom:6px}
 @media(max-width:800px){.reader,.grid{grid-template-columns:1fr}#list{flex:none;height:180px}header:after{opacity:.28}nav{font-size:13px}nav b{font-size:14px}button{padding:7px}#tools{gap:5px}header{padding:22px}article{font-size:15px}}
+/* 扩展页使用可选取的原生文字，移动端改为纵向阅读。 */
+[hidden]{display:none!important}
+#native{background:linear-gradient(125deg,#102142,#1d3763);color:#e1eafa;border-radius:12px;padding:4%;line-height:1.6;overflow-wrap:anywhere}
+#native>div{display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:350px}
+#native h3{margin:0;font-size:clamp(21px,2.1vw,30px);line-height:1.35;color:white}
+#native p,#native svg,#native dl{margin:0}#native small,#native a,.steps b,dt{color:#8aefda}
+.tiles,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tiles div,.steps span{padding:14px;background:#ffffff0d;border:1px solid #ffffff30;border-radius:10px}
+.tiles b{display:block;color:white;font-size:18px;margin:5px 0}
+#native strong{border-left:3px solid #76e6ca;padding:8px 12px;background:#0e2347;color:#a4f5e2;font-weight:500}
+.steps{grid-template-columns:85px repeat(3,1fr);align-items:center;text-align:center;gap:18px}
+.steps span{position:relative;padding:9px 4px}
+.steps span+span:before{content:"→";position:absolute;left:-18px;color:#8aefda;top:calc(50% - 13px)}
+#native dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px}
+#native dd{margin:0}#native dt{font-weight:bold}
+.meter{display:flex;gap:3px;text-align:center;font-size:14px}
+.meter span{background:#4764a0;flex:1;padding:6px 0}.meter span:first-child{background:#167165;flex:3}.meter span:nth-child(2){background:#81522f}
+#choices{display:flex;gap:8px;flex-wrap:wrap;color:#152849}
+#native table{border-collapse:collapse;text-align:center}#native th,#native td{padding:12px 0;border-bottom:1px solid #6581a3}#native td{color:#93f1da}
+@media(max-width:650px){.tiles{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,1fr);font-size:13px}.steps b{grid-column:1/-1;text-align:left}.tiles div{padding:10px}#native{font-size:14px}#native>div{gap:12px}#native dl{gap:10px}#choices button{font-size:13px}.meter span{font-size:12px}}
 </style>
-<nav><a href="../"><b>← AI Infra</b></a><a href="#reader">原稿</a><a href="#agent">Agent 与 Harness</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
+<nav><a href="../"><b>← AI Infra</b></a><a href="?p=1#reader">原稿</a><a href="?p=35#reader">Agent 与 Harness</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
 <main>
-<header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。34 页原稿图解 · 中文导读 · Agent 实战</p></header>
+<header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。34 页原稿图解 + 8 页 HTML 实战 · 共 42 页</p></header>
 <div class="reader" id="reader">
 <section><small id="part"></small><h2 id="title"></h2>
 <a id="zoom" target="_blank" rel="noopener" aria-label="在新标签页查看大图"><img id="slide" width="1376" height="768" src="slides/01.webp" alt="原稿首页"></a>
+<!-- HTML 幻灯片的标题、正文和导读都进入目录索引。 -->
+<div id="native" hidden>
+<div data-title="模型、Agent 和 Harness 各管什么？" data-note="后训练改变模型的行为倾向。运行时，Agent 根据反馈选择动作，Harness 决定哪些动作可以执行。">
+<h3>译文准确，为什么早报还是错了？</h3>
+<p>今天的 Hacker News 请求超时，系统把昨天的缓存译成了中文，又标成今天的新闻。</p>
+<div class="tiles">
+<div><small>01　模型</small><b>生成内容</b>根据提供的原文和指令，译出一条新闻。</div>
+<div><small>02　Agent</small><b>选择下一步</b>看到时间戳过期，提出重新读取来源。</div>
+<div><small>03　Harness</small><b>执行并验收</b>检查重试次数和数据日期，拦截过期稿件。</div>
+</div><strong>先核查发布时间和缓存逻辑，再判断是否需要训练模型。</strong>
+</div>
+<div data-title="工作流还是 Agent？" data-note="判断依据是下一步由谁选择。工作流也能有分支和重试，调用模型本身并不代表使用了 Agent。">
+<h3>同一份早报，两种分工</h3>
+<div class="steps"><b>固定流程</b><span>抓取两站</span><span>去重翻译</span><span>校验发布</span></div>
+<p>每天都遵循同一套步骤。某个来源超时，程序按预设规则重试一次。</p>
+<div class="steps"><b>自主决策</b><span>发现同名项目</span><span>选择查证工具</span><span>根据证据合并或保留</span></div>
+<p>如果版本号不同，Agent 可以查发布日志。如果只是转载，可以核对原文地址。</p>
+<strong>实际组合：调度器启动工作流，只把难判断的重复项交给 Agent。</strong>
+</div>
+<div data-title="Agent 循环与 Harness 边界" data-note="每轮把工具结果送回模型。权限不足时拒绝执行，达到预算时停止，验收通过后才允许交付。">
+<svg viewBox="0 0 600 340" role="img" aria-label="Agent 提议动作，Harness 检查权限和预算后调用工具，观察结果回到 Agent。验收通过后交付，失败则重试或停止。">
+<defs><marker id="loop-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6779a0"/></marker></defs>
+<rect width="600" height="340" rx="18" fill="#132548"/>
+<g fill="#354879"><rect x="32" y="65" width="222" height="64" rx="12"/><rect x="346" y="65" width="222" height="64" rx="12"/><rect x="346" y="185" width="222" height="64" rx="12"/></g><rect x="32" y="185" width="222" height="64" rx="12" fill="#216562"/>
+<g fill="none" stroke="#94aada" stroke-width="3" marker-end="url(#loop-tip)"><path d="M254 97H345"/><path d="M457 129V184"/><path d="M346 217H255"/><path d="M143 185V130"/><path d="M143 249V296H250"/></g>
+<g font-size="21" fill="white" text-anchor="middle"><text x="300" y="39" fill="#8bf1d6">Harness · 记录状态与执行边界</text><text x="143" y="105">Agent 提出动作</text><text x="457" y="105">检查权限与预算</text><text x="457" y="224">工具返回数据</text><text x="143" y="224">验收结果</text><text x="65" y="164" font-size="17">可重试</text><text x="390" y="303" fill="#8bf1d6">达标交付 / 超限停止</text></g></svg>
+</div>
+<div data-title="工具、MCP、Skill 与记忆" data-note="工具能执行操作，MCP 提供连接方式，Skill 描述可复用步骤。检索和记忆为当前判断提供依据。">
+<h3>要确认两篇报道是不是同一个版本</h3>
+<dl><dt>Tool</dt><dd>调用读取工具，取得项目的发布记录。</dd>
+<dt>MCP</dt><dd>通过标准协议发现工具、了解参数并发起调用。</dd>
+<dt>Skill</dt><dd>按“核对项目 → 比较版本 → 保留一手来源”操作。</dd>
+<dt>RAG</dt><dd>检索相关发布说明，把原文证据交给模型判断。</dd>
+<dt>Memory</dt><dd>查找昨天已发布的项目 ID 和版本号，避免重复。</dd></dl>
+<strong>同一项目发布了新版本，只按项目名去重会漏掉新闻。</strong>
+</div>
+<div data-title="Harness 如何让长任务断点续跑？" data-note="断点记录应存放在会话之外。恢复时先核查实际结果，尤其要防止超时后重复发布。">
+<h3>翻译到第 17 条，进程中断了</h3>
+<div class="meter"><span>已校验 16 条</span><span>待核对 1</span><span>待处理 3</span></div>
+<div class="tiles">
+<div><small>01　保存</small><b>留下检查点</b>记录批次日期、原文 ID、内容摘要和每条处理状态。</div>
+<div><small>02　恢复</small><b>核对第 17 条</b>若译文已经保存，先验收。若没有结果，再执行翻译。</div>
+<div><small>03　交付</small><b>防止重复写入</b>按批次标识检查发布记录。已成功就跳过写入。</div>
+</div><strong>重试上限控制成本，检查点减少返工，幂等写入避免重复结果。</strong>
+</div>
+<div data-title="实战：你来决定能否发布" data-note="演练仅在浏览器中运行。这里设定两站数据必须为当日抓取，允许重试一次，失败时保留旧版日期。">
+<h3>08:00 · 今天的早报能上线吗？</h3>
+<div class="steps"><b>GitHub</b><span>当日抓取</span><span>翻译通过</span><span>链接匹配</span></div>
+<div class="steps"><b>HN</b><span>首次超时</span><span>仅有昨日缓存</span><span>还可重试一次</span></div>
+<p>假设重试时 HN 已恢复，且新数据能通过所有检查。请选下一步。</p>
+<div id="choices"><button>发布缓存</button><button>只重试 HN</button><button>直接停止</button></div>
+<strong id="feedback" aria-live="polite">选择一个动作，查看结果和理由。</strong>
+</div>
+<div data-title="评测 Agent：既要防错，也要交付" data-note="以下为教学假设。两个策略都没有误发，但对可发布任务的完成率相差很大。">
+<h3>错误发布率都是 0，效果就一样吗？</h3>
+<p>固定 100 次回放。80 次来源齐全，应发布。20 次存在失效链接，应拦截。</p>
+<table><thead><tr><th>策略</th><th>正确发布</th><th>正确拦截</th><th>漏发</th></tr></thead><tbody>
+<tr><th>一律拦截</th><td>0 / 80</td><td>20 / 20</td><td>80</td></tr>
+<tr><th>校验后发布</th><td>76 / 80</td><td>20 / 20</td><td>4</td></tr></tbody></table>
+<strong>第二种策略的交付率为 95%。再查看 4 条漏发轨迹，区分工具超时、误判与规则过严。</strong>
+</div>
+<div data-title="Agentic RL：从执行轨迹到后训练" data-note="一次重试只会改变运行状态。只有把反馈用于优化并更新参数，才进入模型训练环节。">
+<h3>如何让下一版模型选对工具？</h3>
+<div class="steps"><b>轨迹</b><span>观察到超时</span><span>重试 HN</span><span>验收通过</span></div>
+<div class="tiles">
+<div><small>示范　SFT</small><b>学习正确步骤</b>把审核过的工具调用和结果整理成示范。</div>
+<div><small>偏好　DPO</small><b>比较两种选择</b>对同一输入，优选重试成功的轨迹，拒选误发缓存的轨迹。</div>
+<div><small>探索　GRPO</small><b>比较同题多次尝试</b>在模拟环境采样，用任务得分计算相对优势。</div>
+</div><strong>奖励同时考虑交付和准确性。权限检查始终保留在 Harness 中。</strong>
+<p><a href="#lab">继续演练 ↓</a>　<a href="#quiz">填写自测答案 ↓</a></p>
+</div>
+</div>
 <div class="row" id="tools"><button id="prev">← 上一页</button><b id="count"></b><a href="slides/01.webp" target="_blank" rel="noopener" id="full">放大 ↗</a><button id="next">下一页 →</button></div>
 <p id="caption" aria-live="polite"></p></section>
-<aside><b>目录 · 34 页</b><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
+<aside><b>目录 · 42 页</b><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
 </div>
 <article id="agent"><small>扩展 01　/　从模型到系统</small>
 <h2>模型会翻译，为什么还会发出昨天的早报？</h2>
@@ -200,16 +292,20 @@ const pages=[
  ],
  [
   "从工具调用到智能体",
-  "当输出变成对外部环境的操作，评估就要检查任务结果、权限、恢复能力和总成本。继续阅读下方扩展。"
+  "当输出变成对外部环境的操作，评估就要检查任务结果、权限、恢复能力和总成本。翻至第 35 页进入 Agent 与 Harness 实战。"
  ]
 ];
 const el=id=>document.getElementById(id), num=n=>String(n).padStart(2,'0');
+// 图片与原生 HTML 共用页码、搜索、键盘导航及分享链接。
+const originals=pages.length, extra=Array.from(el('native').children);
+extra.forEach(card=>pages.push([card.dataset.title,card.dataset.note,card.textContent]));
+
 let page=1;
 function menu(){
  const q=el('find').value.trim().toLowerCase(), list=el('list');
  list.replaceChildren();
- pages.forEach(([title,note],i)=>{
-  if(!(num(i+1)+title+note).toLowerCase().includes(q))return;
+ pages.forEach(([title,note,body=""],i)=>{
+  if(!(num(i+1)+title+note+body).toLowerCase().includes(q))return;
   const b=document.createElement('button'),s=document.createElement('span');
   s.textContent=num(i+1);b.append(s,title);
   b.onclick=()=>{show(i+1);el('reader').scrollIntoView()};
@@ -224,9 +320,15 @@ function show(n,update=true){
  page=Math.min(pages.length,Math.max(n,1));
  const [title,note]=pages[page-1];
  el('title').textContent=title;el('caption').textContent=note;
- el('part').textContent=page<=8?'01 / 模型基础':page<=18?'02 / 算法对照':page<=25?'03 / 训练工程':'04 / 推理与前沿';
+ el('part').textContent=page<=8?'01 / 模型基础':page<=18?'02 / 算法对照':page<=25?'03 / 训练工程':page<=originals?'04 / 推理与前沿':'05 / AGENT 与 HARNESS　·　HTML 实战';
+ const html=page>originals;
+ el('native').hidden=!html;
+ el('zoom').hidden=el('full').hidden=html;
+ extra.forEach((card,i)=>card.hidden=page!==originals+i+1);
+ if(!html){
  el('slide').alt=title+' · '+note;
  el('slide').src=el('zoom').href=el('full').href='slides/'+num(page)+'.webp';
+ }
  el('count').textContent=num(page)+' / '+pages.length;
  el('prev').disabled=page===1;el('next').disabled=page===pages.length;
  if(update)history.replaceState(null,'','?p='+page+'#reader');
@@ -240,6 +342,15 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight')show(page+1);
 });
 show(parseInt(new URLSearchParams(location.search).get('p'))||1,false);
+// 第 40 页的选择仅触发本地反馈，不触发真实发布。
+const reasons=[
+ '会误发。昨日缓存不符合当日抓取要求，译文再准确也不能补救。',
+ '正确。只重试失败来源，检查新数据的日期、译文和链接，通过后发布。',
+ '可以避免误发，但错过了一次可恢复的交付机会。预算用尽仍失败时再停止。'
+];
+Array.from(el('choices').children).forEach((button,i)=>{
+ button.onclick=()=>{el('feedback').textContent=reasons[i]};
+});
 // 模拟验收和重试，不调用外部接口。
 el('simulate').onclick=()=>{
  const n=el('scenario').selectedIndex, again=el('retry').checked;

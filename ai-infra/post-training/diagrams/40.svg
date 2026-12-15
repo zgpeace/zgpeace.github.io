@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>LangGraph 检查点与故障恢复</title><desc>同一线程从检查点 C1 启动并行节点 A 和 B。A 完成后其写入被保存，B 失败。恢复时使用 A 已保存的写入，只重跑 B。合并结果后形成下一检查点 C2。外部写入仍应设计成幂等操作。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">06   /   LANGGRAPH PERSISTENCE</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">40   /   42</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">并行节点部分失败，恢复时要重跑哪些？</text>
+<rect x="307" y="144" width="565" height="412" rx="20" fill="#102542" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="327" y="178" font-size="21" fill="#8bb8ff" font-weight="700" text-anchor="start">同一超级步   /   Super-step</text>
+<rect x="32" y="301" width="218" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="141.0" y="345.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">检查点 C1</text>
+<text x="141.0" y="376.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">thread_id</text>
+<rect x="339" y="210" width="211" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="444.5" y="254.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">节点 A 成功</text>
+<text x="444.5" y="285.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">保存写入</text>
+<rect x="627" y="210" width="210" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="732.0" y="254.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">待提交写入</text>
+<text x="732.0" y="285.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">Pending writes</text>
+<rect x="339" y="417" width="211" height="96" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
+<text x="444.5" y="461.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">节点 B 失败</text>
+<text x="444.5" y="492.0" font-size="20" fill="#ffd08c" font-weight="400" text-anchor="middle">中断本步</text>
+<rect x="627" y="417" width="210" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="732.0" y="461.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">重试 B</text>
+<text x="732.0" y="492.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">Resume</text>
+<rect x="939" y="301" width="228" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="1053.0" y="345.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">检查点 C2</text>
+<text x="1053.0" y="376.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">合并状态</text>
+<path d="M250 349H280V258H339" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M280 349V465H339" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M550 258H627" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M550 465H627" stroke="#ffd08c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 7" marker-end="url(#affd08c)"/>
+<path d="M837 258H903V323H939" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M837 465H903V373H939" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<text x="590" y="372" font-size="22" fill="#ffd08c" font-weight="400" text-anchor="middle">恢复路径：复用 A，只重试 B</text>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">注意    检查点能恢复图状态，外部系统的写入仍需去重或使用幂等键。</text>
+</svg>

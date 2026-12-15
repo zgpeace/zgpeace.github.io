@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>Agent 执行循环与 Harness 边界</title><desc>目标进入运行程序。模型根据上下文提出工具调用，经过策略检查后才到执行器。执行结果作为新观察回到上下文。模型也可以直接给出最终答复，越权请求则被拦截或转交人工。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">01   /   AGENT LOOP</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">35   /   42</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">谁决定下一步，谁真正执行？</text>
+<rect x="244" y="144" width="914" height="412" rx="20" fill="#102542" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="264" y="178" font-size="21" fill="#8bb8ff" font-weight="700" text-anchor="start">HARNESS   /   运行与控制边界</text>
+<rect x="30" y="225" width="168" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="114.0" y="269.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">用户目标</text>
+<text x="114.0" y="300.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">Task</text>
+<rect x="282" y="225" width="220" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="392.0" y="269.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">上下文组装</text>
+<text x="392.0" y="300.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">Context</text>
+<rect x="590" y="225" width="208" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="694.0" y="269.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">模型决策</text>
+<text x="694.0" y="300.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">Agent</text>
+<rect x="890" y="225" width="230" height="96" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
+<text x="1005.0" y="269.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">策略检查</text>
+<text x="1005.0" y="300.0" font-size="20" fill="#ffd08c" font-weight="400" text-anchor="middle">权限 · 预算</text>
+<rect x="890" y="426" width="230" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="1005.0" y="470.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">执行工具</text>
+<text x="1005.0" y="501.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">Tool runner</text>
+<rect x="282" y="426" width="220" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="392.0" y="470.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">观察结果</text>
+<text x="392.0" y="501.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">Observation</text>
+<rect x="590" y="426" width="208" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="694.0" y="470.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">最终答复</text>
+<text x="694.0" y="501.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">Finish</text>
+<path d="M198 273H282" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M502 273H590" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M798 273H890" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M1005 321V426" stroke="#ffd08c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#affd08c)"/>
+<path d="M694 321V426" stroke="#cab2ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#acab2ff)"/>
+<text x="651" y="363" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">结束</text>
+<text x="1045" y="381" font-size="20" fill="#ffd08c" font-weight="400" text-anchor="middle">放行</text>
+<path d="M890 508V540H391V522" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M392 426V321" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<text x="438" y="379" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">反馈</text>
+<path d="M890 304H859V390H838" stroke="#ffd08c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 7" marker-end="url(#affd08c)"/>
+<text x="832" y="395" font-size="19" fill="#ffd08c" font-weight="400" text-anchor="end">拒绝 / 审批</text>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">读图要点    模型可以请求操作，是否放行由运行程序决定。</text>
+</svg>

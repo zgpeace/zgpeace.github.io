@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>上下文工程与外部记忆</title><desc>左侧为信息源，中间为本轮选择和压缩，右侧为有限的上下文窗口。工具先返回文件路径等线索，必要时再读取原文。压缩历史可能丢失细节，因此保留可追溯的原始记录。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">03   /   CONTEXT ENGINEERING</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">37   /   42</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">哪些信息应该进入本轮模型窗口？</text>
+<rect x="40" y="161" width="268" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="174.0" y="205.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">系统规则</text>
+<text x="174.0" y="236.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">工具定义</text>
+<rect x="404" y="161" width="276" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="542.0" y="205.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">筛选相关工具</text>
+<text x="542.0" y="236.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">保留调用约束</text>
+<path d="M308 209H404" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="40" y="306" width="268" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="174.0" y="350.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">对话与工具记录</text>
+<text x="174.0" y="381.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">历史轨迹</text>
+<rect x="404" y="306" width="276" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="542.0" y="350.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">压缩较早历史</text>
+<text x="542.0" y="381.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">保留近期原文</text>
+<path d="M308 354H404" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="40" y="451" width="268" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="174.0" y="495.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">外部知识与记忆</text>
+<text x="174.0" y="526.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">文件 · 索引</text>
+<rect x="404" y="451" width="276" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="542.0" y="495.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">按需检索</text>
+<text x="542.0" y="526.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">读取相关片段</text>
+<path d="M308 499H404" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="778" y="132" width="382" height="446" rx="20" fill="#102542" stroke="#cab2ff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="798" y="166" font-size="21" fill="#cab2ff" font-weight="700" text-anchor="start">本轮上下文   /   Context</text>
+<rect x="804" y="180" width="330" height="65" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="969.0" y="220.5" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">指令与工具描述</text>
+<path d="M680 209H804" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<rect x="804" y="325" width="330" height="65" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="969.0" y="365.5" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">摘要与近期消息</text>
+<path d="M680 354H804" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<rect x="804" y="470" width="330" height="65" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="969.0" y="510.5" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">检索证据</text>
+<path d="M680 499H804" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">取舍    摘要节省窗口空间，原文链接让关键事实仍可复核。</text>
+</svg>

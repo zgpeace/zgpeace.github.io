@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>MCP 主机、客户端与服务器</title><desc>应用内部的模型通过主机请求能力。主机管理授权与客户端。客户端 A 通过标准输入输出连接本地服务器，客户端 B 通过 Streamable HTTP 连接远程服务器。服务器可以提供工具、资源和提示模板。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">04   /   MODEL CONTEXT PROTOCOL</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">38   /   42</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">一个应用如何连接多个工具服务？</text>
+<rect x="37" y="145" width="596" height="411" rx="20" fill="#102542" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="57" y="179" font-size="21" fill="#8bb8ff" font-weight="700" text-anchor="start">MCP HOST   /   AI 应用</text>
+<rect x="70" y="302" width="209" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="174.5" y="346.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">模型与授权</text>
+<text x="174.5" y="377.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">Host policy</text>
+<rect x="368" y="211" width="224" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="480.0" y="255.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">Client A</text>
+<text x="480.0" y="286.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">本地连接</text>
+<path d="M279 350H322V259H368" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="905" y="211" width="252" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="1031.0" y="255.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">本地 Server</text>
+<text x="1031.0" y="286.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">文件系统</text>
+<path d="M592 253H905" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M905 283H592" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<text x="762" y="236" font-size="21" fill="#bfd1ea" font-weight="400" text-anchor="middle">stdio</text>
+<rect x="368" y="417" width="224" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="480.0" y="461.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">Client B</text>
+<text x="480.0" y="492.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">远程连接</text>
+<path d="M279 350H322V465H368" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="905" y="417" width="252" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="1031.0" y="461.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">远程 Server</text>
+<text x="1031.0" y="492.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">外部服务</text>
+<path d="M592 459H905" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M905 489H592" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<text x="762" y="442" font-size="21" fill="#bfd1ea" font-weight="400" text-anchor="middle">Streamable HTTP</text>
+<text x="1030" y="362" font-size="21" fill="#71ebcc" font-weight="400" text-anchor="middle">Tools  /  Resources</text>
+<text x="1030" y="389" font-size="21" fill="#71ebcc" font-weight="400" text-anchor="middle">Prompts</text>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">连接建立后    先协商能力，再发现工具（tools/list），按需调用（tools/call）。</text>
+</svg>

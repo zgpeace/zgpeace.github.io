@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>长任务 Harness 的跨会话交接</title><desc>初始化 Agent 创建功能清单、启动脚本和初始提交。后续会话先读进度，选一项功能，实施并测试，再提交变更和进度。下一会话从持久化工件恢复，无须完整重放聊天。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">05   /   LONG-RUNNING HARNESS</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">39   /   42</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">新会话如何接手尚未完成的工程？</text>
+<rect x="38" y="208" width="242" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="159.0" y="252.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">初始化会话</text>
+<text x="159.0" y="283.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">Initializer</text>
+<rect x="345" y="141" width="815" height="222" rx="20" fill="#102542" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="365" y="175" font-size="21" fill="#8bb8ff" font-weight="700" text-anchor="start">后续编码会话   /   Coding agent</text>
+<rect x="374" y="208" width="208" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="478.0" y="252.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">恢复现场</text>
+<text x="478.0" y="283.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">读取进度</text>
+<rect x="649" y="208" width="208" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="753.0" y="252.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">增量实现</text>
+<text x="753.0" y="283.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">选择一项功能</text>
+<path d="M582 256h67" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="924" y="208" width="208" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="1028.0" y="252.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">测试并提交</text>
+<text x="1028.0" y="283.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">记录结果</text>
+<path d="M857 256h67" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="40" y="409" width="1120" height="156" rx="20" fill="#102542" stroke="#71ebcc" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="60" y="443" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">持久化工作区   /   Repository</text>
+<rect x="67" y="465" width="240" height="72" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="187.0" y="509.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">启动脚本</text>
+<rect x="342" y="465" width="240" height="72" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="462.0" y="509.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">功能清单</text>
+<rect x="617" y="465" width="240" height="72" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="737.0" y="509.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">进度日志</text>
+<rect x="892" y="465" width="240" height="72" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="1012.0" y="509.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">Git 提交</text>
+<path d="M159 304V409" stroke="#cab2ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#acab2ff)"/>
+<path d="M478 409V304" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M1028 304V409" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<text x="733" y="394" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">下一会话继续读取</text>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">交接原则    用可检查的文件和测试结果记录进度，避免依赖上一轮对话记忆。</text>
+</svg>

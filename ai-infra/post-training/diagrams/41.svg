@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>Agent 评测系统与评分器</title><desc>评测程序为每次试验准备独立环境和相同的起始条件。轨迹记录工具调用与中间步骤，终态记录环境变化。程序检查确定事实，模型按量表评价质量，人工抽查校准评分。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">07   /   EVALUATION HARNESS</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">41   /   42</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">怎样区分“声称完成”和“实际完成”？</text>
+<rect x="32" y="299" width="224" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="144.0" y="343.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">评测任务集</text>
+<text x="144.0" y="374.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">Tasks</text>
+<rect x="328" y="299" width="226" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="441.0" y="343.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">独立试验 × N</text>
+<text x="441.0" y="374.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">Trials</text>
+<rect x="634" y="202" width="202" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="735.0" y="246.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">执行轨迹</text>
+<text x="735.0" y="277.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">Trace</text>
+<path d="M554 347H594V250H634" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M836 250H922" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<rect x="634" y="395" width="202" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="735.0" y="439.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">环境终态</text>
+<text x="735.0" y="470.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">Outcome</text>
+<path d="M554 347H594V443H634" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M836 443H922" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<path d="M256 347H328" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<rect x="922" y="145" width="240" height="407" rx="20" fill="#102542" stroke="#ffd08c" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="942" y="179" font-size="21" fill="#ffd08c" font-weight="700" text-anchor="start">评分器</text>
+<rect x="943" y="204" width="198" height="81" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
+<text x="1042.0" y="252.5" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">代码断言</text>
+<rect x="943" y="319" width="198" height="81" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
+<text x="1042.0" y="367.5" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">模型评分</text>
+<rect x="943" y="434" width="198" height="81" rx="16" fill="#44352c" stroke="#ffd08c" stroke-width="2" stroke-dasharray="none"/>
+<text x="1042.0" y="482.5" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">人工复核</text>
+<text x="292" y="458" font-size="22" fill="#bfd1ea" font-weight="400" text-anchor="middle">重置环境 · 固定起点</text>
+<text x="292" y="499" font-size="22" fill="#71ebcc" font-weight="400" text-anchor="middle">汇总成功率、成本与耗时</text>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">验收示例    工具返回“已预订”只是一条记录，还需核对系统里是否真的存在订单。</text>
+</svg>

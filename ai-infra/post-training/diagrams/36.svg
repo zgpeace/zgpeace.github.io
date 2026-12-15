@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>编排器与并行工作单元</title><desc>编排器把任务拆给多个 Worker。各 Worker 独立获取所需上下文并生成局部结果，汇总器负责核对冲突、合并证据。若子任务预先完全确定，固定并行流程更容易测试。</desc><defs>
+<marker id="a8bb8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8bb8ff"/></marker>
+<marker id="a71ebcc" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#71ebcc"/></marker>
+<marker id="affd08c" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd08c"/></marker>
+<marker id="acab2ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cab2ff"/></marker>
+</defs><rect width="1200" height="680" fill="#0a1931"/>
+<text x="40" y="48" font-size="21" fill="#71ebcc" font-weight="700" text-anchor="start">02   /   ORCHESTRATOR – WORKERS</text>
+<text x="1160" y="48" font-size="21" fill="#bfd1ea" font-weight="700" text-anchor="end">36   /   42</text>
+<text x="40" y="104" font-size="35" fill="#f5f9ff" font-weight="700" text-anchor="start">任务如何动态拆分，再合并成一份结果？</text>
+<rect x="40" y="304" width="232" height="96" rx="16" fill="#302d55" stroke="#cab2ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="156.0" y="348.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">编排器</text>
+<text x="156.0" y="379.0" font-size="20" fill="#cab2ff" font-weight="400" text-anchor="middle">Orchestrator</text>
+<rect x="370" y="138" width="442" height="437" rx="20" fill="#102542" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="390" y="172" font-size="21" fill="#8bb8ff" font-weight="700" text-anchor="start">独立执行   /   Workers</text>
+<rect x="419" y="190" width="342" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="590.0" y="234.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">Worker A</text>
+<text x="590.0" y="265.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">检索一手资料</text>
+<path d="M272 352H322V238H419" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M761 238H865V352H922" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<rect x="419" y="316" width="342" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="590.0" y="360.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">Worker B</text>
+<text x="590.0" y="391.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">复核版本差异</text>
+<path d="M272 352H322V364H419" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M761 364H865V352H922" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<rect x="419" y="442" width="342" height="96" rx="16" fill="#1c355a" stroke="#8bb8ff" stroke-width="2" stroke-dasharray="none"/>
+<text x="590.0" y="486.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">Worker C</text>
+<text x="590.0" y="517.0" font-size="20" fill="#8bb8ff" font-weight="400" text-anchor="middle">验证结论</text>
+<path d="M272 352H322V490H419" stroke="#8bb8ff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a8bb8ff)"/>
+<path d="M761 490H865V352H922" stroke="#71ebcc" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a71ebcc)"/>
+<rect x="922" y="304" width="236" height="96" rx="16" fill="#123e40" stroke="#71ebcc" stroke-width="2" stroke-dasharray="none"/>
+<text x="1040.0" y="348.0" font-size="25" fill="#f5f9ff" font-weight="700" text-anchor="middle">汇总器</text>
+<text x="1040.0" y="379.0" font-size="20" fill="#71ebcc" font-weight="400" text-anchor="middle">Synthesizer</text>
+<text x="157" y="274" font-size="21" fill="#cab2ff" font-weight="400" text-anchor="middle">动态分派</text>
+<text x="1040" y="274" font-size="21" fill="#71ebcc" font-weight="400" text-anchor="middle">合并证据</text>
+<path d="M40 594H1160" stroke="#405879" stroke-width="2"/>
+<text x="40" y="642" font-size="24" fill="#71ebcc" font-weight="700" text-anchor="start">取舍    并行能缩短独立任务的等待时间，也会增加调用成本和结果冲突。</text>
+</svg>

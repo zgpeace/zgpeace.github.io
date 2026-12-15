@@ -1,13 +1,8 @@
-// 学习打卡页。先解析随页面发布的课程，再按阶段刷新。个人记录仅写入当前浏览器。
+// 打卡页与每日资料页共享同一份课程和编号解析逻辑。
 'use strict';
 const $=id=>document.getElementById(id);
 const base='https://github.com/zgpeace/AgentToybox/', docs=base+'blob/main/AI-Infra/', tree=base+'tree/main/AI-Infra/';
-// 一年版保留整周，半年版按题筛选。source 中的 0 表示新题，不能继承旧打卡。
-const oldWeeks=[1, 2, 3, 6, 4, 7, 8, 11, 66, 76, 75, 12, 13, 14, 15, 16, 23, 17, 18, 19, 20, 24, 25, 27, 30, 26, 67, 68, 70, 71, 53, 55, 56, 57, 62, 63, 69, 77, 78, 40, 41, 43, 49, 50, 51, 93, 94, 95, 96, 98, 84, 99];
-const source=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 36, 37, 38, 39, 43, 44, 45, 526, 527, 528, 529, 519, 520, 521, 0, 0, 99, 100, 101, 102, 103, 104, 105, 113, 114, 115, 116, 117, 118, 119, 127, 128, 129, 130, 131, 132, 133, 162, 163, 164, 165, 169, 170, 171, 0, 0, 183, 184, 185, 186, 187, 188, 189, 204, 205, 206, 207, 208, 209, 210, 218, 219, 220, 221, 222, 223, 224, 232, 233, 234, 235, 236, 237, 238, 0, 0, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 295, 296, 297, 298, 299, 300, 301, 337, 338, 339, 340, 341, 342, 343, 0, 0, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 365, 366, 367, 368, 369, 0, 0, 379, 380, 381, 386, 387, 388, 389, 470, 471, 472, 435, 436, 437, 438, 582, 583, 584, 585, 687, 688, 689, 0, 0];
-const version='infra180-v1',legacyKey='ai-infra.study.v1',annualKey='ai-infra.study.v2';
-// 新记录独立保存，两个旧版本只读，允许分别备份。
-const K='ai-infra.study.v3', length=180, ms=86400000, epoch=Date.UTC(2026,11,14);
+const length=180, ms=86400000, epoch=Date.UTC(2026,11,14);
 const pad=(n,k=2)=>String(n).padStart(k,'0'), code=n=>'D'+pad(n,3);
 // 任务日期按 UTC 整日换算，避免夏令时造成一天不足或超过 24 小时。
 // “今天”取设备的本地年月日，D001 对应起始日，日序号从 1 开始。
@@ -39,6 +34,17 @@ function parse(md,q){
 }
 // 第 0 项占位，让 plan[1] 直接对应 D001。
 const plan=[null,...window.infraPlan.flatMap((md,i)=>parse(md,i+1))];
+
+// 资料页只读取课程，不初始化打卡表单、计时器或个人记录。
+if (!$('sheet')) {
+// 学习打卡页。先解析随页面发布的课程，再按阶段刷新。个人记录仅写入当前浏览器。
+'use strict';
+// 一年版保留整周，半年版按题筛选。source 中的 0 表示新题，不能继承旧打卡。
+const oldWeeks=[1, 2, 3, 6, 4, 7, 8, 11, 66, 76, 75, 12, 13, 14, 15, 16, 23, 17, 18, 19, 20, 24, 25, 27, 30, 26, 67, 68, 70, 71, 53, 55, 56, 57, 62, 63, 69, 77, 78, 40, 41, 43, 49, 50, 51, 93, 94, 95, 96, 98, 84, 99];
+const source=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 36, 37, 38, 39, 43, 44, 45, 526, 527, 528, 529, 519, 520, 521, 0, 0, 99, 100, 101, 102, 103, 104, 105, 113, 114, 115, 116, 117, 118, 119, 127, 128, 129, 130, 131, 132, 133, 162, 163, 164, 165, 169, 170, 171, 0, 0, 183, 184, 185, 186, 187, 188, 189, 204, 205, 206, 207, 208, 209, 210, 218, 219, 220, 221, 222, 223, 224, 232, 233, 234, 235, 236, 237, 238, 0, 0, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 295, 296, 297, 298, 299, 300, 301, 337, 338, 339, 340, 341, 342, 343, 0, 0, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 365, 366, 367, 368, 369, 0, 0, 379, 380, 381, 386, 387, 388, 389, 470, 471, 472, 435, 436, 437, 438, 582, 583, 584, 585, 687, 688, 689, 0, 0];
+const version='infra180-v1',legacyKey='ai-infra.study.v1',annualKey='ai-infra.study.v2';
+// 新记录独立保存，两个旧版本只读，允许分别备份。
+const K='ai-infra.study.v3';
 let selected=current(), month=monthIndex(selected), records={}, useStorage=true, notice,loaded=new Set(),attempted=new Set();
 function warn(s){$('warning').hidden=false;$('warning').textContent=s}
 function toast(s){clearTimeout(notice);$('toast').textContent=s;$('toast').hidden=false;notice=setTimeout(()=>$('toast').hidden=true,3300)}
@@ -110,7 +116,11 @@ function render(){
  $('day').textContent=code(n);$('stage').textContent='M'+q+' · '+(w===0?'收尾':'W'+pad(w,3));
  $('date').textContent=(day(n)===local()?'今天 · ':'')+day(n)+' · 周'+'日一二三四五六'[new Date(day(n)).getUTCDay()];
  $('subtitle').textContent=labels[q-1]+'  /  '+(w===0?'收尾':'第 '+w+' 单元');
- $('topic').textContent=name;$('task').textContent=task;$('ref').href=url;
+ $('topic').textContent=name;$('task').textContent=task;// 资料入口随当天编号变化。共用文档只在资料页内作为延伸阅读。
+ for(const id of ['ref','material']){
+  $(id).href='materials.html#'+code(n);
+  $(id).textContent=code(n)+(id==='ref'?' 学习资料 ↗':' 单元资料 ↗');
+ }
  $('finish').textContent=r?'✓ 已打卡 · 编辑':'✓ 完成打卡';$('finish').classList.toggle('checked',!!r);
  $('evidence').hidden=!r;$('evidence').textContent=r?r.date+' · '+(r.minutes===null?'时长未记录':r.minutes+' 分钟')+(r.note?'\n'+r.note:''):'';
  $('prev').disabled=n<=1;$('next').disabled=n>=length;
@@ -263,4 +273,7 @@ if($('lesson')){
  $('logLesson').onclick=()=>$('finish').click();
  window.addEventListener('hashchange',openHash);
  if(location.hash)openHash();
+}
+
+
 }

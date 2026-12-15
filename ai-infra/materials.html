@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日学习资料 · AI Infra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#172644;font:16px/1.75 system-ui,"PingFang SC",sans-serif}
+main{max-width:800px;margin:auto;padding:24px 16px 60px}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#424abf;text-underline-offset:4px}header,article{border-radius:18px;padding:clamp(16px,4vw,32px);margin:18px 0;overflow-wrap:anywhere}
+header{background:#202f60;color:white}header p{margin:0;color:#c8ceff}h1{font-size:clamp(23px,4vw,32px);line-height:1.4;margin:12px 0}
+article{background:white;border:1px solid #dee3f0}h2{font-size:19px;margin:0}ol{list-style:none;padding:0;margin-bottom:0}
+li{border-top:1px solid #e6e9f2;padding:12px 0}b,summary{color:#4148bb;font-size:15px;display:block}summary{cursor:pointer;display:list-item}
+table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}td,th{padding:6px 0;border-bottom:1px solid #dde2ef}
+details{margin:14px 0;background:#f1f4ff;padding:12px;border-radius:10px}footer{margin:24px 0;color:#525e7b}code{overflow-wrap:anywhere}
+</style>
+<main>
+<nav><a id="back" href="./">← 返回打卡</a><span><a id="before">前一天</a>　<a id="after">后一天</a></span></nav>
+<p id="error" hidden>任务编号无效，请从打卡页选择 D001 到 D180。</p>
+<div id="sheet" hidden>
+<header><p id="meta"></p><h1 id="title"></h1><div id="goal"></div></header>
+<article><h2>60 分钟学习安排</h2><ol id="outline"></ol>
+<section id="worked" hidden>
+<h2>手算示例 · 单个 worker</h2>
+<p>开始时刻 = max(到达时刻，上一条完成时刻)<br>完成时刻 = 开始时刻 + 服务时长<br>等待时长 = 开始时刻 − 到达时刻</p>
+<p>第二条在 10 ms 到达，worker 要忙到 60 ms。它等了 50 ms，随后服务 8 ms，在 68 ms 完成。试着自己算第三条。</p>
+<details><summary>展开核对前三条请求（ms）</summary>
+<table><thead><tr><th>请求</th><th>到达</th><th>等待</th><th>开始</th><th>服务</th><th>完成</th></tr></thead>
+<tbody><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>60</td><td>60</td></tr>
+<tr><td>2</td><td>10</td><td>50</td><td>60</td><td>8</td><td>68</td></tr>
+<tr><td>3</td><td>20</td><td>48</td><td>68</td><td>8</td><td>76</td></tr></tbody></table>
+<p>第三条晚到 10 ms，前一条只用了 8 ms，所以少等了 2 ms。</p></details></section>
+<details><summary id="checkTitle"></summary><p id="check"></p></details>
+<a id="source" target="_blank" rel="noopener"></a></article>
+<nav><a id="record"></a><a id="planLink" target="_blank" rel="noopener">查看阶段计划 ↗</a></nav>
+<footer>AI Infra · 180 天挑战</footer></div>
+</main>
+<script src="plan.js?v=180"></script>
+<script src="lessons.js?v=2"></script>
+<script src="app.js?v=182"></script>
+<script>
+function showSheet(){
+ const m=location.hash.match(/^#D(\d{3})$/i), item=m&&plan[+m[1]];
+ $('error').hidden=!!item;$('sheet').hidden=!item;
+ for(const id of ['before','after'])$(id).hidden=true;
+ $('back').href='./';
+ if(!item)return;
+ const {n,q,w,name,task,url}=item, key=code(n);
+ document.title=$('title').textContent=key+' · '+name;
+ $('meta').textContent='每日学习资料　/　M'+q+'　/　'+day(n);
+ $('goal').textContent=task;
+ $('back').href=$('record').href='./#'+key;
+ $('record').textContent='返回 '+key+' 填写打卡 →';
+ for(const [id,i] of [['before',n-1],['after',n+1]])if(plan[i]){
+  $(id).hidden=false;$(id).href='#'+code(i);$(id).textContent=i<n?'← '+code(i):code(i)+' →';
+ }
+ const steps=lessonSteps(item);
+ $('outline').replaceChildren(...steps.map((s,i)=>{
+  const li=document.createElement('li'),b=document.createElement('b');
+  b.textContent=['0–10 分钟 · 阅读','10–25 分钟 · 准备','25–45 分钟 · 实践','45–55 分钟 · 复验','55–60 分钟 · 记录'][i];
+  li.append(b,s);return li;
+ }));
+ $('worked').hidden=n!==2;
+ document.querySelectorAll('details').forEach(d=>d.open=false);
+ $('checkTitle').textContent=key+' · 展开自测提示';
+ $('check').textContent=w?checks[w-1][(n-1)%30%7]:reviews[q-1][(n-1)%30-28];
+ $('source').href=w===1?docs+'labs/queue_lab.py':url;
+ $('source').textContent=w===1?'查看排队模拟器源码 ↗':'共用参考资料 · '+name+' ↗';
+ $('source').hidden=!w;
+ $('planLink').href=docs+'plan/M'+q+'.md'+(w?'#w'+pad(w,3):'#收尾');
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',showSheet);
+showSheet();
+</script>
+</html>

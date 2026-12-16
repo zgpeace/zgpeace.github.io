@@ -121,8 +121,8 @@ function render(){
   $(id).href='materials.html#'+code(n);
   $(id).textContent=code(n)+(id==='ref'?' 学习资料 ↗':' 单元资料 ↗');
  }
- $('finish').textContent=r?'✓ 已打卡 · 编辑':'✓ 完成打卡';$('finish').classList.toggle('checked',!!r);
- $('evidence').hidden=!r;$('evidence').textContent=r?r.date+' · '+(r.minutes===null?'时长未记录':r.minutes+' 分钟')+(r.note?'\n'+r.note:''):'';
+ $('finish').textContent=r?'✓ 本日已有记录 · 编辑':'✓ 完成打卡';$('finish').classList.toggle('checked',!!r);
+ $('evidence').hidden=!r;$('evidence').textContent=r?'按天保留历史记录，旧题记录不代表新版代码已完成。\n'+r.date+' · '+(r.minutes===null?'时长未记录':r.minutes+' 分钟')+(r.note?'\n'+r.note:''):'';
  $('prev').disabled=n<=1;$('next').disabled=n>=length;
  $('count').textContent=s.count;$('streak').textContent=s.streak;$('hours').textContent=s.hours;
  $('storage').textContent=(useStorage?'仅保存在当前浏览器 · 换设备前请导出':'本次仅在内存中 · 请导出')+(s.unknown?' · '+s.unknown+' 项无时长':'');
@@ -168,7 +168,7 @@ async function refresh(q){
  try{
   const res=await fetch('https://raw.githubusercontent.com/zgpeace/AgentToybox/main/AI-Infra/plan/M'+q+'.md',{credentials:'omit',referrerPolicy:'no-referrer'});
   if(!res.ok)throw Error('offline');
-  const md=await res.text();if(!md.startsWith('# M'+q+' · '+labels[q-1]+'\n'))throw Error('revision');const items=parse(md,q);for(const item of items)plan[item.n]=item;
+  const md=await res.text();if(!md.startsWith('# M'+q+' · '+labels[q-1]+'\n'))throw Error('revision');const items=parse(md,q);if(items.some(i=>i.task!==labs[i.n].title))throw Error("lesson revision");for(const item of items)plan[item.n]=item;
   // 请求返回时用户可能已经切换阶段，只有当前阶段仍匹配时才刷新界面。
   loaded.add(q);if(plan[selected].q===q)render()
  }catch{/* The embedded snapshot stays usable. */}
@@ -200,7 +200,7 @@ $('browse').onclick=()=>{
 // 编辑的是当前任务，实际打卡日期可以与计划日期不同。
 $('finish').onclick=()=>{
  const n=selected,r=records[n];
- popup((r?'编辑记录':'完成打卡')+' · '+code(n),'<p id="caption"></p><form id="entry"><label>实际打卡日期<input id="when" type="date" required></label><label>实际分钟数（可修改）<input id="mins" type="number" inputmode="numeric" min="0" max="1440" required></label><label>今天的证据或疑问（选填）<textarea maxlength="5000" id="note" placeholder="例：第 2 个请求排队 50 ms，执行 8 ms。"></textarea></label><small>只保存在当前浏览器，不会自动发到 GitHub。</small><div class="end"><button type="button" class="danger" id="undo">撤销打卡</button><button class="primary">保存记录</button></div></form>');
+ popup((r?'编辑记录':'完成打卡')+' · '+code(n),'<p id="caption"></p><form id="entry"><label>实际打卡日期<input id="when" type="date" required></label><label>实际分钟数（可修改）<input id="mins" type="number" inputmode="numeric" min="0" max="1440" required></label><label>今天的证据或疑问（选填）<textarea maxlength="5000" id="note" placeholder="记录代码、输入、实际输出和边界测试。"></textarea></label><small>只保存在当前浏览器，不会自动发到 GitHub。</small><div class="end"><button type="button" class="danger" id="undo">撤销打卡</button><button class="primary">保存记录</button></div></form>');
  $('caption').textContent=plan[n].task;$('when').max=local();$('when').value=r?.date||local();$('mins').value=r?r.minutes??'':60;$('note').value=r?.note||'';
  $('undo').hidden=!r;$('undo').onclick=()=>{if(confirm('只移除 '+code(n)+' 这条打卡记录？')){let o={...records};delete o[n];save(o);$('modal').close();toast('已撤销 '+code(n))}};
  $('entry').onsubmit=e=>{e.preventDefault();const val=validate({day:n,date:$('when').value,minutes:Number($('mins').value),note:$('note').value.trim()});save({...records,[n]:val});$('modal').close();toast(code(n)+(useStorage?' 打卡已保存':' 仅保存在当前页面'))}

@@ -12,31 +12,24 @@ article{background:white;border:1px solid #dee3f0}h2{font-size:19px;margin:0}ol{
 li{border-top:1px solid #e6e9f2;padding:12px 0}b,summary{color:#4148bb;font-size:15px;display:block}summary{cursor:pointer;display:list-item}
 table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}td,th{padding:6px 0;border-bottom:1px solid #dde2ef}
 details{margin:14px 0;background:#f1f4ff;padding:12px;border-radius:10px}footer{margin:24px 0;color:#525e7b}code{overflow-wrap:anywhere}
+.coding{border:1px solid #ccd6f3;background:#f5f7ff;color:#233050;padding:16px;border-radius:14px;margin:15px 0;min-width:0;max-width:100%;overflow:hidden}.coding .runlinks{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.coding a{font-size:14px;color:#3844af;font-weight:650}.coding #colab{padding:9px 14px;border-radius:10px;background:#414bbb;color:white;text-decoration:none}.coding p{font-size:14px;line-height:1.6;margin:10px 0}.coding summary{color:#3844af;cursor:pointer;font-size:14px;overflow-wrap:anywhere}.coding pre{background:#182544;color:#f7fbff;font:13px/1.65 monospace;padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
 </style>
 <main>
 <nav><a id="back" href="./">← 返回打卡</a><span><a id="before">前一天</a>　<a id="after">后一天</a></span></nav>
 <p id="error" hidden>任务编号无效，请从打卡页选择 D001 到 D180。</p>
 <div id="sheet" hidden>
 <header><p id="meta"></p><h1 id="title"></h1><div id="goal"></div></header>
-<article><h2>60 分钟学习安排</h2><ol id="outline"></ol>
-<section id="worked" hidden>
-<h2>手算示例 · 单个 worker</h2>
-<p>开始时刻 = max(到达时刻，上一条完成时刻)<br>完成时刻 = 开始时刻 + 服务时长<br>等待时长 = 开始时刻 − 到达时刻</p>
-<p>第二条在 10 ms 到达，worker 要忙到 60 ms。它等了 50 ms，随后服务 8 ms，在 68 ms 完成。试着自己算第三条。</p>
-<details><summary>展开核对前三条请求（ms）</summary>
-<table><thead><tr><th>请求</th><th>到达</th><th>等待</th><th>开始</th><th>服务</th><th>完成</th></tr></thead>
-<tbody><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>60</td><td>60</td></tr>
-<tr><td>2</td><td>10</td><td>50</td><td>60</td><td>8</td><td>68</td></tr>
-<tr><td>3</td><td>20</td><td>48</td><td>68</td><td>8</td><td>76</td></tr></tbody></table>
-<p>第三条晚到 10 ms，前一条只用了 8 ms，所以少等了 2 ms。</p></details></section>
+<article><h2>60 分钟学习安排</h2><div class="coding"><div class="runlinks"><a target="_blank" rel="noopener" id="colab"></a><a id="notebook" target="_blank" rel="noopener">GitHub Notebook ↗</a></div>
+<p>先运行顶部初始化格，再搜索当天编号。CPU 即可。每阶段末尾有 Hugging Face Transformers 选做实验。</p>
+<details id="sampleBox"><summary id="sampleTitle"></summary><pre id="sample"></pre></details></div><ol id="outline"></ol>
 <details><summary id="checkTitle"></summary><p id="check"></p></details>
 <a id="source" target="_blank" rel="noopener"></a></article>
 <nav><a id="record"></a><a id="planLink" target="_blank" rel="noopener">查看阶段计划 ↗</a></nav>
 <footer>AI Infra · 180 天挑战</footer></div>
 </main>
-<script src="plan.js?v=180"></script>
-<script src="lessons.js?v=2"></script>
-<script src="app.js?v=182"></script>
+<script src="plan.js?v=ai180a"></script>
+<script src="lessons.js?v=ai180a"></script>
+<script src="app.js?v=ai180a"></script>
 <script>
 function showSheet(){
  const m=location.hash.match(/^#D(\d{3})$/i), item=m&&plan[+m[1]];
@@ -59,12 +52,12 @@ function showSheet(){
   b.textContent=['0–10 分钟 · 阅读','10–25 分钟 · 准备','25–45 分钟 · 实践','45–55 分钟 · 复验','55–60 分钟 · 记录'][i];
   li.append(b,s);return li;
  }));
- $('worked').hidden=n!==2;
+ showCode(n);
  document.querySelectorAll('details').forEach(d=>d.open=false);
  $('checkTitle').textContent=key+' · 展开自测提示';
- $('check').textContent=w?checks[w-1][(n-1)%30%7]:reviews[q-1][(n-1)%30-28];
- $('source').href=w===1?docs+'labs/queue_lab.py':url;
- $('source').textContent=w===1?'查看排队模拟器源码 ↗':'共用参考资料 · '+name+' ↗';
+ $('check').textContent=n<=30?labs[n].hint:'核对示例中最后的断言。'+labs[n].verify;
+ $('source').href=url;
+ $('source').textContent=w===1?'查看微型语言模型源码 ↗':'共用参考资料 · '+name+' ↗';
  $('source').hidden=!w;
  $('planLink').href=docs+'plan/M'+q+'.md'+(w?'#w'+pad(w,3):'#收尾');
  window.scrollTo(0,0);

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LLM 后训练进化指南 · 从模型到 Agent 与 Ontology｜AI 狂人日记</title>
-<link rel="stylesheet" href="reader.css?v=65visual">
-<nav><a href="../"><b>← 课件库</b></a><a href="?p=1#reader">后训练</a><a href="?p=35#reader">Agent 与 Harness</a><a href="?p=43#reader">Ontology 本体</a><a href="?p=53#reader">金融案例</a><a href="?p=58#reader">AI 的极限与职业</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
+<link rel="stylesheet" href="reader.css?v=67tokens">
+<nav><a href="../"><b>← 课件库</b></a><a href="?page=1#reader">后训练</a><a href="?page=2#reader">Token 与人机协作</a><a href="?page=37#reader">Agent 与 Harness</a><a href="?page=45#reader">Ontology 本体</a><a href="?page=55#reader">金融案例</a><a href="?page=60#reader">AI 的极限与职业</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
 <main>
 <header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。后训练 · Agent 与 Harness · Ontology · 银行对账 · 个人与企业的选择</p></header>
 <div class="reader compact" id="reader">
@@ -25,8 +25,38 @@
 </details>
 </div>
 <!-- 第 2 页 -->
+<div hidden data-title="Agent 和人直接调用模型，谁用了更多 Token？" data-note="Token 是模型处理文本的计量单位。用量反映模型读写了多少内容，单看这个数字无法判断任务做得好不好。">
+<div class="lesson tokenchart">
+<small>OpenRouter　/　2026 年 11 月 23 日当周</small>
+<h3>Agent 的 Token 总用量是人工直接调用的 8.3 倍</h3>
+<figure aria-label="当周 Token 总量指数，人工直接调用为 1，Agent 调用为 8.3">
+<div><span>人工直接调用</span><i style="width:12.0482%"></i><strong>1.0</strong></div>
+<div><span>Agent 调用</span><i style="width:100%"></i><strong>8.3</strong></div>
+<figcaption>以人工直接调用的当周总量为 1，混合型密钥另计。</figcaption>
+</figure>
+<p class="take">为什么一次委托会消耗这么多 Token？</p>
+<p>比如核对贷款余额，Agent 查完台账还要读报表、比对差异。每次请求都可能再次带上先前的指令、文件和工具返回的结果。</p>
+</div>
+<p class="credit">来源：<a href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noopener">OpenRouter《State of AI 2026》图 III.1–III.4 ↗</a>。平台根据工具调用频率、请求间隔等行为给 API 密钥分类。人工型也可能包含简单脚本，Agent 也可能由人监督。</p>
+<details><summary>单次请求的用量差多少？</summary><p>2026 年 10 月，Agent 单次请求的平均 Token 量是人工型的 24 倍。上图比较的是 11 月一周内两类调用的总量，统计周期和分母都不同。</p></details>
+</div>
+<!-- 第 3 页 -->
+<div hidden data-title="以后怎样和 AI 分工？" data-note="先选一项每周都要做、结果容易核验的工作。用同一批历史任务比较人工和人机协作的耗时、漏错数与每次合格交付的成本。">
+<div class="lesson">
+<small>人机协作　/　银行对账示例</small>
+<h3>同一笔贷款，一张表写 600 万，另一张写 620 万</h3>
+<div class="blocks">
+<div><small>01　委托前</small><b>人定规则</b><p>核对 6 月 30 日的未偿本金。只读台账和报表，按合同号去重。金额冲突就暂停汇总。</p></div>
+<div><small>02　执行时</small><b>Agent 查差异</b><p>找到合同 L1 的两条记录，列出相差的 20 万元，附上两张表的行号和更新时间，交给人复核。</p></div>
+<div><small>03　交付前</small><b>人核实并签发</b><p>请业务负责人确认哪份记录有效。让 Agent 按确认结果重算，再由人核对总额、批准发送。</p></div>
+</div>
+<p class="take">下次交给 AI 之前，把这笔差异做成测试题。换模型或改流程后，先看它能否再次发现冲突并停下来。</p>
+</div>
+<p class="credit"><a href="?page=57#reader">试一试：把报表副本改成 620 万元，观察系统如何处理 →</a></p>
+</div>
+<!-- 第 4 页 -->
 <div hidden data-title="模型生命周期" data-note="区分两笔计算成本。训练时付费更新权重，推理时付费生成、搜索和检查候选答案。">
-<a class="original" href="slides/02.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/02.webp" alt="第 2 页原图 · 模型生命周期"></a>
+<a class="original" href="slides/02.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/02.webp" alt="第 4 页原图 · 模型生命周期"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>训练和推理，算力花在哪里？</h3>
@@ -39,9 +69,9 @@
 </div>
 </details>
 </div>
-<!-- 第 3 页 -->
+<!-- 第 5 页 -->
 <div hidden data-title="数据到部署" data-note="沿着数据流看每一阶段产出什么。部署中收集的失败样本可以进入下一轮训练。">
-<a class="original" href="slides/03.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/03.webp" alt="第 3 页原图 · 数据到部署"></a>
+<a class="original" href="slides/03.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/03.webp" alt="第 5 页原图 · 数据到部署"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>一条失败记录如何回到训练流程？</h3>
@@ -54,9 +84,9 @@
 </div>
 </details>
 </div>
-<!-- 第 4 页 -->
+<!-- 第 6 页 -->
 <div hidden data-title="创造智能的人" data-note="原稿中的人物资料截图。阅读时可按研究方向整理，人物职务和排名请另行核实。">
-<a class="original" href="slides/04.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/04.webp" alt="第 4 页原图 · 创造智能的人"></a>
+<a class="original" href="slides/04.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/04.webp" alt="第 6 页原图 · 创造智能的人"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>读技术史，先找出每项贡献解决了什么</h3>
@@ -69,9 +99,9 @@
 </div>
 </details>
 </div>
-<!-- 第 5 页 -->
+<!-- 第 7 页 -->
 <div hidden data-title="Transformer 与预测" data-note="交叉熵衡量模型给真实词元分配了多少概率。概率越低，这一步的损失越大。">
-<a class="original" href="slides/05.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/05.webp" alt="第 5 页原图 · Transformer 与预测"></a>
+<a class="original" href="slides/05.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/05.webp" alt="第 7 页原图 · Transformer 与预测"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>真实词元的概率越小，损失为什么越大？</h3>
@@ -84,9 +114,9 @@
 </div>
 </details>
 </div>
-<!-- 第 6 页 -->
+<!-- 第 8 页 -->
 <div hidden data-title="SFT 与探索" data-note="监督微调以示范为目标。在线强化学习让模型先采样，再根据结果调整生成策略。">
-<a class="original" href="slides/06.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/06.webp" alt="第 6 页原图 · SFT 与探索"></a>
+<a class="original" href="slides/06.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/06.webp" alt="第 8 页原图 · SFT 与探索"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>两种反馈怎样改变下一次回答？</h3>
@@ -99,9 +129,9 @@
 </div>
 </details>
 </div>
-<!-- 第 7 页 -->
+<!-- 第 9 页 -->
 <div hidden data-title="示范的边界" data-note="换一种题型再测，才能区分模型学到了可迁移的方法，还是只记住了答案格式。">
-<a class="original" href="slides/07.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/07.webp" alt="第 7 页原图 · 示范的边界"></a>
+<a class="original" href="slides/07.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/07.webp" alt="第 9 页原图 · 示范的边界"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>怎样辨别模型学到了解法还是格式？</h3>
@@ -114,9 +144,9 @@
 </div>
 </details>
 </div>
-<!-- 第 8 页 -->
+<!-- 第 10 页 -->
 <div hidden data-title="从 MDP 到词元" data-note="把上下文看成状态，把生成下一个词元看成动作。多轮任务中，工具的返回值也会进入下一状态。">
-<a class="original" href="slides/08.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/08.webp" alt="第 8 页原图 · 从 MDP 到词元"></a>
+<a class="original" href="slides/08.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/08.webp" alt="第 10 页原图 · 从 MDP 到词元"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>把生成过程写成一连串决策</h3>
@@ -129,9 +159,9 @@
 </div>
 </details>
 </div>
-<!-- 第 9 页 -->
+<!-- 第 11 页 -->
 <div hidden data-title="策略梯度与 REINFORCE" data-note="奖励不必可微。用采样回报给动作的对数概率梯度加权，就能估计策略梯度。">
-<a class="original" href="slides/09.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/09.webp" alt="第 9 页原图 · 策略梯度与 REINFORCE"></a>
+<a class="original" href="slides/09.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/09.webp" alt="第 11 页原图 · 策略梯度与 REINFORCE"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>验证器只给分，梯度从哪里来？</h3>
@@ -144,9 +174,9 @@
 </div>
 </details>
 </div>
-<!-- 第 10 页 -->
+<!-- 第 12 页 -->
 <div hidden data-title="训练的四个难点" data-note="稀疏奖励、打分噪声、长序列和算力开销，分别影响反馈密度、可靠性、信用分配与成本。">
-<a class="original" href="slides/10.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/10.webp" alt="第 10 页原图 · 训练的四个难点"></a>
+<a class="original" href="slides/10.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/10.webp" alt="第 12 页原图 · 训练的四个难点"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>训练为什么会贵、慢而且不稳定？</h3>
@@ -159,9 +189,9 @@
 </div>
 </details>
 </div>
-<!-- 第 11 页 -->
+<!-- 第 13 页 -->
 <div hidden data-title="PPO 的四个角色" data-note="典型 RLHF 实现里，策略负责生成，价值模型估计回报，奖励模型打分，参考策略约束偏移。">
-<a class="original" href="slides/11.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/11.webp" alt="第 11 页原图 · PPO 的四个角色"></a>
+<a class="original" href="slides/11.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/11.webp" alt="第 13 页原图 · PPO 的四个角色"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>典型 RLHF 中，PPO 需要哪些角色？</h3>
@@ -174,9 +204,9 @@
 </div>
 </details>
 </div>
-<!-- 第 12 页 -->
+<!-- 第 14 页 -->
 <div hidden data-title="RLHF 与 RLVR" data-note="人类偏好适合评价表达，程序适合核对可测试结果。两类信号可以组合，验证器也会漏检。">
-<a class="original" href="slides/12.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/12.webp" alt="第 12 页原图 · RLHF 与 RLVR"></a>
+<a class="original" href="slides/12.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/12.webp" alt="第 14 页原图 · RLHF 与 RLVR"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>哪些问题适合人评，哪些可以自动检查？</h3>
@@ -189,9 +219,9 @@
 </div>
 </details>
 </div>
-<!-- 第 13 页 -->
+<!-- 第 15 页 -->
 <div hidden data-title="训练信号的组合" data-note="基础模型、示范和探索各有作用。原图中的加法是概念示意，不能据此估算效果。">
-<a class="original" href="slides/13.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/13.webp" alt="第 13 页原图 · 训练信号的组合"></a>
+<a class="original" href="slides/13.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/13.webp" alt="第 15 页原图 · 训练信号的组合"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>给同一道题三种不同的学习信号</h3>
@@ -204,9 +234,9 @@
 </div>
 </details>
 </div>
-<!-- 第 14 页 -->
+<!-- 第 16 页 -->
 <div hidden data-title="DPO 与偏好对" data-note="对同一问题给出优选和落选答案，直接优化相对参考策略的偏好差距，无需单独拟合奖励模型。">
-<a class="original" href="slides/14.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/14.webp" alt="第 14 页原图 · DPO 与偏好对"></a>
+<a class="original" href="slides/14.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/14.webp" alt="第 16 页原图 · DPO 与偏好对"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>DPO 怎样利用一对偏好答案？</h3>
@@ -219,9 +249,9 @@
 </div>
 </details>
 </div>
-<!-- 第 15 页 -->
+<!-- 第 17 页 -->
 <div hidden data-title="DeepSeekMath 与 GRPO" data-note="同题多次采样，用组内奖励形成比较基准。留意冷启动数据如何影响探索起点。">
-<a class="original" href="slides/15.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/15.webp" alt="第 15 页原图 · DeepSeekMath 与 GRPO"></a>
+<a class="original" href="slides/15.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/15.webp" alt="第 17 页原图 · DeepSeekMath 与 GRPO"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>没有单独的价值模型，如何比较回答？</h3>
@@ -234,9 +264,9 @@
 </div>
 </details>
 </div>
-<!-- 第 16 页 -->
+<!-- 第 18 页 -->
 <div hidden data-title="算法对照表" data-note="选型先问能否在线采样、是否有偏好对、是否负担得起价值模型，再比较具体实现。">
-<a class="original" href="slides/16.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/16.webp" alt="第 16 页原图 · 算法对照表"></a>
+<a class="original" href="slides/16.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/16.webp" alt="第 18 页原图 · 算法对照表"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>比较算法时，先问基准从哪里来</h3>
@@ -249,9 +279,9 @@
 </div>
 </details>
 </div>
-<!-- 第 17 页 -->
+<!-- 第 19 页 -->
 <div hidden data-title="同一道乘法题" data-note="25 × 4 等于 100。比较“示范 100”“偏好 100 胜过 10”和“采样后判分”三种反馈。">
-<a class="original" href="slides/17.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/17.webp" alt="第 17 页原图 · 同一道乘法题"></a>
+<a class="original" href="slides/17.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/17.webp" alt="第 19 页原图 · 同一道乘法题"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>25 × 4 = 100，四种方法怎样学习？</h3>
@@ -264,9 +294,9 @@
 </div>
 </details>
 </div>
-<!-- 第 18 页 -->
+<!-- 第 20 页 -->
 <div hidden data-title="训练资源与稳定性" data-note="原图中的高低是定性比较。实际显存还取决于序列长度、并发数、精度和模型是否共享。">
-<a class="original" href="slides/18.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/18.webp" alt="第 18 页原图 · 训练资源与稳定性"></a>
+<a class="original" href="slides/18.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/18.webp" alt="第 20 页原图 · 训练资源与稳定性"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>同样的显存预算，如何比较训练方案？</h3>
@@ -279,9 +309,9 @@
 </div>
 </details>
 </div>
-<!-- 第 19 页 -->
+<!-- 第 21 页 -->
 <div hidden data-title="旧策略与参考策略" data-note="旧策略记录采样时的行为概率，参考策略用于衡量偏移。二者用途不同，即使初始权重相同。">
-<a class="original" href="slides/19.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/19.webp" alt="第 19 页原图 · 旧策略与参考策略"></a>
+<a class="original" href="slides/19.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/19.webp" alt="第 21 页原图 · 旧策略与参考策略"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>旧策略和参考策略分别回答什么？</h3>
@@ -294,9 +324,9 @@
 </div>
 </details>
 </div>
-<!-- 第 20 页 -->
+<!-- 第 22 页 -->
 <div hidden data-title="奖励模型与验证器" data-note="译文是否自然可以请人评分，链接是否来自原始列表则可以交给程序逐条比对。">
-<a class="original" href="slides/20.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/20.webp" alt="第 20 页原图 · 奖励模型与验证器"></a>
+<a class="original" href="slides/20.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/20.webp" alt="第 22 页原图 · 奖励模型与验证器"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>从“读起来好”到“可以复核”</h3>
@@ -309,9 +339,9 @@
 </div>
 </details>
 </div>
-<!-- 第 21 页 -->
+<!-- 第 23 页 -->
 <div hidden data-title="奖励、回报与优势" data-note="奖励是一步的反馈，回报聚合后续奖励，优势衡量某动作比基准好多少。得 80 分也可能是负优势。">
-<a class="original" href="slides/21.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/21.webp" alt="第 21 页原图 · 奖励、回报与优势"></a>
+<a class="original" href="slides/21.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/21.webp" alt="第 23 页原图 · 奖励、回报与优势"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>考了 80 分，为什么优势会是负数？</h3>
@@ -324,9 +354,9 @@
 </div>
 </details>
 </div>
-<!-- 第 22 页 -->
+<!-- 第 24 页 -->
 <div hidden data-title="PPO 与 GRPO 的优势估计" data-note="PPO 常用价值估计和 GAE。GRPO 比较同题候选，组内全对或全错时缺少相对信号。">
-<a class="original" href="slides/22.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/22.webp" alt="第 22 页原图 · PPO 与 GRPO 的优势估计"></a>
+<a class="original" href="slides/22.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/22.webp" alt="第 24 页原图 · PPO 与 GRPO 的优势估计"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>两种方法如何降低估计波动？</h3>
@@ -339,9 +369,9 @@
 </div>
 </details>
 </div>
-<!-- 第 23 页 -->
+<!-- 第 25 页 -->
 <div hidden data-title="策略损失与价值损失" data-note="策略目标控制哪些动作更可能出现，价值目标训练回报预测。裁剪并不能保证每一步都稳定。">
-<a class="original" href="slides/23.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/23.webp" alt="第 23 页原图 · 策略损失与价值损失"></a>
+<a class="original" href="slides/23.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/23.webp" alt="第 25 页原图 · 策略损失与价值损失"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>为什么要限制一次策略更新的幅度？</h3>
@@ -354,9 +384,9 @@
 </div>
 </details>
 </div>
-<!-- 第 24 页 -->
+<!-- 第 26 页 -->
 <div hidden data-title="反向传播与聚合" data-note="先确认哪些词元参与损失。按词元平均和按序列平均对长答案的权重不同。">
-<a class="original" href="slides/24.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/24.webp" alt="第 24 页原图 · 反向传播与聚合"></a>
+<a class="original" href="slides/24.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/24.webp" alt="第 26 页原图 · 反向传播与聚合"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>从每个词元的损失到一次权重更新</h3>
@@ -369,9 +399,9 @@
 </div>
 </details>
 </div>
-<!-- 第 25 页 -->
+<!-- 第 27 页 -->
 <div hidden data-title="训练指标诊断" data-note="把奖励、KL、熵、梯度范数、生成长度和独立验证结果放在一起读。单个阈值不能跨实验照搬。">
-<a class="original" href="slides/25.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/25.webp" alt="第 25 页原图 · 训练指标诊断"></a>
+<a class="original" href="slides/25.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/25.webp" alt="第 27 页原图 · 训练指标诊断"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>奖励升高，验证集却变差，先看哪里？</h3>
@@ -384,9 +414,9 @@
 </div>
 </details>
 </div>
-<!-- 第 26 页 -->
+<!-- 第 28 页 -->
 <div hidden data-title="能力演进回顾" data-note="回看从续写到指令遵循、偏好对齐和可验证推理的变化。实际训练流程允许反复迭代。">
-<a class="original" href="slides/26.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/26.webp" alt="第 26 页原图 · 能力演进回顾"></a>
+<a class="original" href="slides/26.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/26.webp" alt="第 28 页原图 · 能力演进回顾"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>从续写文本到处理真实任务</h3>
@@ -399,9 +429,9 @@
 </div>
 </details>
 </div>
-<!-- 第 27 页 -->
+<!-- 第 29 页 -->
 <div hidden data-title="算法选择树" data-note="有优质示范可先做 SFT，有偏好对可试 DPO，有可靠验证器和采样预算再评估在线 RL。">
-<a class="original" href="slides/27.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/27.webp" alt="第 27 页原图 · 算法选择树"></a>
+<a class="original" href="slides/27.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/27.webp" alt="第 29 页原图 · 算法选择树"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>手头的数据适合哪种方法？</h3>
@@ -414,9 +444,9 @@
 </div>
 </details>
 </div>
-<!-- 第 28 页 -->
+<!-- 第 30 页 -->
 <div hidden data-title="五个研究问题" data-note="如何找到更可靠的奖励？怎样把最终成败归因到中间动作？带着这两个问题进入多轮任务。">
-<a class="original" href="slides/28.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/28.webp" alt="第 28 页原图 · 五个研究问题"></a>
+<a class="original" href="slides/28.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/28.webp" alt="第 30 页原图 · 五个研究问题"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>还有哪些问题没有解决？</h3>
@@ -429,9 +459,9 @@
 </div>
 </details>
 </div>
-<!-- 第 29 页 -->
+<!-- 第 31 页 -->
 <div hidden data-title="推理与可验证奖励" data-note="数学题可以核对答案，程序可以运行测试。验证通过只说明满足了这些检查条件。">
-<a class="original" href="slides/29.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/29.webp" alt="第 29 页原图 · 推理与可验证奖励"></a>
+<a class="original" href="slides/29.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/29.webp" alt="第 31 页原图 · 推理与可验证奖励"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>可验证奖励为什么适合部分推理任务？</h3>
@@ -444,9 +474,9 @@
 </div>
 </details>
 </div>
-<!-- 第 30 页 -->
+<!-- 第 32 页 -->
 <div hidden data-title="过程与结果监督" data-note="结果监督看最终答案，过程监督看中间步骤。输出的推理文字并不完整呈现模型内部计算。">
-<a class="original" href="slides/30.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/30.webp" alt="第 30 页原图 · 过程与结果监督"></a>
+<a class="original" href="slides/30.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/30.webp" alt="第 32 页原图 · 过程与结果监督"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>结果监督和过程监督分别看到什么？</h3>
@@ -459,9 +489,9 @@
 </div>
 </details>
 </div>
-<!-- 第 31 页 -->
+<!-- 第 33 页 -->
 <div hidden data-title="GRPO 并行采样" data-note="同一提示生成多个候选并行验证。省去独立价值模型仍需支付采样成本，显存节省比例依实现而变。">
-<a class="original" href="slides/31.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/31.webp" alt="第 31 页原图 · GRPO 并行采样"></a>
+<a class="original" href="slides/31.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/31.webp" alt="第 33 页原图 · GRPO 并行采样"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>四条候选轨迹如何转成相对优势？</h3>
@@ -474,9 +504,9 @@
 </div>
 </details>
 </div>
-<!-- 第 32 页 -->
+<!-- 第 34 页 -->
 <div hidden data-title="推理时计算" data-note="增加候选数或搜索深度需要更长时间。比较方法时应同时报告成功率、耗时和费用。">
-<a class="original" href="slides/32.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/32.webp" alt="第 32 页原图 · 推理时计算"></a>
+<a class="original" href="slides/32.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/32.webp" alt="第 34 页原图 · 推理时计算"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>多给模型一点时间，花在哪里？</h3>
@@ -489,9 +519,9 @@
 </div>
 </details>
 </div>
-<!-- 第 33 页 -->
+<!-- 第 35 页 -->
 <div hidden data-title="Tülu 3 与蒸馏" data-note="分开读两条线。Tülu 3 展示 SFT、DPO 和 RLVR 的组合，多教师蒸馏是另一种可选设计。">
-<a class="original" href="slides/33.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/33.webp" alt="第 33 页原图 · Tülu 3 与蒸馏"></a>
+<a class="original" href="slides/33.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/33.webp" alt="第 35 页原图 · Tülu 3 与蒸馏"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>多阶段后训练和蒸馏如何组合？</h3>
@@ -504,9 +534,9 @@
 </div>
 </details>
 </div>
-<!-- 第 34 页 -->
-<div hidden data-title="从工具调用到智能体" data-note="当输出变成对外部环境的操作，评估就要检查任务结果、权限、恢复能力和总成本。翻至第 35 页进入 Agent 与 Harness 架构图解。">
-<a class="original" href="slides/34.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/34.webp" alt="第 34 页原图 · 从工具调用到智能体"></a>
+<!-- 第 36 页 -->
+<div hidden data-title="从工具调用到智能体" data-note="当输出变成对外部环境的操作，评估就要检查任务结果、权限、恢复能力和总成本。翻至第 37 页进入 Agent 与 Harness 架构图解。">
+<a class="original" href="slides/34.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/34.webp" alt="第 36 页原图 · 从工具调用到智能体"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
 <h3>模型输出变成外部动作，会多出哪些责任？</h3>
@@ -567,7 +597,7 @@
 <a href="diagrams/46.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/46.svg" alt="术语表解释词义，分类树区分类型，本体还可以表达跨类型的关系与逻辑。实例图写入具体数据，查询和校验给出证据。动作层另行控制权限。若只要做一张单表统计，统一字段字典和 SQL 可能已经足够。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://spec.edmcouncil.org/fibo/" target="_blank" rel="noopener">EDM Council · FIBO ↗</a></div>
 <details><summary>读图说明</summary><p>术语表解释词义，分类树区分类型，本体还可以表达跨类型的关系与逻辑。实例图写入具体数据，查询和校验给出证据。动作层另行控制权限。若只要做一张单表统计，统一字段字典和 SQL 可能已经足够。</p></details></div>
-<!-- 第 47 页 -->
+<!-- 第 49 页 -->
 <div hidden data-title="银行本体：谁借了钱，谁负责还款？" data-note="同一家公司可以在不同合同中担任不同角色。用关系记录角色，才能把法人数量、合同数量和余额分开统计。">
 <div class="lesson">
 <h3>先把主体、角色与合同分开</h3>
@@ -580,7 +610,7 @@
 </div>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/owl2-primer/" target="_blank" rel="noopener">W3C · OWL 2 Primer ↗</a></div>
 </div>
-<!-- 第 48 页 -->
+<!-- 第 50 页 -->
 <div hidden data-title="RDF 实例图：从集团到贷款合同" data-note="图中每一行表示一个三元组。名字相似不能证明两条记录代表同一法人，主体匹配要有可核验的标识。">
 <div class="lesson">
 <h3>把业务事实写成有方向的边</h3>
@@ -593,7 +623,7 @@
 </div>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/rdf11-concepts/" target="_blank" rel="noopener">W3C · RDF 1.1 Concepts ↗</a></div>
 </div>
-<!-- 第 49 页 -->
+<!-- 第 51 页 -->
 <div hidden data-title="SPARQL：查出集团成员的贷款明细" data-note="先确定集团 G 的成员，再找每个成员对应的合同。先返回明细，核实重复项之后才汇总。">
 <div class="lesson">
 <h3>哪两份合同应进入核对清单？</h3>
@@ -611,7 +641,7 @@ SELECT ?firm ?loan ?balance WHERE {
 }</pre></details>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/sparql11-query/" target="_blank" rel="noopener">W3C · SPARQL 1.1 ↗</a></div>
 </div>
-<!-- 第 50 页 -->
+<!-- 第 52 页 -->
 <div hidden data-title="OWL 与 SHACL：未知和违规有什么区别？" data-note="开放世界下，缺少一条记录不意味着该事实为假。SHACL 检查当前数据是否满足指定的约束。">
 <div class="lesson">
 <h3>合同 L3 没写借款人，如何处理？</h3>
@@ -631,7 +661,7 @@ SELECT ?firm ?loan ?balance WHERE {
   ] .</pre></details>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/shacl/" target="_blank" rel="noopener">W3C · SHACL ↗</a> · <a href="https://www.w3.org/TR/owl2-primer/" target="_blank" rel="noopener">OWL 2 ↗</a></div>
 </div>
-<!-- 第 51 页 -->
+<!-- 第 53 页 -->
 <div hidden data-title="Palantir Foundry：把业务对象接到动作" data-note="借用 Foundry 的对象、链接、动作概念设计教学模型。此例不假设平台内部使用 RDF 或 OWL。">
 <div class="lesson">
 <h3>哪一层负责发起对账？</h3>
@@ -644,7 +674,7 @@ SELECT ?firm ?loan ?balance WHERE {
 </div>
 <div class="credit">教学示意 · 参考 <a href="https://www.palantir.com/docs/foundry/ontology/overview/" target="_blank" rel="noopener">Palantir · Ontology ↗</a></div>
 </div>
-<!-- 第 52 页 -->
+<!-- 第 54 页 -->
 <div hidden data-title="Ontology、Agent 与 Harness 的分工" data-note="本体描述可用概念与关系，Agent 组织查询与建议，Harness 管理授权、执行和留痕。">
 <div class="lesson">
 <h3>怎样让银行助手交付可追溯的结果？</h3>
@@ -681,7 +711,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <a href="diagrams/57.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/57.svg" alt="第一步保留今天已经能做的版本管理和来源追踪。第二步在只读环境评估模型推荐的映射。未来可探索跨机构语义协作，但要解决口径差异、隐私、授权和版本兼容。若错误合并增加或证据缺失，应回退到已审核的规则。"></a>
 <div class="credit">作者展望 · 来源追踪参考 <a href="https://www.w3.org/TR/prov-o/" target="_blank" rel="noopener">W3C · PROV-O ↗</a></div>
 <details><summary>读图说明</summary><p>第一步保留今天已经能做的版本管理和来源追踪。第二步在只读环境评估模型推荐的映射。未来可探索跨机构语义协作，但要解决口径差异、隐私、授权和版本兼容。若错误合并增加或证据缺失，应回退到已审核的规则。</p></details></div>
-<!-- 第 58 页 -->
+<!-- 第 60 页 -->
 <div hidden data-title="AI 会替代谁？先分清任务、岗位与公司" data-note="本章是情景分析。没有证据能够保证某个职业或公司永远安全。每次判断都要说明任务、时点与替代方案。">
 <div class="lesson"><h3>一份报告只要五分钟，谁还愿意付钱？</h3>
 <div class="blocks"><div><small>01</small><b>任务</b><p>如果客户能自己生成同等质量的报告，写初稿的价格就会承压。</p></div>
@@ -691,7 +721,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">相对稳健的位置，通常在发现真实问题、取得可靠证据、协调各方并对结果负责的环节。</p></div>
 
 </div>
-<!-- 第 59 页 -->
+<!-- 第 61 页 -->
 <div hidden data-title="研究证据：任务暴露、效率与就业" data-note="不同国家、企业、岗位和经验水平的结果可能不同。评估自身业务时，补看客户需求、复购和招聘变化。">
 <div class="lesson"><h3>四分之一与 15%，分别告诉我们什么？</h3>
 <div class="blocks"><div><small>01</small><b>全球职业暴露</b><p>ILO 2025 年估计，全球约四分之一的劳动者所在职业有一定程度的生成式 AI 暴露。</p></div>
@@ -701,7 +731,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">前一个数字衡量潜在影响，后一个数字衡量特定场景的产出。两者都不能当作裁员比例。</p></div>
 <div class="credit">研究资料 · <a href="https://www.ilo.org/sites/default/files/2025-05/Research%20brief_GenAI%202025%20Update.pdf" target="_blank" rel="noopener">ILO 2025 ↗</a> · <a href="https://academic.oup.com/qje/article/140/2/889/7990658" target="_blank" rel="noopener">Generative AI at Work，QJE 2025 ↗</a></div>
 </div>
-<!-- 第 60 页 -->
+<!-- 第 62 页 -->
 <div hidden data-title="发展方向：从回答问题到受托执行" data-note="未来存在分支。校验成本下降会扩大自动化范围；若系统集成、纠错或获客更贵，企业仍可能保留人工服务。">
 <div class="lesson"><h3>能力继续增强，哪道门会先打开？</h3>
 <div class="blocks"><div><small>01</small><b>辅助生成</b><p>模型能起草、比较与总结。任务交给人验收。看改稿时间和遗漏率。</p></div>
@@ -711,7 +741,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">这三种方式可以长期并存。能力更强后，是否扩大授权仍取决于实际失败的代价。</p></div>
 <div class="credit">评测边界 · <a href="https://metr.org/time-horizons/" target="_blank" rel="noopener">METR · Time Horizons ↗</a></div>
 </div>
-<!-- 第 61 页 -->
+<!-- 第 63 页 -->
 <div hidden data-title="AI 的极限：缺失事实、价值冲突与授权" data-note="物理操作、长任务可靠性与成本也在变化。对未来通用智能的最终上限和到达时间，目前无法给出可靠结论。">
 <div class="lesson"><h3>哪些困难不能只靠提高模型分数解决？</h3>
 <div class="blocks"><div><small>01</small><b>信息边界</b><p>两个世界呈现相同的合同文本，但其中一个已口头变更。若没有其他证据，单看文本无法区分。</p></div>
@@ -721,7 +751,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">接入新证据能缓解信息不足，明确目标能减少歧义，制度也会改变。今天的限制不能直接当成永久优势。</p></div>
 
 </div>
-<!-- 第 62 页 -->
+<!-- 第 64 页 -->
 <div hidden data-title="交互实验：单步 99%，整条流程能成功吗？" data-note="实验中的 99% 是可调假设，不代表任何产品的实测准确率。不要用这个结果估算职业替代率。">
 <div class="lesson"><h3>如果每一步都必须正确</h3>
 <div class="blocks"><div><small>01</small><b>设定</b><p>假设各步独立、成功率相同，任一步失败都导致整体失败，没有复核或重试。</p></div>
@@ -734,7 +764,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <label>步骤数 <output id="stepsText">20</output><input type="range" id="steps" min="1" max="100" value="20"></label>
 <div><b>全部成功</b> <output id="overall" aria-live="polite"></output><progress id="successBar" max="100" value="0" aria-label="完整任务成功率"></progress></div></div>
 </div>
-<!-- 第 63 页 -->
+<!-- 第 65 页 -->
 <div hidden data-title="个人：怎样判断自己的工作有多容易被替代？" data-note="资历、创造力和人际沟通都可能被工具部分替代。更有用的指标是你解决了哪些难例，减少了多少返工，赢得了多少重复委托。">
 <div class="lesson"><h3>拆开上周的任务，别只看职位名称</h3>
 <div class="blocks"><div><small>01</small><b>先交给 AI 试做</b><p>输入清晰、结果容易验收、错误能撤回。例如从测试记录中生成周报。</p></div>
@@ -744,7 +774,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">压力测试：如果同事也能用同一个模型，客户为什么还愿意点名找你？请用一次可核查的结果回答。</p></div>
 
 </div>
-<!-- 第 64 页 -->
+<!-- 第 66 页 -->
 <div hidden data-title="公司：模型便宜十倍后，利润留给谁？" data-note="在固定成本和其他条件不变的假设下，需要两倍订单才能维持原有总贡献。此例只演示商业逻辑。数据、品牌和牌照都不自动保证利润。">
 <div class="lesson"><h3>同样的工具，客户为什么继续向你付费？</h3>
 <div class="blocks"><div><small>01</small><b>客户入口</b><p>客户直接找你，还是经由一个随时能替换供应商的平台？看直接续约与转介绍。</p></div>
@@ -754,7 +784,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">假设每单收入从 100 降到 60，可变成本从 70 降到 45。虽然成本下降，单笔贡献仍从 30 降到 15。</p></div>
 
 </div>
-<!-- 第 65 页 -->
+<!-- 第 67 页 -->
 <div hidden data-title="银行与律所：下一步把时间投在哪里？" data-note="这两个例子是工作设计建议。即使最终需要人负责，团队人数仍可能减少。用下面的自测把判断落到自己的工作上。">
 <div class="lesson"><h3>如果明天初稿免费，客户还缺什么？</h3>
 <div class="blocks"><div><small>01</small><b>银行技术负责人</b><p>AI 找到 20 万元差异。你要确认权威数据、协调业务口径、制定回退条件，并检查修复后是否再发。</p></div>
@@ -767,7 +797,7 @@ SELECT ?firm ?loan ?balance WHERE {
 </div>
 <div class="row" id="tools"><button id="prev">← 上一页</button><b id="count"></b><a target="_blank" rel="noopener" id="full" hidden>放大 ↗</a><button id="next">下一页 →</button></div>
 <p id="caption" aria-live="polite"></p></section>
-<aside hidden id="toc" aria-label="课件目录"><div class="row"><b>目录 · <span id="total">65</span> 页</b><button type="button" id="tocClose">收起目录</button></div><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
+<aside hidden id="toc" aria-label="课件目录"><div class="row"><b>目录 · <span id="total">67</span> 页</b><button type="button" id="tocClose">收起目录</button></div><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
 </div>
 <article id="agent"><small>扩展 01　/　从模型到系统</small>
 <h2>模型会翻译，为什么还会发出昨天的早报？</h2>
@@ -824,7 +854,7 @@ SELECT ?firm ?loan ?balance WHERE {
 </article>
 <footer>前 34 页展示原稿图解，点击图片可放大，展开中文讲义可阅读补充说明。扩展页含教学架构图、虚构银行案例和作者展望。键盘左右键可翻页。<br>
 延伸阅读　<a href="https://arxiv.org/abs/2305.18290">DPO</a> · <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a> · <a href="https://arxiv.org/abs/2411.15124">Tülu 3</a> · <a href="https://www.anthropic.com/engineering/building-effective-agents">Agent 与工作流</a> · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">长任务 Harness</a> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Agent 评测</a> · <a href="../">返回课件库</a></footer></main>
-<script src="reader.js?v=65visual"></script>
+<script src="reader.js?v=67tokens"></script>
 </html>
 
 

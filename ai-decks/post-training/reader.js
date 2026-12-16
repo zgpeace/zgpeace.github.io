@@ -30,7 +30,7 @@ function show(n,update=true){
  page=Math.min(pages.length,Math.max(n,1));
  const [title,note]=pages[page-1];
  el('title').textContent=title;el('caption').textContent=note;
- el('part').textContent=page<=8?'01 / 模型基础':page<=18?'02 / 算法对照':page<=25?'03 / 训练工程':page<=34?'04 / 推理与前沿':page<=42?'05 / AGENT 与 HARNESS　·　架构图解':page<=46?'06 / ONTOLOGY　·　起源与演进':page<=52?'06 / ONTOLOGY　·　建模与应用':page<=56?'06 / ONTOLOGY　·　金融案例':page===57?'06 / ONTOLOGY　·　未来展望':page<=62?'07 / AI 的发展与边界':'07 / 个人与公司的选择';
+ el('part').textContent=(page===2||page===3)?'01 / TOKEN 与人机协作':page<=10?'01 / 模型基础':page<=20?'02 / 算法对照':page<=27?'03 / 训练工程':page<=36?'04 / 推理与前沿':page<=44?'05 / AGENT 与 HARNESS　·　架构图解':page<=48?'06 / ONTOLOGY　·　起源与演进':page<=54?'06 / ONTOLOGY　·　建模与应用':page<=58?'06 / ONTOLOGY　·　金融案例':page===59?'06 / ONTOLOGY　·　未来展望':page<=64?'07 / AI 的发展与边界':'07 / 个人与公司的选择';
  // 原稿和架构图共用放大入口，浏览器按需加载图片。
  cards.forEach((card,i)=>card.hidden=i!==page-1);
  const image=cards[page-1].querySelector('img');
@@ -38,7 +38,7 @@ function show(n,update=true){
  if(image)el('full').href=image.src;
  el('count').textContent=num(page)+' / '+pages.length;
  el('prev').disabled=page===1;el('next').disabled=page===pages.length;
- if(update)history.replaceState(null,'','?p='+page+'#reader');
+ if(update)history.replaceState(null,'','?page='+page+'#reader');
  menu();
 }
 // 展开后重新定位当前页。收起时保留本次搜索，刷新页面则恢复收起状态。
@@ -66,7 +66,9 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')show(page-1);
  if(e.key==='ArrowRight')show(page+1);
 });
-show(parseInt(new URLSearchParams(location.search).get('p'))||1,false);
+// 旧版链接使用 p，保留原来的内容定位。
+const query=new URLSearchParams(location.search),legacy=parseInt(query.get('p'))||1;
+show(parseInt(query.get('page'))||(legacy>1?legacy+2:legacy),false);
 // 练习区的选择仅触发本地反馈，不触发真实发布。
 const reasons=[
  '会误发。昨日缓存不符合当日抓取要求，译文再准确也不能补救。',

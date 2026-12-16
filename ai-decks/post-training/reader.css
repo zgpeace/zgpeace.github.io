@@ -47,3 +47,12 @@ article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-widt
 .experiment{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:18px;background:#ecf1fc;padding:18px;border-radius:14px;margin-top:12px}
 .experiment output{float:right;font-weight:700;color:#363fa2;font-variant-numeric:tabular-nums}
 .experiment input,.experiment progress{display:block;width:100%;height:18px;accent-color:#454ace;margin:10px 0 0;padding:0}
+
+.tokenchart figure{margin:1.4em 0;font-variant-numeric:tabular-nums}
+.tokenchart figure div{display:grid;grid-template-columns:7em minmax(0,1fr) 2.3em;gap:1em;align-items:center;margin:.8em 0;font-size:clamp(16px,2vw,24px)}
+.tokenchart i{height:1.25em;background:#a9c4ff}
+.tokenchart div+div i{background:#74e8cc}
+.tokenchart strong{text-align:right;color:white}
+.tokenchart figcaption{color:#c5d4ed;font-size:14px}
+.tokenchart .take{margin-bottom:6px}
+@media(max-width:600px){.tokenchart figure div{grid-template-columns:1fr 2em;gap:4px 10px}.tokenchart span{grid-column:1/-1}.tokenchart i{height:16px}}

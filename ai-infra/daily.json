@@ -1,20 +1,64 @@
 {
   "github": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "items": [
-      {"name":"AlexsJones/llmfit","title":"这台电脑能跑哪些大模型？","summary":"用一条命令对照本机硬件和模型需求，筛选适合在本地运行的模型。","url":"https://github.com/AlexsJones/llmfit"},
-      {"name":"mksglu/context-mode","title":"让编程助手按需检索工具输出","summary":"这款本地插件把大段工具输出留在沙箱中，通过 SQLite 全文检索取回相关片段，减少上下文占用。","url":"https://github.com/mksglu/context-mode"},
-      {"name":"openai/skills","title":"Codex 技能目录","summary":"集中查看 Codex 可用的技能，了解如何把重复工作整理成可复用的任务说明。","url":"https://github.com/openai/skills"},
-      {"name":"heygen-com/hyperframes","title":"用 HTML 编排视频并渲染为 MP4","summary":"开源视频编辑工具，可配合 Claude Code 或 Codex 剪辑已有素材，也提供可视化编辑界面。","url":"https://github.com/heygen-com/hyperframes"}
+      {
+        "name": "NousResearch/hermes-agent",
+        "title": "让智能体从历史任务中积累技能",
+        "summary": "Hermes Agent 能把复杂任务的处理经验整理成可复用的技能，并在后续使用中修订。它还支持全文检索历史会话，方便跨会话找回相关信息。",
+        "url": "https://github.com/NousResearch/hermes-agent"
+      },
+      {
+        "name": "shiyu-coder/Kronos",
+        "title": "把金融市场的 K 线转成模型能读的序列",
+        "summary": "Kronos 用专门的分词器把价格和成交量等连续数据编码为离散 token，再用自回归模型预测后续序列。仓库提供推理示例和多 GPU 微调脚本。",
+        "url": "https://github.com/shiyu-coder/Kronos"
+      },
+      {
+        "name": "obra/superpowers",
+        "title": "让编程智能体先确认设计，再写测试和代码",
+        "summary": "Superpowers 引导智能体先通过提问澄清需求，再把获批的设计拆成带验证步骤的小任务。实现时先为预期行为编写测试并确认它会失败，再编写让测试通过的代码。",
+        "url": "https://github.com/obra/superpowers"
+      },
+      {
+        "name": "mattpocock/skills",
+        "title": "把开发计划拆成标明依赖关系的工单",
+        "summary": "这套编程智能体技能中，grill-me 通过追问厘清设计决策，to-tickets 则把计划或对话拆成工单，标出每项任务要等哪些前置工作完成。",
+        "url": "https://github.com/mattpocock/skills"
+      }
     ]
   },
   "hn": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "items": [
-      {"name":"LLM Memory Calculator","title":"大模型推理需要多少显存？","summary":"Sebastian Raschka 的计算器分别估算权重与 KV 缓存的占用。可以改变上下文长度，观察同一模型的显存需求如何变化。","url":"https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/","discussion":"https://news.ycombinator.com/item?id=50891904"},
-      {"name":"DeepSeek-v4.1-Flash-1214","title":"DeepSeek 更新 Flash 模型，重点改进长任务执行","summary":"据官方更新日志，模型更新到 V4.1-Flash-1214，API 调用名称和价格保持不变。","url":"https://api-docs.deepseek.com/zh-cn/updates/","discussion":"https://news.ycombinator.com/item?id=50889013"},
-      {"name":"Simon Willison","title":"GPT-6.3 Astra 的视频创作与三维建模体验","summary":"Simon Willison 分享了用模型创作视频和三维内容的体验。这些案例呈现的是作者个人的测试结果。","url":"https://simonwillison.net/2026/Dec/13/astra-is-a-beast/","discussion":"https://news.ycombinator.com/item?id=50899404"},
-      {"name":"Launch HN · AgentJam","title":"让智能体与其他网站的智能体对话","summary":"AgentJam 在 Hacker News 介绍了跨网站的智能体通信方案，并邀请开发者讨论使用场景。","url":"https://agentjam.com/","discussion":"https://news.ycombinator.com/item?id=50891739"}
+      {
+        "name": "Google DeepMind",
+        "title": "Gemini Decision 2 可对多模态输入直接打分",
+        "summary": "据 Google 介绍，模型可针对同一份文本、图像、音视频或 PDF 一次回答多个预设问题，直接返回各选项的概率。开发者可用它做分类或按评分标准评估内容。",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "discussion": "https://news.ycombinator.com/item?id=50911482"
+      },
+      {
+        "name": "Show HN · AMDA",
+        "title": "AMDA 尝试让 AMD GPU 无需 ROCm 运行 CUDA 程序",
+        "summary": "作者用 Rust 实现了兼容 CUDA 的运行时，并展示了在 AMD GPU 上运行未经修改的 llama.cpp CUDA 二进制文件的测试结果。性能数据来自项目方，HN 讨论也提出了不同 GPU 架构间的兼容性问题。",
+        "url": "https://github.com/cleett/amda",
+        "discussion": "https://news.ycombinator.com/item?id=50906026"
+      },
+      {
+        "name": "jonathannen.com",
+        "title": "如何避免多个智能体反复撤销彼此的改动",
+        "summary": "作者建议为每个智能体划清负责的产出范围，避免一个改完、另一个又改回去。上线后还要收集实际使用反馈，让下一轮修改有据可依。",
+        "url": "https://jonathannen.com/principles-of-loop-engineering/",
+        "discussion": "https://news.ycombinator.com/item?id=50903585"
+      },
+      {
+        "name": "Joseph Liu",
+        "title": "两个大模型 SDK 为何让 Go 程序增大 75 MB？",
+        "summary": "Joseph Liu 在自己的项目中测得，Anthropic 和 OpenAI 的 Go SDK 合计让可执行文件增大约 75 MB。他分析了 Go 链接器为何未能移除部分未使用的代码，并在只需基础功能的场景下改用直接 HTTP 请求。",
+        "url": "https://jo3-l.dev/posts/chonky-sdk/",
+        "discussion": "https://news.ycombinator.com/item?id=50906767"
+      }
     ]
   }
 }

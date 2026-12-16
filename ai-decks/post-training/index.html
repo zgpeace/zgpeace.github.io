@@ -2,6 +2,31 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LLM 后训练进化指南 · 从模型到 Agent 与 Ontology｜AI 狂人日记</title>
 <link rel="stylesheet" href="reader.css?v=67tokens">
+<style>
+.researchers{background:#122345;color:#edf3ff;border-radius:14px;padding:0 1.5%;font-size:clamp(15px,1.18vw,18px)}
+.researchers table{border-collapse:collapse;width:100%;line-height:1.55;text-align:left}
+.researchers th,.researchers td{padding:14px 10px;vertical-align:middle;border-bottom:1px solid #354968;word-break:normal;overflow-wrap:normal}
+.researchers tbody tr:last-child>*{border:0}
+.researchers thead{color:#89ead9;font-size:.92em}
+.researchers th[scope=row]{font-size:1.12em;color:white;white-space:nowrap}
+.researchers span{display:block;font-size:.8em;color:#bcd0f4;font-weight:400}
+.researchers td:nth-child(2){white-space:nowrap}
+.researchers td:nth-child(3){width:18%}
+.researchers td:nth-child(4){width:22%}
+.reader section{container-type:inline-size}
+@container (max-width:850px){
+.researchers{padding:0 18px}
+.researchers table,.researchers tbody,.researchers tr,.researchers th{display:block}
+.researchers thead{display:none}
+.researchers tr{padding:14px 0}
+.researchers tr+tr{border-top:1px solid #496184}
+.researchers th,.researchers td{border:none;padding:4px 0}
+.researchers span{display:inline;margin-left:12px}
+.researchers tr td:nth-child(n){width:100%;display:grid;grid-template-columns:5.7em minmax(0,1fr);gap:10px;overflow-wrap:anywhere}
+.researchers td:before{content:attr(data-label);color:#89ead9;font-size:.9em;white-space:normal}
+}
+
+</style>
 <nav><a href="../"><b>← 课件库</b></a><a href="?page=1#reader">后训练</a><a href="?page=2#reader">Token 与人机协作</a><a href="?page=37#reader">Agent 与 Harness</a><a href="?page=45#reader">Ontology 本体</a><a href="?page=55#reader">金融案例</a><a href="?page=60#reader">AI 的极限与职业</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
 <main>
 <header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。后训练 · Agent 与 Harness · Ontology · 银行对账 · 个人与企业的选择</p></header>
@@ -85,19 +110,19 @@
 </details>
 </div>
 <!-- 第 6 页 -->
-<div hidden data-title="创造智能的人" data-note="原稿中的人物资料截图。阅读时可按研究方向整理，人物职务和排名请另行核实。">
-<a class="original" href="slides/04.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/04.webp" alt="第 6 页原图 · 创造智能的人"></a>
-<details class="notes"><summary>查看中文讲义</summary>
-<div class="lesson">
-<h3>读技术史，先找出每项贡献解决了什么</h3>
-<div class="blocks">
-<div><small>01</small><b>基础研究</b><p>研究模型结构、预测目标与优化方法。</p></div>
-<div><small>02</small><b>对齐研究</b><p>设计示范数据、偏好标注和奖励信号。</p></div>
-<div><small>03</small><b>系统工程</b><p>把训练、推理、评测及工具执行接到一起。</p></div>
+<div hidden data-title="创造智能的人" data-note="读表时可以先找出参与 GPT-4o 的研究者，再比较他们的工作。语音交互、多模态训练和推理能力，分别需要怎样的训练数据？">
+<div class="researchers">
+<table aria-label="五位 AI 研究者的教育背景与代表性工作">
+<thead><tr><th scope="col">人物</th><th scope="col">年龄阶段</th><th scope="col">2025 年前所在机构</th><th scope="col">教育背景</th><th scope="col">代表性工作</th></tr></thead>
+<tbody>
+<tr><th scope="row">赵晟佳<span lang="en">Shengjia Zhao</span></th><td data-label="年龄阶段">约 31 岁</td><td data-label="2025 年前所在机构">OpenAI</td><td data-label="教育背景">清华大学本科、斯坦福大学博士</td><td data-label="代表性工作">ChatGPT、GPT-4 及 OpenAI 多个推理模型。后任 Meta 超级智能实验室首席科学家。</td></tr>
+<tr><th scope="row">毕树超<span lang="en">Shuchao Bi</span></th><td data-label="年龄阶段">30 岁左右</td><td data-label="2025 年前所在机构">OpenAI</td><td data-label="教育背景">浙江大学、UC Berkeley</td><td data-label="代表性工作">GPT-4o 语音模式、o4-mini、多模态后训练</td></tr>
+<tr><th scope="row">任泓宇<span lang="en">Hongyu Ren</span></th><td data-label="年龄阶段">30 岁左右</td><td data-label="2025 年前所在机构">OpenAI</td><td data-label="教育背景">北京大学本科、斯坦福大学博士</td><td data-label="代表性工作">GPT-4o、o1-mini、o3 及 o4-mini 等模型的后训练</td></tr>
+<tr><th scope="row">余家辉<span lang="en">Jiahui Yu</span></th><td data-label="年龄阶段">30 岁出头</td><td data-label="2025 年前所在机构">OpenAI、Google DeepMind</td><td data-label="教育背景">中国科学技术大学、UIUC 博士</td><td data-label="代表性工作">Gemini 多模态、GPT-4o、GPT-4.1 及 o 系列模型</td></tr>
+<tr><th scope="row">孙培<span lang="en">Pei Sun</span></th><td data-label="年龄阶段">30 岁出头</td><td data-label="2025 年前所在机构">Google DeepMind、Waymo</td><td data-label="教育背景">清华大学、卡内基梅隆大学博士</td><td data-label="代表性工作">自动驾驶感知、Gemini 后训练、代码与推理</td></tr>
+</tbody></table>
 </div>
-<p class="take">原稿人物表保留在“查看原图”中，职务和排序以原始出处为准。</p>
-</div>
-</details>
+<p class="credit">资料来源：<a href="slides/04.webp" target="_blank" rel="noopener">查看原始截图 ↗</a>。年龄为原图中的估计值，机构和职务沿用原图的时间口径，未经独立核实。</p>
 </div>
 <!-- 第 7 页 -->
 <div hidden data-title="Transformer 与预测" data-note="交叉熵衡量模型给真实词元分配了多少概率。概率越低，这一步的损失越大。">

@@ -56,3 +56,11 @@ article{margin:18px auto;padding:clamp(18px,4vw,52px)}article>p,details{max-widt
 .tokenchart figcaption{color:#c5d4ed;font-size:14px}
 .tokenchart .take{margin-bottom:6px}
 @media(max-width:600px){.tokenchart figure div{grid-template-columns:1fr 2em;gap:4px 10px}.tokenchart span{grid-column:1/-1}.tokenchart i{height:16px}}
+
+.readerActions,#pdfPanel{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.readerActions{justify-content:flex-end}
+#pdfToggle,.copyPrompt{padding:5px 12px;color:#15564f;border-color:#b0ddda;background:#e3f8f3;font-size:14px;white-space:nowrap}
+.copyPrompt{margin-top:12px}
+#pdfPanel{font-size:14px;margin:10px 0 16px;padding:12px;background:#f1f4ff;border-radius:12px}
+#pdfStatus{flex:1 1 225px;color:#415270}
+@media(max-width:580px){.readerTop{flex-wrap:wrap}.readerActions{justify-content:start}}

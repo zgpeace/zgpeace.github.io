@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LLM 后训练进化指南 · 从模型到 Agent 与 Ontology｜AI 狂人日记</title>
-<link rel="stylesheet" href="reader.css?v=67tokens">
+<link rel="stylesheet" href="reader.css?v=72prompt">
 <style>
 .researchers{background:#122345;color:#edf3ff;border-radius:14px;padding:0 1.5%;font-size:clamp(15px,1.18vw,18px)}
 .researchers table{border-collapse:collapse;width:100%;line-height:1.55;text-align:left}
@@ -30,11 +30,11 @@
 .pay6 strong,.pay6 span{display:block}.pay6 strong{font-size:clamp(23px,2.3vw,32px);color:#095a51}.pay6 span,.scope6{font-size:15px}.pay6 p{margin:0;font-size:15px}.scope6{margin:9px 0 12px;color:#425574}
 @container (max-width:850px){.pay6{grid-template-columns:1fr 1fr;padding:14px;gap:12px}.pay6 p{grid-column:1/-1}.pay6 span{font-size:14px}.pay6 strong{font-size:clamp(18px,5cqw,26px)}}
 </style>
-<nav><a href="../"><b>← 课件库</b></a><a href="?page=1#reader">后训练</a><a href="?page=2#reader">Token 与人机协作</a><a href="?page=37#reader">Agent 与 Harness</a><a href="?page=45#reader">Ontology 本体</a><a href="?page=55#reader">金融案例</a><a href="?page=60#reader">AI 的极限与职业</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
+<nav><a href="../"><b>← 课件库</b></a><a href="?slide=1#reader">后训练</a><a href="?slide=2#reader">Token 与人机协作</a><a href="?slide=37#reader">提示词</a><a href="?slide=42#reader">Agent 与 Harness</a><a href="?slide=50#reader">Ontology 本体</a><a href="?slide=60#reader">金融案例</a><a href="?slide=65#reader">AI 的极限与职业</a><a href="#lab">演练</a><a href="#quiz">自测</a></nav>
 <main>
 <header><small>AI 狂人日记　/　学习手册　01</small><h1>LLM 后训练进化指南</h1><p>从预测下一个词，到完成一项任务。后训练 · Agent 与 Harness · Ontology · 银行对账 · 个人与企业的选择</p></header>
 <div class="reader compact" id="reader">
-<section><div class="readerTop"><small id="part"></small><button type="button" id="tocToggle" aria-controls="toc" aria-expanded="false">展开目录</button></div><h2 id="title"></h2>
+<section><div class="readerTop"><small id="part"></small><div class="readerActions"><button type="button" id="pdfToggle" aria-expanded="false" aria-controls="pdfPanel">导出 PDF</button><button type="button" id="tocToggle" aria-controls="toc" aria-expanded="false">展开目录</button></div></div><div id="pdfPanel" hidden><button type="button" class="run">导出全部 72 页</button><button type="button">仅导出当前页</button><span role="status" id="pdfStatus">每张幻灯片生成一页静态 PDF，含导读。折叠讲义、课后练习和个人答案不导出。</span><a target="_blank" rel="noopener" id="pdfLink" hidden>打开或保存 PDF ↗</a></div><h2 id="title"></h2>
 <!-- 维护说明：native 的每个直接子元素是一页，依次自动编号。标题和导读写在 data-title 与 data-note，正文用普通 HTML。 -->
 <div id="native">
 <!-- 第 1 页 -->
@@ -80,7 +80,7 @@
 </div>
 <p class="take">下次交给 AI 之前，把这笔差异做成测试题。换模型或改流程后，先看它能否再次发现冲突并停下来。</p>
 </div>
-<p class="credit"><a href="?page=57#reader">试一试：把报表副本改成 620 万元，观察系统如何处理 →</a></p>
+<p class="credit"><a href="?slide=62#reader">试一试：把报表副本改成 620 万元，观察系统如何处理 →</a></p>
 </div>
 <!-- 第 4 页 -->
 <div hidden data-title="模型生命周期" data-note="区分两笔计算成本。训练时付费更新权重，推理时付费生成、搜索和检查候选答案。">
@@ -574,7 +574,7 @@
 </details>
 </div>
 <!-- 第 36 页 -->
-<div hidden data-title="从工具调用到智能体" data-note="当输出变成对外部环境的操作，评估就要检查任务结果、权限、恢复能力和总成本。翻至第 37 页进入 Agent 与 Harness 架构图解。">
+<div hidden data-title="从工具调用到智能体" data-note="当输出变成对外部环境的操作，评估就要检查任务结果、权限、恢复能力和总成本。接下来用五页练习如何写提示词，再进入 Agent 架构图解。">
 <a class="original" href="slides/34.webp" target="_blank" rel="noopener"><img loading="lazy" width="1376" height="768" src="slides/34.webp" alt="第 36 页原图 · 从工具调用到智能体"></a>
 <details class="notes"><summary>查看中文讲义</summary>
 <div class="lesson">
@@ -584,10 +584,63 @@
 <div><small>02</small><b>执行边界</b><p>独立校验权限、时间预算和停止条件。</p></div>
 <div><small>03</small><b>结果回读</b><p>用环境状态确认是否成功，并保存证据。</p></div>
 </div>
-<p class="take">下一章从 Agent 执行循环开始，拆解 Harness 如何管理这些职责。</p>
+<p class="take">先把任务写成可以验收的提示词，再看 Harness 如何管理工具调用。</p>
 </div>
 </details>
 </div>
+<!-- 提示词与验证 -->
+<div hidden data-title="“你是顶级科学家”能提高答案质量吗？" data-note="把身份、压力和推理要求分开测试，才能看出哪一项对你的任务有帮助。">
+<div class="lesson">
+<h3>“你是顶级的科学家，你只有一次机会，请 step by step 思考。”</h3>
+<div class="blocks">
+<div><small>01</small><b>角色决定了什么？</b><p>“顶级科学家”能提示写作风格，却没有说明要审查什么。可以改成“找出实验中缺少的对照组”。</p></div>
+<div><small>02</small><b>压力能当奖励吗？</b><p>“只有一次机会”会改变输入。这句话本身不会触发一次强化学习训练，也没有告诉模型怎样算答对。</p></div>
+<div><small>03</small><b>你想检查哪一步？</b><p>如果关心计算是否正确，可以要求列出数据来源、公式、代入值和单位。读者就能自己复算。</p></div>
+</div>
+<p class="take">先写下一个你能检查的标准。例如，删掉一条关键证据后，模型还会给出肯定结论吗？</p></div>
+<div class="credit">角色提示研究 · <a href="https://aclanthology.org/2024.findings-emnlp.888/" target="_blank" rel="noopener">Zheng 等，EMNLP Findings 2024 ↗</a>。研究覆盖 162 种角色和 2,410 道事实题，整体未见稳定增益。</div>
+</div>
+<div hidden data-title="什么时候值得要求模型分步作答？" data-note="两个准确率都来自 2022 年的同一项研究。要判断自己的模型能否受益，需要在自己的任务上重新测试。">
+<div class="lesson">
+<h3>同一句“分步思考”，换了模型还有效吗？</h3>
+<div class="blocks">
+<div><small>01</small><b>早期算术实验</b><p>2022 年，研究者在 MultiArith 上测试 text-davinci-002。采用零样本思维链（Zero-shot CoT）后，准确率从 17.7% 升至 78.7%。</p></div>
+<div><small>02</small><b>推理模型</b><p>OpenAI 的推理模型指南建议直接说明目标和约束。模型已在内部推理，额外要求“逐步思考”可能没有帮助。</p></div>
+<div><small>03</small><b>教学和复核</b><p>想学会算法时，要求展示必要的推导。想核对账目时，要求列出每笔金额和排除重复项的依据。</p></div>
+</div>
+<p class="take">看答案能否复算、证据能否追溯。篇幅长短不能告诉你结论是否正确。</p></div>
+<div class="credit"><a href="https://arxiv.org/abs/2205.11916" target="_blank" rel="noopener">Kojima 等，2022 ↗</a>　·　<a href="https://developers.openai.com/api/docs/guides/reasoning-best-practices" target="_blank" rel="noopener">OpenAI 推理模型指南 ↗</a></div>
+</div>
+<div hidden data-title="如何写出能验收的提示词？" data-note="可以直接复制下方三段提示词，替换方括号中的内容。对事实核查任务，附上可以查证的原始材料。">
+<div class="lesson">
+<h3>通用模板：把任务、证据和验收标准写清楚</h3>
+<div class="blocks">
+<div><small>01</small><b>说明任务</b><p>我要为［读者］决定［具体问题］。请根据［材料］，在［时间、预算或权限］范围内比较可行方案。</p></div>
+<div><small>02</small><b>检查依据</b><p>区分事实、假设和推断。为关键事实标注出处，找出最有力的反例，说明它是否会改变结论。</p></div>
+<div><small>03</small><b>规定交付内容</b><p>先给建议，再列出关键依据、适用条件和风险。若信息不足，指出缺少哪项证据，以及如何取得它。</p></div>
+</div>
+<p class="take">如果只能改一句，就把“请认真回答”换成“出现什么情况时，你会改变建议？”</p></div>
+<button class="copyPrompt" type="button">复制通用提示词</button></div>
+<div hidden data-title="科研模板：怎样判断一篇 GRPO 论文的结论？" data-note="把方括号换成论文、表格或代码链接。研究其他算法时，可以替换方法名和比较基线。">
+<div class="lesson">
+<h3>“GRPO 比 PPO 更省显存”需要哪些证据？</h3>
+<div class="blocks">
+<div><small>01</small><b>明确比较条件</b><p>阅读［论文与代码］，用直觉和公式解释两种算法如何估计优势。指出模型规模、序列长度和训练硬件是否一致。</p></div>
+<div><small>02</small><b>寻找替代解释</b><p>逐项比较训练和采样阶段的显存峰值。核对每题采样数、批大小和并行方式，说明哪些差异可能影响结论。</p></div>
+<div><small>03</small><b>设计复现实验</b><p>标出原文表号和代码位置。给出只改变一个因素的对照实验，同时报告峰值显存、训练时间和同一测试集的得分。</p></div>
+</div>
+<p class="take">请标明哪些结果来自原文，哪些是预测。若证据不足，列出能验证或推翻结论的最小实验。</p></div>
+<button class="copyPrompt" type="button">复制科研提示词</button></div>
+<div hidden data-title="怎样验证改写后的 Prompt 真的有用？" data-note="A 组和 B 组使用相同模型、工具和数据。盲评多组样本，比较错报、漏报、每次合格交付的成本和耗时。">
+<div class="lesson">
+<h3>同一合同出现 600 万和 620 万，AI 应该报多少？</h3>
+<div class="blocks">
+<div><small>01</small><b>两组共用材料</b><p>同一报告日、同一币种，合同 L1 在台账中为 600 万元，报表副本为 620 万元。请确认未偿本金。</p></div>
+<div><small>02</small><b>只换提示词</b><p>A 组加上“顶级科学家、只有一次机会、分步思考”。B 组要求按合同核对两份记录，金额冲突时列出差额并暂停确认。</p></div>
+<div><small>03</small><b>事先写好答案</b><p>冲突样本应报告相差 20 万元并交由人复核。再把副本改成 600 万元，此时应只计一次，报告 600 万元。</p></div>
+</div>
+<p class="take">两种情况都要测。一个永远要求人工复核的 Agent 也能通过第一题，却无法完成第二题。</p></div>
+<div class="credit"><a href="?slide=62#reader">动手核对两种情况 →</a>　下一页看 Harness 如何把暂停和复核写进执行流程。</div></div>
 <div hidden data-title="Agent 执行循环与 Harness 边界" data-note="模型提出动作，运行程序执行权限检查、调用工具并回传结果。图中加入了预算和人工审批两个工程控制点。" data-index="01   /   AGENT LOOP 35 谁决定下一步，谁真正执行？ HARNESS   /   运行与控制边界 用户目标 Task 上下文组装 Context 模型决策 Agent 策略检查 权限 · 预算 执行工具 Tool runner 观察结果 Observation 最终答复 Finish 结束 放行 反馈 拒绝 / 审批 读图要点    模型可以请求操作，是否放行由运行程序决定。">
 <a href="diagrams/35.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/35.svg" alt="目标进入运行程序。模型根据上下文提出工具调用，经过策略检查后才到执行器。执行结果作为新观察回到上下文。模型也可以直接给出最终答复，越权请求则被拦截或转交人工。"></a>
 <div class="credit">中文重绘 · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building Effective Agents ↗</a></div>
@@ -636,7 +689,7 @@
 <a href="diagrams/46.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/46.svg" alt="术语表解释词义，分类树区分类型，本体还可以表达跨类型的关系与逻辑。实例图写入具体数据，查询和校验给出证据。动作层另行控制权限。若只要做一张单表统计，统一字段字典和 SQL 可能已经足够。"></a>
 <div class="credit">教学示意 · 参考 · <a href="https://spec.edmcouncil.org/fibo/" target="_blank" rel="noopener">EDM Council · FIBO ↗</a></div>
 <details><summary>读图说明</summary><p>术语表解释词义，分类树区分类型，本体还可以表达跨类型的关系与逻辑。实例图写入具体数据，查询和校验给出证据。动作层另行控制权限。若只要做一张单表统计，统一字段字典和 SQL 可能已经足够。</p></details></div>
-<!-- 第 49 页 -->
+<!-- 第 54 页 -->
 <div hidden data-title="银行本体：谁借了钱，谁负责还款？" data-note="同一家公司可以在不同合同中担任不同角色。用关系记录角色，才能把法人数量、合同数量和余额分开统计。">
 <div class="lesson">
 <h3>先把主体、角色与合同分开</h3>
@@ -649,7 +702,7 @@
 </div>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/owl2-primer/" target="_blank" rel="noopener">W3C · OWL 2 Primer ↗</a></div>
 </div>
-<!-- 第 50 页 -->
+<!-- 第 55 页 -->
 <div hidden data-title="RDF 实例图：从集团到贷款合同" data-note="图中每一行表示一个三元组。名字相似不能证明两条记录代表同一法人，主体匹配要有可核验的标识。">
 <div class="lesson">
 <h3>把业务事实写成有方向的边</h3>
@@ -662,7 +715,7 @@
 </div>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/rdf11-concepts/" target="_blank" rel="noopener">W3C · RDF 1.1 Concepts ↗</a></div>
 </div>
-<!-- 第 51 页 -->
+<!-- 第 56 页 -->
 <div hidden data-title="SPARQL：查出集团成员的贷款明细" data-note="先确定集团 G 的成员，再找每个成员对应的合同。先返回明细，核实重复项之后才汇总。">
 <div class="lesson">
 <h3>哪两份合同应进入核对清单？</h3>
@@ -680,7 +733,7 @@ SELECT ?firm ?loan ?balance WHERE {
 }</pre></details>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/sparql11-query/" target="_blank" rel="noopener">W3C · SPARQL 1.1 ↗</a></div>
 </div>
-<!-- 第 52 页 -->
+<!-- 第 57 页 -->
 <div hidden data-title="OWL 与 SHACL：未知和违规有什么区别？" data-note="开放世界下，缺少一条记录不意味着该事实为假。SHACL 检查当前数据是否满足指定的约束。">
 <div class="lesson">
 <h3>合同 L3 没写借款人，如何处理？</h3>
@@ -700,7 +753,7 @@ SELECT ?firm ?loan ?balance WHERE {
   ] .</pre></details>
 <div class="credit">教学示意 · 参考 <a href="https://www.w3.org/TR/shacl/" target="_blank" rel="noopener">W3C · SHACL ↗</a> · <a href="https://www.w3.org/TR/owl2-primer/" target="_blank" rel="noopener">OWL 2 ↗</a></div>
 </div>
-<!-- 第 53 页 -->
+<!-- 第 58 页 -->
 <div hidden data-title="Palantir Foundry：把业务对象接到动作" data-note="借用 Foundry 的对象、链接、动作概念设计教学模型。此例不假设平台内部使用 RDF 或 OWL。">
 <div class="lesson">
 <h3>哪一层负责发起对账？</h3>
@@ -713,7 +766,7 @@ SELECT ?firm ?loan ?balance WHERE {
 </div>
 <div class="credit">教学示意 · 参考 <a href="https://www.palantir.com/docs/foundry/ontology/overview/" target="_blank" rel="noopener">Palantir · Ontology ↗</a></div>
 </div>
-<!-- 第 54 页 -->
+<!-- 第 59 页 -->
 <div hidden data-title="Ontology、Agent 与 Harness 的分工" data-note="本体描述可用概念与关系，Agent 组织查询与建议，Harness 管理授权、执行和留痕。">
 <div class="lesson">
 <h3>怎样让银行助手交付可追溯的结果？</h3>
@@ -750,7 +803,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <a href="diagrams/57.svg" target="_blank" rel="noopener"><img loading="lazy" width="1200" height="680" src="diagrams/57.svg" alt="第一步保留今天已经能做的版本管理和来源追踪。第二步在只读环境评估模型推荐的映射。未来可探索跨机构语义协作，但要解决口径差异、隐私、授权和版本兼容。若错误合并增加或证据缺失，应回退到已审核的规则。"></a>
 <div class="credit">作者展望 · 来源追踪参考 <a href="https://www.w3.org/TR/prov-o/" target="_blank" rel="noopener">W3C · PROV-O ↗</a></div>
 <details><summary>读图说明</summary><p>第一步保留今天已经能做的版本管理和来源追踪。第二步在只读环境评估模型推荐的映射。未来可探索跨机构语义协作，但要解决口径差异、隐私、授权和版本兼容。若错误合并增加或证据缺失，应回退到已审核的规则。</p></details></div>
-<!-- 第 60 页 -->
+<!-- 第 65 页 -->
 <div hidden data-title="AI 会替代谁？先分清任务、岗位与公司" data-note="本章是情景分析。没有证据能够保证某个职业或公司永远安全。每次判断都要说明任务、时点与替代方案。">
 <div class="lesson"><h3>一份报告只要五分钟，谁还愿意付钱？</h3>
 <div class="blocks"><div><small>01</small><b>任务</b><p>如果客户能自己生成同等质量的报告，写初稿的价格就会承压。</p></div>
@@ -760,7 +813,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">相对稳健的位置，通常在发现真实问题、取得可靠证据、协调各方并对结果负责的环节。</p></div>
 
 </div>
-<!-- 第 61 页 -->
+<!-- 第 66 页 -->
 <div hidden data-title="研究证据：任务暴露、效率与就业" data-note="不同国家、企业、岗位和经验水平的结果可能不同。评估自身业务时，补看客户需求、复购和招聘变化。">
 <div class="lesson"><h3>四分之一与 15%，分别告诉我们什么？</h3>
 <div class="blocks"><div><small>01</small><b>全球职业暴露</b><p>ILO 2025 年估计，全球约四分之一的劳动者所在职业有一定程度的生成式 AI 暴露。</p></div>
@@ -770,7 +823,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">前一个数字衡量潜在影响，后一个数字衡量特定场景的产出。两者都不能当作裁员比例。</p></div>
 <div class="credit">研究资料 · <a href="https://www.ilo.org/sites/default/files/2025-05/Research%20brief_GenAI%202025%20Update.pdf" target="_blank" rel="noopener">ILO 2025 ↗</a> · <a href="https://academic.oup.com/qje/article/140/2/889/7990658" target="_blank" rel="noopener">Generative AI at Work，QJE 2025 ↗</a></div>
 </div>
-<!-- 第 62 页 -->
+<!-- 第 67 页 -->
 <div hidden data-title="发展方向：从回答问题到受托执行" data-note="未来存在分支。校验成本下降会扩大自动化范围；若系统集成、纠错或获客更贵，企业仍可能保留人工服务。">
 <div class="lesson"><h3>能力继续增强，哪道门会先打开？</h3>
 <div class="blocks"><div><small>01</small><b>辅助生成</b><p>模型能起草、比较与总结。任务交给人验收。看改稿时间和遗漏率。</p></div>
@@ -780,7 +833,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">这三种方式可以长期并存。能力更强后，是否扩大授权仍取决于实际失败的代价。</p></div>
 <div class="credit">评测边界 · <a href="https://metr.org/time-horizons/" target="_blank" rel="noopener">METR · Time Horizons ↗</a></div>
 </div>
-<!-- 第 63 页 -->
+<!-- 第 68 页 -->
 <div hidden data-title="AI 的极限：缺失事实、价值冲突与授权" data-note="物理操作、长任务可靠性与成本也在变化。对未来通用智能的最终上限和到达时间，目前无法给出可靠结论。">
 <div class="lesson"><h3>哪些困难不能只靠提高模型分数解决？</h3>
 <div class="blocks"><div><small>01</small><b>信息边界</b><p>两个世界呈现相同的合同文本，但其中一个已口头变更。若没有其他证据，单看文本无法区分。</p></div>
@@ -790,7 +843,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">接入新证据能缓解信息不足，明确目标能减少歧义，制度也会改变。今天的限制不能直接当成永久优势。</p></div>
 
 </div>
-<!-- 第 64 页 -->
+<!-- 第 69 页 -->
 <div hidden data-title="交互实验：单步 99%，整条流程能成功吗？" data-note="实验中的 99% 是可调假设，不代表任何产品的实测准确率。不要用这个结果估算职业替代率。">
 <div class="lesson"><h3>如果每一步都必须正确</h3>
 <div class="blocks"><div><small>01</small><b>设定</b><p>假设各步独立、成功率相同，任一步失败都导致整体失败，没有复核或重试。</p></div>
@@ -803,7 +856,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <label>步骤数 <output id="stepsText">20</output><input type="range" id="steps" min="1" max="100" value="20"></label>
 <div><b>全部成功</b> <output id="overall" aria-live="polite"></output><progress id="successBar" max="100" value="0" aria-label="完整任务成功率"></progress></div></div>
 </div>
-<!-- 第 65 页 -->
+<!-- 第 70 页 -->
 <div hidden data-title="个人：怎样判断自己的工作有多容易被替代？" data-note="资历、创造力和人际沟通都可能被工具部分替代。更有用的指标是你解决了哪些难例，减少了多少返工，赢得了多少重复委托。">
 <div class="lesson"><h3>拆开上周的任务，别只看职位名称</h3>
 <div class="blocks"><div><small>01</small><b>先交给 AI 试做</b><p>输入清晰、结果容易验收、错误能撤回。例如从测试记录中生成周报。</p></div>
@@ -813,7 +866,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">压力测试：如果同事也能用同一个模型，客户为什么还愿意点名找你？请用一次可核查的结果回答。</p></div>
 
 </div>
-<!-- 第 66 页 -->
+<!-- 第 71 页 -->
 <div hidden data-title="公司：模型便宜十倍后，利润留给谁？" data-note="在固定成本和其他条件不变的假设下，需要两倍订单才能维持原有总贡献。此例只演示商业逻辑。数据、品牌和牌照都不自动保证利润。">
 <div class="lesson"><h3>同样的工具，客户为什么继续向你付费？</h3>
 <div class="blocks"><div><small>01</small><b>客户入口</b><p>客户直接找你，还是经由一个随时能替换供应商的平台？看直接续约与转介绍。</p></div>
@@ -823,7 +876,7 @@ SELECT ?firm ?loan ?balance WHERE {
 <p class="take">假设每单收入从 100 降到 60，可变成本从 70 降到 45。虽然成本下降，单笔贡献仍从 30 降到 15。</p></div>
 
 </div>
-<!-- 第 67 页 -->
+<!-- 第 72 页 -->
 <div hidden data-title="银行与律所：下一步把时间投在哪里？" data-note="这两个例子是工作设计建议。即使最终需要人负责，团队人数仍可能减少。用下面的自测把判断落到自己的工作上。">
 <div class="lesson"><h3>如果明天初稿免费，客户还缺什么？</h3>
 <div class="blocks"><div><small>01</small><b>银行技术负责人</b><p>AI 找到 20 万元差异。你要确认权威数据、协调业务口径、制定回退条件，并检查修复后是否再发。</p></div>
@@ -836,7 +889,7 @@ SELECT ?firm ?loan ?balance WHERE {
 </div>
 <div class="row" id="tools"><button id="prev">← 上一页</button><b id="count"></b><a target="_blank" rel="noopener" id="full" hidden>放大 ↗</a><button id="next">下一页 →</button></div>
 <p id="caption" aria-live="polite"></p></section>
-<aside hidden id="toc" aria-label="课件目录"><div class="row"><b>目录 · <span id="total">67</span> 页</b><button type="button" id="tocClose">收起目录</button></div><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
+<aside hidden id="toc" aria-label="课件目录"><div class="row"><b>目录 · <span id="total">72</span> 页</b><button type="button" id="tocClose">收起目录</button></div><input id="find" type="search" aria-label="搜索目录和导读" placeholder="搜索导读，如 GRPO"><div id="list"></div></aside>
 </div>
 <article id="agent"><small>扩展 01　/　从模型到系统</small>
 <h2>模型会翻译，为什么还会发出昨天的早报？</h2>
@@ -893,7 +946,8 @@ SELECT ?firm ?loan ?balance WHERE {
 </article>
 <footer>前 34 页展示原稿图解，点击图片可放大，展开中文讲义可阅读补充说明。扩展页含教学架构图、虚构银行案例和作者展望。键盘左右键可翻页。<br>
 延伸阅读　<a href="https://arxiv.org/abs/2305.18290">DPO</a> · <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a> · <a href="https://arxiv.org/abs/2411.15124">Tülu 3</a> · <a href="https://www.anthropic.com/engineering/building-effective-agents">Agent 与工作流</a> · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">长任务 Harness</a> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Agent 评测</a> · <a href="../">返回课件库</a></footer></main>
-<script src="reader.js?v=67tokens"></script>
+<script src="reader.js?v=72prompt"></script>
+<script src="export.js?v=72prompt"></script>
 </html>
 
 

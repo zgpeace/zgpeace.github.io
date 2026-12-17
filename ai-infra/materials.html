@@ -12,24 +12,50 @@ article{background:white;border:1px solid #dee3f0}h2{font-size:19px;margin:0}ol{
 li{border-top:1px solid #e6e9f2;padding:12px 0}b,summary{color:#4148bb;font-size:15px;display:block}summary{cursor:pointer;display:list-item}
 table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}td,th{padding:6px 0;border-bottom:1px solid #dde2ef}
 details{margin:14px 0;background:#f1f4ff;padding:12px;border-radius:10px}footer{margin:24px 0;color:#525e7b}code{overflow-wrap:anywhere}
-.coding{border:1px solid #ccd6f3;background:#f5f7ff;color:#233050;padding:16px;border-radius:14px;margin:15px 0;min-width:0;max-width:100%;overflow:hidden}.coding .runlinks{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.coding a{font-size:14px;color:#3844af;font-weight:650}.coding #colab{padding:9px 14px;border-radius:10px;background:#414bbb;color:white;text-decoration:none}.coding p{font-size:14px;line-height:1.6;margin:10px 0}.coding summary{color:#3844af;cursor:pointer;font-size:14px;overflow-wrap:anywhere}.coding pre{background:#182544;color:#f7fbff;font:13px/1.65 monospace;padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+
 </style>
+<link rel="stylesheet" href="workshop.css?v=lab180c">
 <main>
 <nav><a id="back" href="./">← 返回打卡</a><span><a id="before">前一天</a>　<a id="after">后一天</a></span></nav>
 <p id="error" hidden>任务编号无效，请从打卡页选择 D001 到 D180。</p>
 <div id="sheet" hidden>
 <header><p id="meta"></p><h1 id="title"></h1><div id="goal"></div></header>
-<article><h2>60 分钟学习安排</h2><div class="coding"><div class="runlinks"><a target="_blank" rel="noopener" id="colab"></a><a id="notebook" target="_blank" rel="noopener">GitHub Notebook ↗</a></div>
-<p>先运行顶部初始化格，再搜索当天编号。CPU 即可。每阶段末尾有 Hugging Face Transformers 选做实验。</p>
-<details id="sampleBox"><summary id="sampleTitle"></summary><pre id="sample"></pre></details></div><ol id="outline"></ol>
-<details><summary id="checkTitle"></summary><p id="check"></p></details>
-<a id="source" target="_blank" rel="noopener"></a></article>
+<article><h2>今日实验 · 60 分钟</h2>
+<div style="font-size:14px;color:#475575">读图 10 分钟 · 编程 35 分钟 · 验证 10 分钟 · 打卡 5 分钟</div>
+<div id="workshop">
+<div class="labHeader"><span id="level"></span><a id="githubDay" target="_blank" rel="noopener">GitHub 原题 ↗</a></div>
+<h3 id="objective"></h3>
+<p id="why"></p>
+<figure class="dailyFlow"><figcaption id="diagramName"></figcaption><div id="diagram"></div></figure>
+<section class="viz">
+<div class="labHeader"><span id="weekTag"></span><button type="button" id="resetViz">重置</button></div>
+<h3 id="chartName"></h3>
+<div id="bars" aria-live="polite"></div>
+<div class="controls"><label for="parameter" id="knob"></label><input id="parameter" type="range" step="1"><output for="parameter" id="parameterValue"></output></div>
+<p id="chartNote"></p>
+</section>
+<h3 class="labTitle">AI 编程练习</h3>
+<p id="prompt"></p>
+<div class="labHeader labActions"><a target="_blank" rel="noopener" id="colab"></a><button type="button" id="copyStarter">复制题目与测试</button><button type="button" id="getPython">下载 .py</button></div>
+<span id="copyStatus" role="status"></span>
+<p class="labSmall">Python 3.10+ · 每题独立。先在 Colab 保存副本，替换占位行，再运行测试。也可以下载到本地练习。</p>
+<details id="workBox"><summary>函数骨架与测试用例</summary><pre id="skeleton"></pre></details>
+<details id="answerBox"><summary>写完再看 · 参考解与断言</summary><pre id="answer"></pre></details>
+<h3 class="labTitle">进阶与验收</h3>
+<p id="stretch"></p>
+<div class="success"><strong>核对结果</strong><p id="proof"></p></div>
+<details id="challengeBox"><summary>本周技术对照 · 选做</summary><p id="tryit"></p><a id="weekSource" target="_blank" rel="noopener"></a></details>
+<div class="labHeader labLinks"><a id="notebook" target="_blank" rel="noopener">完整 Notebook ↗</a><a target="_blank" rel="noopener" href="https://github.com/zgpeace/AgentToybox/blob/main/AI-Infra/labs/tiny_lm.md">CPU 小模型实战 ↗</a></div>
+</div>
+</article>
 <nav><a id="record"></a><a id="planLink" target="_blank" rel="noopener">查看阶段计划 ↗</a></nav>
 <footer>AI Infra · 180 天挑战</footer></div>
 </main>
-<script src="plan.js?v=ai180a"></script>
-<script src="lessons.js?v=ai180a"></script>
-<script src="app.js?v=ai180a"></script>
+<script src="plan.js?v=lab180c"></script>
+<script src="lessons.js?v=lab180c"></script>
+<script src="visuals.js?v=lab180c"></script>
+<script src="lesson-ui.js?v=lab180c"></script>
+<script src="app.js?v=lab180c"></script>
 <script>
 function showSheet(){
  const m=location.hash.match(/^#D(\d{3})$/i), item=m&&plan[+m[1]];
@@ -38,27 +64,15 @@ function showSheet(){
  $('back').href='./';
  if(!item)return;
  const {n,q,w,name,task,url}=item, key=code(n);
- document.title=$('title').textContent=key+' · '+name;
+ document.title=$('title').textContent=key+' · '+task;
  $('meta').textContent='每日学习资料　/　M'+q+'　/　'+day(n);
- $('goal').textContent=task;
+ $('goal').textContent=name;
  $('back').href=$('record').href='./#'+key;
  $('record').textContent='返回 '+key+' 填写打卡 →';
  for(const [id,i] of [['before',n-1],['after',n+1]])if(plan[i]){
   $(id).hidden=false;$(id).href='#'+code(i);$(id).textContent=i<n?'← '+code(i):code(i)+' →';
  }
- const steps=lessonSteps(item);
- $('outline').replaceChildren(...steps.map((s,i)=>{
-  const li=document.createElement('li'),b=document.createElement('b');
-  b.textContent=['0–10 分钟 · 阅读','10–25 分钟 · 准备','25–45 分钟 · 实践','45–55 分钟 · 复验','55–60 分钟 · 记录'][i];
-  li.append(b,s);return li;
- }));
- showCode(n);
- document.querySelectorAll('details').forEach(d=>d.open=false);
- $('checkTitle').textContent=key+' · 展开自测提示';
- $('check').textContent=n<=30?labs[n].hint:'核对示例中最后的断言。'+labs[n].verify;
- $('source').href=url;
- $('source').textContent=w===1?'查看微型语言模型源码 ↗':'共用参考资料 · '+name+' ↗';
- $('source').hidden=!w;
+ renderLesson(item);
  $('planLink').href=docs+'plan/M'+q+'.md'+(w?'#w'+pad(w,3):'#收尾');
  window.scrollTo(0,0);
 }

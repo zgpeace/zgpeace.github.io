@@ -111,15 +111,15 @@ function stats(){
 }
 // 根据当前选择同步任务、周列表、阶段进度和月历，避免跳转后显示旧状态。
 function render(){
- if(window.renderLesson && $("steps"))renderLesson(plan[selected]);
+ if(window.renderLesson && $("workshop"))renderLesson(plan[selected]);
  const {n,q,w,name,task,url}=plan[selected],r=records[n],s=stats(), pct=s.count/length*100;
  $('day').textContent=code(n);$('stage').textContent='M'+q+' · '+(w===0?'收尾':'W'+pad(w,3));
  $('date').textContent=(day(n)===local()?'今天 · ':'')+day(n)+' · 周'+'日一二三四五六'[new Date(day(n)).getUTCDay()];
  $('subtitle').textContent=labels[q-1]+'  /  '+(w===0?'收尾':'第 '+w+' 单元');
- $('topic').textContent=name;$('task').textContent=task;// 资料入口随当天编号变化。共用文档只在资料页内作为延伸阅读。
+ $('topic').textContent=task;$('task').textContent=labs[n].goal;// 资料入口随当天编号变化。共用文档只在资料页内作为延伸阅读。
  for(const id of ['ref','material']){
   $(id).href='materials.html#'+code(n);
-  $(id).textContent=code(n)+(id==='ref'?' 学习资料 ↗':' 单元资料 ↗');
+  $(id).textContent=code(n)+(id==='ref'?' 图解与代码 ↗':' 独立学习页 ↗');
  }
  $('finish').textContent=r?'✓ 本日已有记录 · 编辑':'✓ 完成打卡';$('finish').classList.toggle('checked',!!r);
  $('evidence').hidden=!r;$('evidence').textContent=r?'按天保留历史记录，旧题记录不代表新版代码已完成。\n'+r.date+' · '+(r.minutes===null?'时长未记录':r.minutes+' 分钟')+(r.note?'\n'+r.note:''):'';
@@ -168,7 +168,7 @@ async function refresh(q){
  try{
   const res=await fetch('https://raw.githubusercontent.com/zgpeace/AgentToybox/main/AI-Infra/plan/M'+q+'.md',{credentials:'omit',referrerPolicy:'no-referrer'});
   if(!res.ok)throw Error('offline');
-  const md=await res.text();if(!md.startsWith('# M'+q+' · '+labels[q-1]+'\n'))throw Error('revision');const items=parse(md,q);if(items.some(i=>i.task!==labs[i.n].title))throw Error("lesson revision");for(const item of items)plan[item.n]=item;
+  const md=await res.text();if(!md.startsWith('# M'+q+' · '+labels[q-1]+'\n'))throw Error('revision');const items=parse(md,q);if(items.some(i=>i.task!==labs[i.n].title||i.name!==plan[i.n].name||i.url!==plan[i.n].url))throw Error("lesson revision");for(const item of items)plan[item.n]=item;
   // 请求返回时用户可能已经切换阶段，只有当前阶段仍匹配时才刷新界面。
   loaded.add(q);if(plan[selected].q===q)render()
  }catch{/* The embedded snapshot stays usable. */}
@@ -187,7 +187,7 @@ function popup(title,html){$('title').textContent=title;$('body').innerHTML=html
 $('close').onclick=()=>$('modal').close();
 $('prev').onclick=()=>select(selected-1);$('next').onclick=()=>select(selected+1);$('today').onclick=()=>select(current());
 $('pm').onclick=()=>{month--;calendar()};$('nm').onclick=()=>{month++;calendar()};
-$('resume').onclick=()=>{const x=plan.slice(1).find(i=>!records[i.n]);if(x)select(x.n);else toast('180 项任务已完成！')};
+$('resume').onclick=()=>{const x=plan.slice(1).find(i=>!records[i.n]);if(x)select(x.n,true);else toast('180 项任务已完成！')};
 // 每阶段固定 30 天，编号从 1 起算。
 $('browse').onclick=()=>{
  popup('学习路线 · 180 天','<p>选择阶段，或输入任务编号跳转。</p><form class="row" id="jump"><input aria-label="任务编号" id="jumpn" type="number" inputmode="numeric" min="1" max="180" required placeholder="1 – 180"><button class="pill">前往</button></form><div id="phases"></div>');
@@ -200,8 +200,16 @@ $('browse').onclick=()=>{
 // 编辑的是当前任务，实际打卡日期可以与计划日期不同。
 $('finish').onclick=()=>{
  const n=selected,r=records[n];
- popup((r?'编辑记录':'完成打卡')+' · '+code(n),'<p id="caption"></p><form id="entry"><label>实际打卡日期<input id="when" type="date" required></label><label>实际分钟数（可修改）<input id="mins" type="number" inputmode="numeric" min="0" max="1440" required></label><label>今天的证据或疑问（选填）<textarea maxlength="5000" id="note" placeholder="记录代码、输入、实际输出和边界测试。"></textarea></label><small>只保存在当前浏览器，不会自动发到 GitHub。</small><div class="end"><button type="button" class="danger" id="undo">撤销打卡</button><button class="primary">保存记录</button></div></form>');
- $('caption').textContent=plan[n].task;$('when').max=local();$('when').value=r?.date||local();$('mins').value=r?r.minutes??'':60;$('note').value=r?.note||'';
+ popup((r?'编辑记录':'完成打卡')+' · '+code(n),'<p id="caption"></p><form id="entry"><label>实际打卡日期<input id="when" type="date" required></label><label>实际分钟数（可修改）<input id="mins" type="number" inputmode="numeric" min="0" max="1440" required></label><label>今天的证据或疑问（选填）<textarea maxlength="5000" id="note" placeholder="写下函数、输入、测试结果和一次意外发现。"></textarea></label><button type="button" class="link" id="addLog">插入实验记录模板</button><br><small>只保存在当前浏览器，不会自动发到 GitHub。</small><div class="end"><button type="button" class="danger" id="undo">撤销打卡</button><button class="primary">保存记录</button></div></form>');
+ $('caption').textContent=plan[n].task+' · '+labs[n].check;$('when').max=local();$('when').value=r?.date||local();$('mins').value=r?r.minutes??'':60;$('note').value=r?.note||'';
+ $('addLog').onclick=()=>{
+  const field=$('note'), d=labs[n];
+  const template=code(n)+' · '+d.title+'\n环境与版本（模拟 / 实测）\n输入与预测\n实际输出与断言\n一个失败边界\n明天第一步';
+  if(field.value.includes(template))return;
+  const next=(field.value?field.value+'\n\n':'')+template;
+  if(next.length>5000)return toast('当前笔记太长，请先导出备份。');
+  field.value=next;field.focus()
+ };
  $('undo').hidden=!r;$('undo').onclick=()=>{if(confirm('只移除 '+code(n)+' 这条打卡记录？')){let o={...records};delete o[n];save(o);$('modal').close();toast('已撤销 '+code(n))}};
  $('entry').onsubmit=e=>{e.preventDefault();const val=validate({day:n,date:$('when').value,minutes:Number($('mins').value),note:$('note').value.trim()});save({...records,[n]:val});$('modal').close();toast(code(n)+(useStorage?' 打卡已保存':' 仅保存在当前页面'))}
 };

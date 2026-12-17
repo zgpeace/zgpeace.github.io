@@ -1,0 +1,52 @@
+#workshop{margin:22px 0 18px;min-width:0;line-height:1.72;overflow-wrap:anywhere;font-size:15px;color:#273650}
+#workshop h3{font-size:18px;line-height:1.5;margin:9px 0 8px;color:#192945}
+#workshop p{margin:7px 0 12px}
+#workshop a,#workshop button{color:#384bbb;font-size:14px;font-weight:600;cursor:pointer}
+#workshop button{font-family:inherit;border:0;background:none;padding:5px 0}
+#workshop .labTitle{margin:24px 0 6px}
+#workshop .labHeader{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#4e5e81;font-size:13px;font-weight:580}
+#workshop .labHeader a{font-size:13px}
+#workshop .dailyFlow{margin:16px 0 22px}
+#workshop figcaption{margin-bottom:8px;font-size:13px;font-weight:650;color:#495a78}
+#diagram{display:flex;gap:19px}
+.frame{flex:1;position:relative;background:#f1f3ff;color:#293a7a;border-radius:10px;padding:12px 11px;line-height:1.55;font-weight:600;font-size:14px;min-width:0}
+.frame .number{display:block;font:600 12px/1.7 ui-monospace,monospace;color:#5967bc;margin-bottom:3px}
+.frame:last-child{background:#e3f6ef;color:#105c50}
+.frame:last-child .number{color:#167566}
+.frame+.frame:before{position:absolute;left:-16px;top:50%;width:11px;height:2px;background:#8192bd;content:""}
+.frame+.frame:after{position:absolute;left:-11px;top:calc(50% - 2.5px);width:6px;height:6px;border:solid #8192bd;border-width:2px 2px 0 0;transform:rotate(45deg);content:""}
+.viz{border-radius:15px;border:1px solid #d8e3ed;background:#f7fafd;padding:14px 18px}
+#workshop .viz h3{font-size:17px;margin:5px 0 12px}
+#workshop .labSmall,#workshop #chartNote,#workshop #copyStatus{font-size:13px;color:#485b76;margin:6px 0}
+#workshop #copyStatus{color:#076751}
+.vizRow{display:grid;grid-template-columns:6.5em 1fr 6.5em;align-items:center;gap:10px;margin:12px 0;font-size:14px}
+.vizRow strong{text-align:right;font-variant-numeric:tabular-nums}
+.vizTrack{background:#e3e9f5;border-radius:4px;overflow:hidden}
+.vizBar{height:14px;border-radius:4px;background:#5664d9}
+.vizRow:nth-child(2) .vizBar{background:#048477}
+.vizRow:nth-child(3) .vizBar{background:#c06a21}
+.controls{display:flex;align-items:center;gap:14px;margin:8px 0;font-size:14px;font-weight:570}
+#parameter{min-width:56px;flex:1;accent-color:#3f47c5;height:30px;cursor:pointer;margin:0}
+#parameterValue{font:600 15px ui-monospace,monospace;color:#3543b0;min-width:38px;text-align:center}
+#workshop .labActions{justify-content:flex-start;gap:10px 20px;margin:12px 0}
+#workshop #colab{border-radius:9px;background:#444bc6;color:white;text-decoration:none;padding:10px 15px;font-size:14px}
+#workshop details{background:#f3f5fb;margin:9px 0;border-radius:9px;padding:12px 14px}
+#workshop summary{font-weight:600;font-size:14px;cursor:pointer;color:#344a88}
+#workshop pre{padding:14px;border-radius:10px;background:#152342;font:13px/1.75 ui-monospace,Menlo,monospace;color:#f7faff;overflow:auto;white-space:pre;tab-size:4;max-width:100%;margin-bottom:0}
+#workshop .success{border-left:3px solid #108675;padding:10px 14px;background:#f0faf6;color:#124f49;border-radius:0 9px 9px 0;margin-bottom:15px}
+#workshop .success p{margin:2px 0 0}
+#workshop .labLinks{border-bottom:1px solid #e4e7ef;padding:10px 0 17px;margin-bottom:12px}
+#lesson{scroll-margin-top:14px}
+@media(max-width:540px){
+ #diagram{flex-direction:column;gap:14px}
+ .frame{display:flex;align-items:center;gap:12px;padding:9px 12px}
+ .frame .number{margin:0}
+ .frame+.frame:before{top:-12px;left:19px;width:2px;height:9px}
+ .frame+.frame:after{left:16px;top:-10px;transform:rotate(135deg)}
+ .viz{padding:11px 12px}
+ .vizRow{grid-template-columns:5.6em 1fr 5.5em;gap:6px;font-size:13px}
+ .controls{gap:6px;flex-wrap:wrap;font-size:13px}
+ #workshop .labActions{gap:8px 14px}
+ #workshop pre{font-size:12px}
+ #workshop .labHeader{font-size:12px}
+}

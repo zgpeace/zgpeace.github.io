@@ -37,13 +37,10 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 #day:after{content:" · 60 分钟任务 ↓"}
 #day:hover,#task:hover{text-decoration:underline}
 #lesson{scroll-margin-top:80px}
-#steps{padding:0;margin:14px 0;list-style:none;overflow-wrap:anywhere}
-#steps li{display:grid;grid-template-columns:108px 1fr;border-top:1px solid var(--line);padding:12px 0;gap:6px}
-#steps b{color:var(--blue);font-size:14px;font-variant-numeric:tabular-nums}
-#lessonTopic{margin:12px 0 0;font-weight:600}
-@media(max-width:540px){#steps li{grid-template-columns:1fr}}
-.coding{border:1px solid #ccd6f3;background:#f5f7ff;color:#233050;padding:16px;border-radius:14px;margin:15px 0;min-width:0;max-width:100%;overflow:hidden}.coding .runlinks{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.coding a{font-size:14px;color:#3844af;font-weight:650}.coding #colab{padding:9px 14px;border-radius:10px;background:#414bbb;color:white;text-decoration:none}.coding p{font-size:14px;line-height:1.6;margin:10px 0}.coding summary{color:#3844af;cursor:pointer;font-size:14px;overflow-wrap:anywhere}.coding pre{background:#182544;color:#f7fbff;font:13px/1.65 monospace;padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+
+
 </style>
+<link rel="stylesheet" href="workshop.css?v=lab180c">
 </head>
 <body>
 <header><div class="wrap spread">
@@ -52,7 +49,7 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 <main class="wrap">
 <!-- 浏览器存储异常或记录迁移时，由脚本在这里显示提示。 -->
 <div id="warning" class="warning" hidden></div>
-<div class="spread heading"><div><h1>180 天挑战</h1><p id="subtitle" class="muted">AI Infrastructure · 180 天共学计划</p></div><div class="navday"><button class="iconbtn" aria-label="前一天" id="prev">‹</button><button class="pill" id="today">今天</button><button class="iconbtn" aria-label="后一天" id="next">›</button></div></div>
+<div class="spread heading"><div><h1>180 天 AI 实验课</h1><p id="subtitle" class="muted">AI Infrastructure · 180 天共学计划</p></div><div class="navday"><button class="iconbtn" aria-label="前一天" id="prev">‹</button><button class="pill" id="today">今天</button><button class="iconbtn" aria-label="后一天" id="next">›</button></div></div>
 <noscript>请启用 JavaScript 进行互动打卡，或在 <a href="https://github.com/zgpeace/AgentToybox/tree/main/AI-Infra">GitHub 查看计划</a>。</noscript>
 <!-- 资讯只读取公开摘要，打卡任务和个人进度独立运行。 -->
 <section id="daily" class="card" aria-label="AI 资讯">
@@ -77,11 +74,33 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 <div class="evidence" hidden id="evidence"></div>
 </section>
 <!-- 一小时分配与倒计时阶段保持一致，依次为阅读、实践、验证和记录。 -->
-<section class="card timing" id="lesson" tabindex="-1"><div class="spread"><h2 id="lessonTitle">一小时安排</h2><span class="muted" id="mode">60 min</span></div>
-<div class="timebar"><i style="flex:10;background:#aab5ff"></i><i style="flex:35;background:#535ae3"></i><i style="flex:10;background:#55bfa9"></i><i style="flex:5;background:#f2b266"></i></div><div class="timewords"><span>阅读 <b>10′</b></span><span>动手实践 <b>35′</b></span><span>验证 <b>10′</b></span><span>记录 <b>5′</b></span></div>
-<p id="lessonTopic"></p><div class="coding"><div class="runlinks"><a target="_blank" rel="noopener" id="colab"></a><a id="notebook" target="_blank" rel="noopener">GitHub Notebook ↗</a></div>
-<p>先运行顶部初始化格，再搜索当天编号。CPU 即可。每阶段末尾有 Hugging Face Transformers 选做实验。</p>
-<details id="sampleBox"><summary id="sampleTitle"></summary><pre id="sample"></pre></details></div><ol id="steps"></ol>
+<section class="card timing" id="lesson" tabindex="-1"><div class="spread"><h2 id="lessonTitle">每日实验</h2><span class="muted" id="mode">60 min</span></div>
+<div class="timebar"><i style="flex:10;background:#aab5ff"></i><i style="flex:35;background:#535ae3"></i><i style="flex:10;background:#55bfa9"></i><i style="flex:5;background:#f2b266"></i></div><div class="timewords"><span>读图 <b>10′</b></span><span>动手实践 <b>35′</b></span><span>验证 <b>10′</b></span><span>记录 <b>5′</b></span></div>
+<div id="workshop">
+<div class="labHeader"><span id="level"></span><a id="githubDay" target="_blank" rel="noopener">GitHub 原题 ↗</a></div>
+<h3 id="objective"></h3>
+<p id="why"></p>
+<figure class="dailyFlow"><figcaption id="diagramName"></figcaption><div id="diagram"></div></figure>
+<section class="viz">
+<div class="labHeader"><span id="weekTag"></span><button type="button" id="resetViz">重置</button></div>
+<h3 id="chartName"></h3>
+<div id="bars" aria-live="polite"></div>
+<div class="controls"><label for="parameter" id="knob"></label><input id="parameter" type="range" step="1"><output for="parameter" id="parameterValue"></output></div>
+<p id="chartNote"></p>
+</section>
+<h3 class="labTitle">AI 编程练习</h3>
+<p id="prompt"></p>
+<div class="labHeader labActions"><a target="_blank" rel="noopener" id="colab"></a><button type="button" id="copyStarter">复制题目与测试</button><button type="button" id="getPython">下载 .py</button></div>
+<span id="copyStatus" role="status"></span>
+<p class="labSmall">Python 3.10+ · 每题独立。先在 Colab 保存副本，替换占位行，再运行测试。也可以下载到本地练习。</p>
+<details id="workBox"><summary>函数骨架与测试用例</summary><pre id="skeleton"></pre></details>
+<details id="answerBox"><summary>写完再看 · 参考解与断言</summary><pre id="answer"></pre></details>
+<h3 class="labTitle">进阶与验收</h3>
+<p id="stretch"></p>
+<div class="success"><strong>核对结果</strong><p id="proof"></p></div>
+<details id="challengeBox"><summary>本周技术对照 · 选做</summary><p id="tryit"></p><a id="weekSource" target="_blank" rel="noopener"></a></details>
+<div class="labHeader labLinks"><a id="notebook" target="_blank" rel="noopener">完整 Notebook ↗</a><a target="_blank" rel="noopener" href="https://github.com/zgpeace/AgentToybox/blob/main/AI-Infra/labs/tiny_lm.md">CPU 小模型实战 ↗</a></div>
+</div>
 <div class="spread"><a id="material" class="link" target="_blank" rel="noopener">单元资料 ↗</a><button class="pill" id="logLesson">填写打卡</button></div></section>
 <section class="card week"><div class="spread weekhead"><h2 id="weekname">本单元任务</h2><a id="weeklink" class="link" target="_blank" rel="noopener">查看原文 ↗</a></div><div id="weeklist"></div></section></div>
 <div class="col">
@@ -96,10 +115,10 @@ dialog{padding:24px;color:inherit;border:0;border-radius:20px;width:min(480px,94
 <dialog id="modal" aria-labelledby="title"><div class="spread"><h2 id="title"></h2><button class="iconbtn" id="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
 <div class="toast" hidden id="toast" role="status"></div>
 <!-- 先加载课程快照，再初始化打卡逻辑。两个脚本的顺序不能交换。 -->
-<script src="plan.js?v=ai180a"></script>
-<script src="lessons.js?v=ai180a"></script>
-<script src="app.js?v=ai180a"></script>
+<script src="plan.js?v=lab180c"></script>
+<script src="lessons.js?v=lab180c"></script>
+<script src="visuals.js?v=lab180c"></script>
+<script src="lesson-ui.js?v=lab180c"></script>
+<script src="app.js?v=lab180c"></script>
 <script src="daily.js?v=1"></script>
 </body></html>
-
-

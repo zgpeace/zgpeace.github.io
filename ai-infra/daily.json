@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "items": [
       {
-        "name": "NousResearch/hermes-agent",
-        "title": "让智能体从历史任务中积累技能",
-        "summary": "Hermes Agent 能把复杂任务的处理经验整理成可复用的技能，并在后续使用中修订。它还支持全文检索历史会话，方便跨会话找回相关信息。",
-        "url": "https://github.com/NousResearch/hermes-agent"
+        "name": "vllm-project/vllm-ascend",
+        "title": "在昇腾 NPU 上用 vLLM 部署模型",
+        "summary": "社区维护的 vLLM Ascend 插件支持在华为昇腾 NPU 上运行混合专家（MoE）、向量嵌入和多模态模型。项目文档要求插件与 vLLM 版本一致，并列出了配套的 CANN 和 PyTorch 版本。",
+        "url": "https://github.com/vllm-project/vllm-ascend"
       },
       {
-        "name": "shiyu-coder/Kronos",
-        "title": "把金融市场的 K 线转成模型能读的序列",
-        "summary": "Kronos 用专门的分词器把价格和成交量等连续数据编码为离散 token，再用自回归模型预测后续序列。仓库提供推理示例和多 GPU 微调脚本。",
-        "url": "https://github.com/shiyu-coder/Kronos"
+        "name": "jamwithai/production-agentic-rag-course",
+        "title": "从关键词检索到智能体，搭建 arXiv 论文助手",
+        "summary": "这套实战课程先用 BM25 检索论文，再引入向量检索，将两种方法结合起来。后续示例展示了如何接入本地大模型、用 Langfuse 追踪请求，并用 LangGraph 编排检索流程。",
+        "url": "https://github.com/jamwithai/production-agentic-rag-course"
       },
       {
-        "name": "obra/superpowers",
-        "title": "让编程智能体先确认设计，再写测试和代码",
-        "summary": "Superpowers 引导智能体先通过提问澄清需求，再把获批的设计拆成带验证步骤的小任务。实现时先为预期行为编写测试并确认它会失败，再编写让测试通过的代码。",
-        "url": "https://github.com/obra/superpowers"
+        "name": "openai/plugins",
+        "title": "用官方示例学习开发 Codex 插件",
+        "summary": "OpenAI 以 Figma、Notion 和 iOS 开发等场景为例，展示了 Codex 插件的目录结构。开发者可以对照示例，了解如何在同一个插件中组织技能、MCP 配置和智能体。",
+        "url": "https://github.com/openai/plugins"
       },
       {
-        "name": "mattpocock/skills",
-        "title": "把开发计划拆成标明依赖关系的工单",
-        "summary": "这套编程智能体技能中，grill-me 通过追问厘清设计决策，to-tickets 则把计划或对话拆成工单，标出每项任务要等哪些前置工作完成。",
-        "url": "https://github.com/mattpocock/skills"
+        "name": "heygen-com/hyperframes",
+        "title": "让编程智能体用网页代码剪视频",
+        "summary": "HyperFrames 把 HTML、CSS、JavaScript 和媒体素材渲染成 MP4。用户可以让 Claude Code 或 Codex 在原项目里调整字幕和剪辑节奏，也能用命令行在本地渲染。",
+        "url": "https://github.com/heygen-com/hyperframes"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "items": [
       {
+        "name": "arXiv",
+        "title": "ArchEval 测试编程智能体能否改进计算机架构",
+        "summary": "研究团队用 15 项架构设计任务评测了 6 个编程智能体。多数试验中，智能体能写出功能正确的实现，但面对智能体此前未见过的改进版基线，没有一个智能体能在超过半数的试验中胜出。",
+        "url": "https://arxiv.org/abs/2612.21142",
+        "discussion": "https://news.ycombinator.com/item?id=50925475"
+      },
+      {
         "name": "Google DeepMind",
-        "title": "Gemini Decision 2 可对多模态输入直接打分",
-        "summary": "据 Google 介绍，模型可针对同一份文本、图像、音视频或 PDF 一次回答多个预设问题，直接返回各选项的概率。开发者可用它做分类或按评分标准评估内容。",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-        "discussion": "https://news.ycombinator.com/item?id=50911482"
+        "title": "Gemini Live Duplex 1 能边说边听、同时看画面",
+        "summary": "据 Google 介绍，Duplex 1 在说话时仍能接收语音和视频，用户可以随时插话。该模型主要针对英语优化，同期发布的 Gemini Live 1 则面向多语言语音智能体。",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "discussion": "https://news.ycombinator.com/item?id=50925298"
       },
       {
-        "name": "Show HN · AMDA",
-        "title": "AMDA 尝试让 AMD GPU 无需 ROCm 运行 CUDA 程序",
-        "summary": "作者用 Rust 实现了兼容 CUDA 的运行时，并展示了在 AMD GPU 上运行未经修改的 llama.cpp CUDA 二进制文件的测试结果。性能数据来自项目方，HN 讨论也提出了不同 GPU 架构间的兼容性问题。",
-        "url": "https://github.com/cleett/amda",
-        "discussion": "https://news.ycombinator.com/item?id=50906026"
+        "name": "saadkamal/opensky",
+        "title": "Opensky 支持离线语音操控桌面",
+        "summary": "Opensky 可按语音或文字指令跨窗口点击、滚动和输入，支持 macOS、Windows 和 Linux。按项目文档，用户可用 Ollama 运行本地视觉模型，再配合 Whisper 离线识别语音。",
+        "url": "https://github.com/saadkamal/opensky",
+        "discussion": "https://news.ycombinator.com/item?id=50920909"
       },
       {
-        "name": "jonathannen.com",
-        "title": "如何避免多个智能体反复撤销彼此的改动",
-        "summary": "作者建议为每个智能体划清负责的产出范围，避免一个改完、另一个又改回去。上线后还要收集实际使用反馈，让下一轮修改有据可依。",
-        "url": "https://jonathannen.com/principles-of-loop-engineering/",
-        "discussion": "https://news.ycombinator.com/item?id=50903585"
-      },
-      {
-        "name": "Joseph Liu",
-        "title": "两个大模型 SDK 为何让 Go 程序增大 75 MB？",
-        "summary": "Joseph Liu 在自己的项目中测得，Anthropic 和 OpenAI 的 Go SDK 合计让可执行文件增大约 75 MB。他分析了 Go 链接器为何未能移除部分未使用的代码，并在只需基础功能的场景下改用直接 HTTP 请求。",
-        "url": "https://jo3-l.dev/posts/chonky-sdk/",
-        "discussion": "https://news.ycombinator.com/item?id=50906767"
+        "name": "Meta",
+        "title": "Muse Ember 1.1 面向大批量智能体子任务",
+        "summary": "Meta 建议让较大的模型负责规划，再把局部代码修改、工具调用和文档信息提取等任务交给 Muse Ember 1.1 并行处理。该模型支持文本、图像、音频和视频输入。",
+        "url": "https://dev.meta.ai/models/muse-ember",
+        "discussion": "https://news.ycombinator.com/item?id=50925648"
       }
     ]
   }

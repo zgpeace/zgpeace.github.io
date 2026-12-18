@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "items": [
       {
-        "name": "vllm-project/vllm-ascend",
-        "title": "在昇腾 NPU 上用 vLLM 部署模型",
-        "summary": "社区维护的 vLLM Ascend 插件支持在华为昇腾 NPU 上运行混合专家（MoE）、向量嵌入和多模态模型。项目文档要求插件与 vLLM 版本一致，并列出了配套的 CANN 和 PyTorch 版本。",
-        "url": "https://github.com/vllm-project/vllm-ascend"
+        "name": "google-gemini/gemini-skills",
+        "title": "给编程智能体补充 Gemini API 开发指南",
+        "summary": "这套技能覆盖 Python 和 TypeScript SDK 的流式响应、函数调用和结构化输出。另有专门的 RAG 指南，介绍如何用 Gemini 嵌入模型和文件搜索实现检索、筛选与来源标注。",
+        "url": "https://github.com/google-gemini/gemini-skills"
       },
       {
-        "name": "jamwithai/production-agentic-rag-course",
-        "title": "从关键词检索到智能体，搭建 arXiv 论文助手",
-        "summary": "这套实战课程先用 BM25 检索论文，再引入向量检索，将两种方法结合起来。后续示例展示了如何接入本地大模型、用 Langfuse 追踪请求，并用 LangGraph 编排检索流程。",
-        "url": "https://github.com/jamwithai/production-agentic-rag-course"
+        "name": "mattpocock/skills",
+        "title": "把需求讨论整理成规格和开发任务",
+        "summary": "Matt Pocock 的技能集能把对话整理成规格说明，发布到项目的议题跟踪系统。执行整份规格时，智能体可按任务依赖安排多个子智能体并行开发，最后统一审查代码。",
+        "url": "https://github.com/mattpocock/skills"
       },
       {
-        "name": "openai/plugins",
-        "title": "用官方示例学习开发 Codex 插件",
-        "summary": "OpenAI 以 Figma、Notion 和 iOS 开发等场景为例，展示了 Codex 插件的目录结构。开发者可以对照示例，了解如何在同一个插件中组织技能、MCP 配置和智能体。",
-        "url": "https://github.com/openai/plugins"
+        "name": "obra/superpowers",
+        "title": "Superpowers 让编程智能体先写测试再改代码",
+        "summary": "开发者确认方案后，智能体在独立的 Git 工作区里先跑一遍现有测试，再为新功能写出会失败的测试。开发者可选择让子智能体逐项实现并接受审查，或在同一会话中完成后统一审查。",
+        "url": "https://github.com/obra/superpowers"
       },
       {
-        "name": "heygen-com/hyperframes",
-        "title": "让编程智能体用网页代码剪视频",
-        "summary": "HyperFrames 把 HTML、CSS、JavaScript 和媒体素材渲染成 MP4。用户可以让 Claude Code 或 Codex 在原项目里调整字幕和剪辑节奏，也能用命令行在本地渲染。",
-        "url": "https://github.com/heygen-com/hyperframes"
+        "name": "Zaneris/passenger",
+        "title": "Passenger 让智能体在 .NET 项目中调试和分析性能",
+        "summary": "这款跨平台 C# 和 .NET 开发环境通过 MCP 提供构建、测试、调试和性能分析工具，供 Codex、Claude Code 等调用。开发者还可以从异常发生处回看调用过程和当时的变量值。",
+        "url": "https://github.com/Zaneris/passenger"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "items": [
       {
-        "name": "arXiv",
-        "title": "ArchEval 测试编程智能体能否改进计算机架构",
-        "summary": "研究团队用 15 项架构设计任务评测了 6 个编程智能体。多数试验中，智能体能写出功能正确的实现，但面对智能体此前未见过的改进版基线，没有一个智能体能在超过半数的试验中胜出。",
-        "url": "https://arxiv.org/abs/2612.21142",
-        "discussion": "https://news.ycombinator.com/item?id=50925475"
+        "name": "Mistral AI",
+        "title": "Mistral 5 Nano 和 Flash 开放预览版权重",
+        "summary": "据 Mistral 介绍，Nano 的总参数量为 950 亿，每个词元激活约 70 亿参数，可在单张 NVIDIA Hopper GPU 上运行。Flash 的总参数量为 4220 亿，每个词元激活约 240 亿参数。",
+        "url": "https://mistral.ai/news/mistral-5/",
+        "discussion": "https://news.ycombinator.com/item?id=50940325"
       },
       {
-        "name": "Google DeepMind",
-        "title": "Gemini Live Duplex 1 能边说边听、同时看画面",
-        "summary": "据 Google 介绍，Duplex 1 在说话时仍能接收语音和视频，用户可以随时插话。该模型主要针对英语优化，同期发布的 Gemini Live 1 则面向多语言语音智能体。",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-        "discussion": "https://news.ycombinator.com/item?id=50925298"
+        "name": "Mojo",
+        "title": "Mojo 1.3.0 支持在编译时计算更多 GPU 数学函数",
+        "summary": "在 NVIDIA 和 AMD GPU 内核中，开发者可让编译器预先计算常量的平方根、平方根倒数和指数等。新版还支持在未安装 Metal 工具链的主机上构建 Apple GPU 内核。",
+        "url": "https://mojolang.org/releases/v1.3.0/",
+        "discussion": "https://news.ycombinator.com/item?id=50940786"
       },
       {
-        "name": "saadkamal/opensky",
-        "title": "Opensky 支持离线语音操控桌面",
-        "summary": "Opensky 可按语音或文字指令跨窗口点击、滚动和输入，支持 macOS、Windows 和 Linux。按项目文档，用户可用 Ollama 运行本地视觉模型，再配合 Whisper 离线识别语音。",
-        "url": "https://github.com/saadkamal/opensky",
-        "discussion": "https://news.ycombinator.com/item?id=50920909"
+        "name": "Anthropic",
+        "title": "Claude Conjectures 公开待验证的科研假设",
+        "summary": "Anthropic 团队用 Claude 从公开科学数据中寻找规律，筛选出一批生物学假设供研究人员验证。团队宣布将提供总额最高 1 亿美元的研究资助，这些假设仍需后续研究检验。",
+        "url": "https://www.anthropic.com/conjectures",
+        "discussion": "https://news.ycombinator.com/item?id=50938868"
       },
       {
-        "name": "Meta",
-        "title": "Muse Ember 1.1 面向大批量智能体子任务",
-        "summary": "Meta 建议让较大的模型负责规划，再把局部代码修改、工具调用和文档信息提取等任务交给 Muse Ember 1.1 并行处理。该模型支持文本、图像、音频和视频输入。",
-        "url": "https://dev.meta.ai/models/muse-ember",
-        "discussion": "https://news.ycombinator.com/item?id=50925648"
+        "name": "lukstei.com",
+        "title": "DeepSeek Harness 插件用看板管理多个编程智能体",
+        "summary": "这套插件支持并行跟踪多个会话，用摘要把长任务交给新会话继续处理。开发者还能在会话内审查 Git 提交，把具体代码行反馈给智能体，并用 YAML 重复执行多步流程。",
+        "url": "https://lukstei.com/dsh-plugins/",
+        "discussion": "https://news.ycombinator.com/item?id=50943885"
       }
     ]
   }

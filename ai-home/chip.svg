@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#95dcff"/><stop offset=".045" stop-color="#2177ff"/><stop offset=".26" stop-color="#1256e2"/>
+      <stop offset=".43" stop-color="#599aff"/><stop offset=".489" stop-color="#92defc"/><stop offset=".5" stop-color="#caffff"/>
+      <stop offset=".514" stop-color="#519aff"/><stop offset=".56" stop-color="#1e51d4"/><stop offset=".8" stop-color="#172f99"/>
+      <stop offset=".96" stop-color="#3072f4"/><stop offset="1" stop-color="#8ceaff"/>
+    </linearGradient>
+    <linearGradient id="cap" x1=".08" y1=".2" x2=".85" y2=".85">
+      <stop stop-color="#c9f6ff"/><stop offset=".14" stop-color="#81d4ff"/><stop offset=".37" stop-color="#4097ff"/>
+      <stop offset=".69" stop-color="#2862ff"/><stop offset=".9" stop-color="#548fff"/><stop offset="1" stop-color="#80d8ff"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".2" y1="0" x2=".8" y2=".6">
+      <stop stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".51" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/>
+    </linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#1754ea" stop-opacity=".69"/><stop offset="1" stop-color="#2167ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="light"><stop stop-color="#fff"/><stop offset=".55" stop-color="#82fcff"/><stop offset="1" stop-color="#1abaff" stop-opacity="0"/></radialGradient>
+    <pattern id="mesh" width="45" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0 45 24m0-24L0 24" stroke="#fff" stroke-width=".65" opacity=".66"/>
+      <circle cx="22.5" cy="12" r="1.5" fill="#fafcff"/>
+    </pattern>
+    <pattern id="pins" width="8" height="14" patternUnits="userSpaceOnUse">
+      <rect width="3" height="12" rx="1.2" fill="#a6ebff"/>
+      <rect width="1" height="9" fill="#fff"/>
+    </pattern>
+    <path id="tile" d="M82 87Q69 80 82 73L185 18Q200 10 215 18L318 73Q331 80 318 87L215 142Q200 150 185 142Z"/>
+    <g id="layer">
+      <path d="M75.5 80V96Q75.5 100 82 103L185 158Q200 166 215 158L318 103Q324.5 100 324.5 96V80Z" fill="url(#edge)" stroke="#9adfff"/>
+      <use href="#tile" fill="url(#cap)" stroke="#edffff" stroke-width="1.5"/>
+      <use href="#tile" transform="translate(20 8) scale(.9)" stroke="#ecffff" stroke-width=".8"/>
+      <path d="M78 86 185 143Q200 151 215 143L322 86" stroke="#76feff" stroke-width="2"/>
+      <path d="M78 98 185 155Q200 163 215 155L322 98" opacity=".55" stroke="#fff" stroke-width="1"/>
+      <path d="M80 91 185 147Q200 155 215 147L320 91" opacity=".45" stroke="#1949dd" stroke-width="3"/>
+    </g>
+    <g id="wires">
+      <path d="M127 166 37 118H-20M130 156 42 109H-20M146 156 43 101H19L-5 88M102 189 39 155H20L-4 142M123 229 87 248H51L-12 281M143 238 92 265H55L-12 301M154 243 93 276H77L19 307M166 250 127 271V290L97 306M187 251 156 268V290L126 306M95 188 43 216H14L-14 231M117 203 35 247H-5" stroke="#fff" stroke-width="1.6"/>
+      <g fill="#fff"><circle cx="43" cy="216" r="2.8"/><circle cx="92" cy="265" r="2.8"/><circle cx="37" cy="118" r="3"/><circle cx="156" cy="289" r="3"/><circle cx="51" cy="248" r="3"/></g>
+    </g>
+  </defs>
+  <ellipse cx="200" cy="224" rx="171" ry="76" fill="url(#shadow)"/>
+  <path fill="url(#mesh)" opacity=".6" d="M0 300V80l200 109L400 80v220Z"/>
+  <use href="#wires"/><use href="#wires" transform="translate(400 0) scale(-1 1)"/>
+  <g transform="translate(-10 103) scale(1.05)">
+    <use href="#layer"/>
+    <rect x="0" y="0" width="105" height="11" transform="matrix(1 .534 0 1 88 92)" fill="url(#pins)"/>
+    <rect x="0" y="0" width="105" height="11" transform="matrix(-1 .534 0 1 312 92)" fill="url(#pins)"/>
+  </g>
+  <ellipse cx="200" cy="157" rx="123" ry="61" fill="url(#light)"/>
+  <use href="#layer" y="61" opacity=".85"/>
+  <ellipse cx="200" cy="115" rx="133" ry="55" fill="url(#light)"/>
+  <use href="#layer" y="10"/>
+  <use href="#tile" y="10" fill="url(#shine)"/>
+  <path d="M128 75 186 44Q200 37 214 44L272 75M117 99 186 136Q200 143 214 136L288 96" stroke="#c7fcff" opacity=".6"/>
+  <g transform="matrix(1 .534 -1 .534 200 90)" fill="white">
+    <path fill-rule="evenodd" d="M-34 24-18-24H-4L13 24H2L-1 14H-21L-24 24ZM-18 5H-4L-11-16Z"/>
+    <path d="M18-24h10v48H18z"/>
+  </g>
+  <path d="M90 76h21m-10-10v21m191 67h21m-10-10v20M146 215h16m-8-7v14" stroke="#fff"/>
+  <ellipse cx="101" cy="76" rx="13" ry="4" fill="url(#light)"/>
+  <ellipse cx="303" cy="154" rx="13" ry="4" fill="url(#light)"/>
+</svg>

@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "items": [
       {
-        "name": "google-gemini/gemini-skills",
-        "title": "给编程智能体补充 Gemini API 开发指南",
-        "summary": "这套技能覆盖 Python 和 TypeScript SDK 的流式响应、函数调用和结构化输出。另有专门的 RAG 指南，介绍如何用 Gemini 嵌入模型和文件搜索实现检索、筛选与来源标注。",
-        "url": "https://github.com/google-gemini/gemini-skills"
+        "name": "vllm-project/vllm-ascend",
+        "title": "vLLM Ascend 让昇腾 NPU 支持多种模型推理",
+        "summary": "社区维护的插件将昇腾硬件适配与 vLLM 主框架分开。开发者可用它在昇腾 NPU 上部署混合专家（MoE）模型、向量嵌入模型和多模态大模型。",
+        "url": "https://github.com/vllm-project/vllm-ascend"
       },
       {
-        "name": "mattpocock/skills",
-        "title": "把需求讨论整理成规格和开发任务",
-        "summary": "Matt Pocock 的技能集能把对话整理成规格说明，发布到项目的议题跟踪系统。执行整份规格时，智能体可按任务依赖安排多个子智能体并行开发，最后统一审查代码。",
-        "url": "https://github.com/mattpocock/skills"
+        "name": "NVIDIA/physicsnemo",
+        "title": "PhysicsNeMo 把单个高分辨率样本拆到多张 GPU 上训练",
+        "summary": "NVIDIA 的物理机器学习框架提供天气预报、空气动力学等训练示例。遇到单卡放不下的样本时，可用 ShardTensor 按空间区域切分，再与 DDP 或 FSDP2 配合训练。",
+        "url": "https://github.com/NVIDIA/physicsnemo"
       },
       {
-        "name": "obra/superpowers",
-        "title": "Superpowers 让编程智能体先写测试再改代码",
-        "summary": "开发者确认方案后，智能体在独立的 Git 工作区里先跑一遍现有测试，再为新功能写出会失败的测试。开发者可选择让子智能体逐项实现并接受审查，或在同一会话中完成后统一审查。",
-        "url": "https://github.com/obra/superpowers"
+        "name": "unitycatalog/unitycatalog",
+        "title": "Unity Catalog 让智能体按权限查询业务术语",
+        "summary": "Unity Ontology 原型通过 MCP 提供业务定义和关联数据的查询接口。它会根据调用者有权读取的数据表，筛选返回的页面链接和知识片段。",
+        "url": "https://github.com/unitycatalog/unitycatalog"
       },
       {
-        "name": "Zaneris/passenger",
-        "title": "Passenger 让智能体在 .NET 项目中调试和分析性能",
-        "summary": "这款跨平台 C# 和 .NET 开发环境通过 MCP 提供构建、测试、调试和性能分析工具，供 Codex、Claude Code 等调用。开发者还可以从异常发生处回看调用过程和当时的变量值。",
-        "url": "https://github.com/Zaneris/passenger"
+        "name": "openai/plugins",
+        "title": "用 OpenAI 的示例学习开发 Codex 插件",
+        "summary": "示例涵盖 Figma 设计协作、SwiftUI 性能调试和网页部署。开发者可以对照实际目录，了解如何用插件清单把技能、智能体和 MCP 工具组织在一起。",
+        "url": "https://github.com/openai/plugins"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "items": [
       {
-        "name": "Mistral AI",
-        "title": "Mistral 5 Nano 和 Flash 开放预览版权重",
-        "summary": "据 Mistral 介绍，Nano 的总参数量为 950 亿，每个词元激活约 70 亿参数，可在单张 NVIDIA Hopper GPU 上运行。Flash 的总参数量为 4220 亿，每个词元激活约 240 亿参数。",
-        "url": "https://mistral.ai/news/mistral-5/",
-        "discussion": "https://news.ycombinator.com/item?id=50940325"
+        "name": "V3sr/chonk.cpp",
+        "title": "单张 RTX 3090 如何运行 Mistral 5 Nano",
+        "summary": "chonk.cpp 把专家权重放在系统内存中，在显存里缓存常用专家。作者用 24 GB 显存和 64 GB 系统内存测试，输入 4096 个词元的重复文本、生成 128 个词元，三次解码速度的中位数为每秒 107.9 个词元，不含预填充。",
+        "url": "https://github.com/V3sr/chonk.cpp",
+        "discussion": "https://news.ycombinator.com/item?id=50956530"
       },
       {
-        "name": "Mojo",
-        "title": "Mojo 1.3.0 支持在编译时计算更多 GPU 数学函数",
-        "summary": "在 NVIDIA 和 AMD GPU 内核中，开发者可让编译器预先计算常量的平方根、平方根倒数和指数等。新版还支持在未安装 Metal 工具链的主机上构建 Apple GPU 内核。",
-        "url": "https://mojolang.org/releases/v1.3.0/",
-        "discussion": "https://news.ycombinator.com/item?id=50940786"
+        "name": "Google Developers Blog",
+        "title": "LiteRT 支持在苹果神经网络引擎上运行 Gemma 4",
+        "summary": "谷歌在搭载 M4 Pro 的 MacBook Pro 上测试了 Gemma 4 E2B，把 1.6 万个词元的文档压缩为约 128 个词元的摘要。据谷歌测算，扣除空闲功耗后，改用 Core AI 调用神经网络引擎，芯片能耗约为使用默认 Metal GPU 后端时的 1/13。",
+        "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+        "discussion": "https://news.ycombinator.com/item?id=50952346"
       },
       {
-        "name": "Anthropic",
-        "title": "Claude Conjectures 公开待验证的科研假设",
-        "summary": "Anthropic 团队用 Claude 从公开科学数据中寻找规律，筛选出一批生物学假设供研究人员验证。团队宣布将提供总额最高 1 亿美元的研究资助，这些假设仍需后续研究检验。",
-        "url": "https://www.anthropic.com/conjectures",
-        "discussion": "https://news.ycombinator.com/item?id=50938868"
+        "name": "Hamel’s Blog",
+        "title": "警告写对了，为什么 DeepSWE 仍判失败？",
+        "summary": "Hamel Husain 和 Antaripa Saha 发现，一道题只要求对错误配置发出警告，评分器却要求警告中必须出现 invalid。两人建议查看智能体的执行记录，逐项对照题目要求和评分规则。",
+        "url": "https://hamel.dev/blog/posts/benchmarks/",
+        "discussion": "https://news.ycombinator.com/item?id=50948647"
       },
       {
-        "name": "lukstei.com",
-        "title": "DeepSeek Harness 插件用看板管理多个编程智能体",
-        "summary": "这套插件支持并行跟踪多个会话，用摘要把长任务交给新会话继续处理。开发者还能在会话内审查 Git 提交，把具体代码行反馈给智能体，并用 YAML 重复执行多步流程。",
-        "url": "https://lukstei.com/dsh-plugins/",
-        "discussion": "https://news.ycombinator.com/item?id=50943885"
+        "name": "OpenAI",
+        "title": "GPT-Live-1.2 支持实时视频双向对话",
+        "summary": "据 OpenAI 介绍，模型可在说话时继续接收语音和视频，用户能在操作过程中插话，也能共享手机屏幕请它逐步讲解。开发者可通过 API 接入全双工视频功能。",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+        "discussion": "https://news.ycombinator.com/item?id=50953208"
       }
     ]
   }

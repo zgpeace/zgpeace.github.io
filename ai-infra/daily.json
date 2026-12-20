@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "items": [
       {
-        "name": "vllm-project/vllm-ascend",
-        "title": "vLLM Ascend 让昇腾 NPU 支持多种模型推理",
-        "summary": "社区维护的插件将昇腾硬件适配与 vLLM 主框架分开。开发者可用它在昇腾 NPU 上部署混合专家（MoE）模型、向量嵌入模型和多模态大模型。",
-        "url": "https://github.com/vllm-project/vllm-ascend"
+        "name": "antirez/ds4",
+        "title": "DwarfStar 在本地运行 DeepSeek 和 Mistral 模型",
+        "summary": "DwarfStar 支持 Metal、CUDA 和 ROCm，各平台可运行的模型有所不同。部署时需选用项目提供的 GGUF 文件，内存有限的 Mac 还可从 SSD 流式加载权重。",
+        "url": "https://github.com/antirez/ds4"
       },
       {
-        "name": "NVIDIA/physicsnemo",
-        "title": "PhysicsNeMo 把单个高分辨率样本拆到多张 GPU 上训练",
-        "summary": "NVIDIA 的物理机器学习框架提供天气预报、空气动力学等训练示例。遇到单卡放不下的样本时，可用 ShardTensor 按空间区域切分，再与 DDP 或 FSDP2 配合训练。",
-        "url": "https://github.com/NVIDIA/physicsnemo"
+        "name": "HiveForensics-AI/knolo-core",
+        "title": "Knolo 让多个智能体核对所用的知识版本",
+        "summary": "一个智能体可将资料打包成知识镜像，另一个在本地挂载后用摘要值核对版本。查询回执可追溯检索时使用的资料，但无法证明资料中的说法属实。",
+        "url": "https://github.com/HiveForensics-AI/knolo-core"
       },
       {
-        "name": "unitycatalog/unitycatalog",
-        "title": "Unity Catalog 让智能体按权限查询业务术语",
-        "summary": "Unity Ontology 原型通过 MCP 提供业务定义和关联数据的查询接口。它会根据调用者有权读取的数据表，筛选返回的页面链接和知识片段。",
-        "url": "https://github.com/unitycatalog/unitycatalog"
+        "name": "sickn33/agentic-awesome-skills",
+        "title": "AAS Core 可在安装智能体技能前预览改动",
+        "summary": "开发者可以在本地搜索技能目录，让编程智能体按任务挑选技能，再检查清单并预览安装计划。项目方提醒，清单校验只检查标识和结构，技能是否适用和安全仍需审查。",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
       {
-        "name": "openai/plugins",
-        "title": "用 OpenAI 的示例学习开发 Codex 插件",
-        "summary": "示例涵盖 Figma 设计协作、SwiftUI 性能调试和网页部署。开发者可以对照实际目录，了解如何用插件清单把技能、智能体和 MCP 工具组织在一起。",
-        "url": "https://github.com/openai/plugins"
+        "name": "fastrepl/anarlog",
+        "title": "anarlog 可在本地转写会议并保存笔记",
+        "summary": "这款开源工具从设备采集会议音频，无需机器人入会，笔记保存在本地 SQLite 数据库。支持的设备可用 Whisper 批量转写，也可接入兼容 OpenAI 接口的本地模型服务。",
+        "url": "https://github.com/fastrepl/anarlog"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "items": [
       {
-        "name": "V3sr/chonk.cpp",
-        "title": "单张 RTX 3090 如何运行 Mistral 5 Nano",
-        "summary": "chonk.cpp 把专家权重放在系统内存中，在显存里缓存常用专家。作者用 24 GB 显存和 64 GB 系统内存测试，输入 4096 个词元的重复文本、生成 128 个词元，三次解码速度的中位数为每秒 107.9 个词元，不含预填充。",
-        "url": "https://github.com/V3sr/chonk.cpp",
-        "discussion": "https://news.ycombinator.com/item?id=50956530"
+        "name": "Anthropic",
+        "title": "Anthropic 计划从下一款 Opus 起限制大模型预训练研究",
+        "summary": "Anthropic 表示，限制范围包括大语言模型预训练所用的数据、分词器、模型架构、优化器和规模扩展研究。按目前公布的计划，下一款 Opus 仍可协助大多数强化学习和计算内核开发工作。",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "discussion": "https://news.ycombinator.com/item?id=50960304"
       },
       {
-        "name": "Google Developers Blog",
-        "title": "LiteRT 支持在苹果神经网络引擎上运行 Gemma 4",
-        "summary": "谷歌在搭载 M4 Pro 的 MacBook Pro 上测试了 Gemma 4 E2B，把 1.6 万个词元的文档压缩为约 128 个词元的摘要。据谷歌测算，扣除空闲功耗后，改用 Core AI 调用神经网络引擎，芯片能耗约为使用默认 Metal GPU 后端时的 1/13。",
-        "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
-        "discussion": "https://news.ycombinator.com/item?id=50952346"
+        "name": "Lukas Schwab",
+        "title": "比较模型 API 成本，一次任务要花多少钱？",
+        "summary": "Lukas Schwab 用 Artificial Analysis 的评测数据对比模型得分和单项任务的平均成本。他指出，即使词元单价相同，不同模型完成同一任务所消耗的词元数也可能让账单相差很大。",
+        "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+        "discussion": "https://news.ycombinator.com/item?id=50971112"
       },
       {
-        "name": "Hamel’s Blog",
-        "title": "警告写对了，为什么 DeepSWE 仍判失败？",
-        "summary": "Hamel Husain 和 Antaripa Saha 发现，一道题只要求对错误配置发出警告，评分器却要求警告中必须出现 invalid。两人建议查看智能体的执行记录，逐项对照题目要求和评分规则。",
-        "url": "https://hamel.dev/blog/posts/benchmarks/",
-        "discussion": "https://news.ycombinator.com/item?id=50948647"
+        "name": "Ask HN",
+        "title": "算力有限，个人怎样参与开放模型的改进？",
+        "summary": "有参与者建议选用公开了数据和训练流程的小模型，在消费级 GPU 上做参数高效微调（PEFT），集中改善一种行为。也有人分享了整理自然语言推断数据集、训练模型并在 Hugging Face 发布的经验。",
+        "url": "https://news.ycombinator.com/item?id=50960937",
+        "discussion": "https://news.ycombinator.com/item?id=50960937"
       },
       {
-        "name": "OpenAI",
-        "title": "GPT-Live-1.2 支持实时视频双向对话",
-        "summary": "据 OpenAI 介绍，模型可在说话时继续接收语音和视频，用户能在操作过程中插话，也能共享手机屏幕请它逐步讲解。开发者可通过 API 接入全双工视频功能。",
-        "url": "https://openai.com/index/introducing-gpt-live-1-2/",
-        "discussion": "https://news.ycombinator.com/item?id=50953208"
+        "name": "Manifold",
+        "title": "Chicane 用诱饵页面识别自动化攻击行为",
+        "summary": "这款开源防御工具把命中规则的请求引向存有虚构数据的诱饵页面，网站团队可以观察智能体试图读写哪些记录。Manifold 仅对每个模型各做了一次启用和停用诱饵的测试，结果不足以推断普遍防护效果。",
+        "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+        "discussion": "https://news.ycombinator.com/item?id=50967788"
       }
     ]
   }

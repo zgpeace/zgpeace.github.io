@@ -80,21 +80,26 @@
   }
 
   // The published course and reader remain the source of truth for individual titles.
-  const topics = [
+  const series = {name:'AI 趋势与应对',entries:[
+    {tag:'第 02 册',title:'Agent 规模化生产力',note:'让一个人有效管理更多智能体 安全 防御 Agent AI Infra 效率',url:'/ai-decks/agent-productivity/'},
+    {tag:'第 03 册',title:'AI 时代的安全风险与防御',note:'理解攻击面扩张，控制风险与影响半径 安全 防御 Agent AI Infra 效率',url:'/ai-decks/agent-security/'},
+    {tag:'第 04 册',title:'Agent Control Plane',note:'把高效协作和安全治理统一成工程系统 安全 防御 Agent AI Infra 效率',url:'/ai-decks/agent-control-plane/'}
+  ]};
+  const topics = [series,
     {name:'AI 实验课', entries:[
-      [1,'推理压测、质量与成本'], [31,'推理引擎与显存'], [61,'GPU 编程与性能分析'],
-      [91,'分布式训练与恢复'], [121,'强化学习基础设施'], [151,'部署、可靠性与开源']
+      [1,'推理、队列与调度'], [31,'多 Agent 编排'], [61,'评测与可观测性'],
+      [91,'身份、权限与隔离'], [121,'AI 防御与恢复'], [151,'Agent Control Plane']
     ].map(([n,title],i) => ({tag:'阶段 '+(i+1),title,url:plan+'#D'+String(n).padStart(3,'0')}))},
     {name:'LLM 后训练进化指南',entries:[
-      [1,'模型基础'],[11,'后训练算法'],[21,'训练工程'],[28,'推理模型'],[37,'提示词与验证'],
-      [42,'Agent 与 Harness'],[50,'Ontology 本体'],[60,'智能体与银行对账'],[65,'AI 的极限与职业']
+      [1,'模型基础'],[15,'后训练算法'],[25,'训练工程'],[32,'推理模型'],[41,'提示词与验证'],
+      [46,'Agent 与 Harness'],[54,'Ontology 本体'],[64,'智能体与银行对账'],[69,'AI 的极限与职业']
     ].map(([n,title]) => ({tag:'P'+String(n).padStart(2,'0'),title,url:reader(n)}))}
   ];
   let experiments = [], pages = [], headlines = [], indexing = false;
   async function loadLessons() {
     const text = await request(plan+'plan.js');
     // Read the array literal as JSON without executing the course script.
-    const months = JSON.parse(text.slice(text.indexOf('['),text.lastIndexOf(']')+1));
+    const months = JSON.parse(text.match(/^window\.infraPlan\s*=\s*(.+);\s*$/m)[1]);
     experiments = months.flatMap(md => Array.from(md.matchAll(/^- \[.\] (D\d{3}) · [\d-]+ · (.+)$/gm),
       ([,tag,title])=>({tag,title,url:plan+'materials.html#'+tag})));
   }
@@ -116,7 +121,7 @@
   function results() {
     const term = query.value.trim().toLowerCase();
     const groups = term ? [
-      {name:'AI 实验课',entries:experiments}, {name:'课件',entries:pages},
+      series, {name:'AI 实验课',entries:experiments}, {name:'课件',entries:pages},
       {name:'AI 早报',entries:headlines}
     ] : topics;
     const list = $('results');

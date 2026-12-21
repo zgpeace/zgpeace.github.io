@@ -272,7 +272,7 @@ function tick(){
 $('timer').onclick=()=>{if(end){tick();end=0;clearInterval(handle)}else{end=Date.now()+left*1000;handle=setInterval(tick,500)}tick()};
 // 学习资料和共建入口统一指向课程仓库，打卡数据不会随链接发送。
 $('news').href=tree+'radar';$('git').href=tree;
-for(const [name,href] of [['GitHub · 完整学习路线',tree],['项目 · 1、3、5 个 Agent 对照',docs+'PROJECT.md'],['选修 · GPU、分布式与强化学习',docs+'RESOURCES.md#选修'],['课程、论文与源码',docs+'RESOURCES.md'],['公开打卡与讨论',docs+'CHECKIN.md'],['推荐资源与认领专题',docs+'CONTRIBUTING.md']]){
+for(const [name,href] of [['课件 · Agent 规模化生产力','/ai-decks/agent-productivity/'],['课件 · AI 安全风险与防御','/ai-decks/agent-security/'],['课件 · Agent Control Plane','/ai-decks/agent-control-plane/'],['GitHub · 完整学习路线',tree],['项目 · 1、3、5 个 Agent 对照',docs+'PROJECT.md'],['选修 · GPU、分布式与强化学习',docs+'RESOURCES.md#选修'],['课程、论文与源码',docs+'RESOURCES.md'],['公开打卡与讨论',docs+'CHECKIN.md'],['推荐资源与认领专题',docs+'CONTRIBUTING.md']]){
  const a=document.createElement('a');a.textContent=name;a.href=href;a.target='_blank';a.rel='noopener';const arrow=document.createElement('span');arrow.textContent='↗';a.append(arrow);$('links').append(a)
 }
 render();refresh(plan[selected].q);

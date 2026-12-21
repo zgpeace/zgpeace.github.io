@@ -30,7 +30,8 @@ function show(n,update=true){
  page=Math.min(pages.length,Math.max(n,1));
  const [title,note]=pages[page-1];
  el('title').textContent=title;el('caption').textContent=note;
- el('part').textContent=(page===2||page===3)?'01 / TOKEN 与人机协作':page<=10?'01 / 模型基础':page<=20?'02 / 算法对照':page<=27?'03 / 训练工程':page<=36?'04 / 推理与前沿':page<=41?'04 / 提示词与验证':page<=49?'05 / AGENT 与 HARNESS　·　架构图解':page<=53?'06 / ONTOLOGY　·　起源与演进':page<=59?'06 / ONTOLOGY　·　建模与应用':page<=63?'06 / ONTOLOGY　·　金融案例':page===64?'06 / ONTOLOGY　·　未来展望':page<=69?'07 / AI 的发展与边界':'07 / 个人与公司的选择';
+ const originalPage=page>=6?page-4:page;
+ el('part').textContent=(page>=2&&page<=5)?'01 / AGENT 规模与协作':(originalPage===2||originalPage===3)?'01 / TOKEN 与人机协作':originalPage<=10?'01 / 模型基础':originalPage<=20?'02 / 算法对照':originalPage<=27?'03 / 训练工程':originalPage<=36?'04 / 推理与前沿':originalPage<=41?'04 / 提示词与验证':originalPage<=49?'05 / AGENT 与 HARNESS　·　架构图解':originalPage<=53?'06 / ONTOLOGY　·　起源与演进':originalPage<=59?'06 / ONTOLOGY　·　建模与应用':originalPage<=63?'06 / ONTOLOGY　·　金融案例':originalPage===64?'06 / ONTOLOGY　·　未来展望':originalPage<=69?'07 / AI 的发展与边界':'07 / 个人与公司的选择';
  // 原稿和架构图共用放大入口，浏览器按需加载图片。
  cards.forEach((card,i)=>card.hidden=i!==page-1);
  const image=cards[page-1].querySelector('img');
@@ -38,7 +39,7 @@ function show(n,update=true){
  if(image)el('full').href=image.src;
  el('count').textContent=num(page)+' / '+pages.length;
  el('prev').disabled=page===1;el('next').disabled=page===pages.length;
- if(update)history.replaceState(null,'','?slide='+page+'#reader');
+ if(update)history.replaceState(null,'','?slide='+page+'&edition=76#reader');
  menu();
 }
 // 展开后重新定位当前页。收起时保留本次搜索，刷新页面则恢复收起状态。
@@ -69,7 +70,10 @@ document.addEventListener('keydown',e=>{
 // 旧版链接使用 p，保留原来的内容定位。
 const query=new URLSearchParams(location.search),legacy=parseInt(query.get('p'))||1;
 const previous=parseInt(query.get('page'))||(legacy>1?legacy+2:legacy);
-show(parseInt(query.get('slide'))||(previous>36?previous+5:previous),false);
+const requestedSlide=parseInt(query.get('slide'));
+const oldSlide=requestedSlide||(previous>36?previous+5:previous);
+// 旧版分享链接继续定位原内容，新版页码通过 edition=76 区分。
+show(requestedSlide&&query.get('edition')==='76'?requestedSlide:oldSlide>1?oldSlide+4:oldSlide,false);
 function togglePDF(open){
  el('pdfPanel').hidden=!open;
  el('pdfToggle').setAttribute('aria-expanded',String(open));

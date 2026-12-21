@@ -14,7 +14,7 @@ table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}td,th
 details{margin:14px 0;background:#f1f4ff;padding:12px;border-radius:10px}footer{margin:24px 0;color:#525e7b}code{overflow-wrap:anywhere}
 
 </style>
-<link rel="stylesheet" href="workshop.css?v=lab180c">
+<link rel="stylesheet" href="workshop.css?v=agent180-1222">
 <main>
 <nav><a id="back" href="./">← 返回打卡</a><span><a id="before">前一天</a>　<a id="after">后一天</a></span></nav>
 <p id="error" hidden>任务编号无效，请从打卡页选择 D001 到 D180。</p>
@@ -45,17 +45,19 @@ details{margin:14px 0;background:#f1f4ff;padding:12px;border-radius:10px}footer{
 <p id="stretch"></p>
 <div class="success"><strong>核对结果</strong><p id="proof"></p></div>
 <details id="challengeBox"><summary>本周技术对照 · 选做</summary><p id="tryit"></p><a id="weekSource" target="_blank" rel="noopener"></a></details>
+<details id="projectBox"><summary id="projectTitle">本阶段作品</summary><p id="outcome"></p>
+<div class="labHeader"><a id="replayLab" target="_blank" rel="noopener">在 Colab 回放 15 张模拟工单 ↗</a><a target="_blank" rel="noopener" href="https://github.com/zgpeace/AgentToybox/blob/main/AI-Infra/PROJECT.md">查看验收标准 ↗</a></div></details>
 <div class="labHeader labLinks"><a id="notebook" target="_blank" rel="noopener">完整 Notebook ↗</a><a target="_blank" rel="noopener" href="https://github.com/zgpeace/AgentToybox/blob/main/AI-Infra/labs/tiny_lm.md">CPU 小模型实战 ↗</a></div>
 </div>
 </article>
 <nav><a id="record"></a><a id="planLink" target="_blank" rel="noopener">查看阶段计划 ↗</a></nav>
-<footer>AI Infra · 180 天挑战</footer></div>
+<footer>AI Infra · 180 天多 Agent 协作与安全</footer></div>
 </main>
-<script src="plan.js?v=lab180c"></script>
-<script src="lessons.js?v=lab180c"></script>
-<script src="visuals.js?v=lab180c"></script>
-<script src="lesson-ui.js?v=lab180c"></script>
-<script src="app.js?v=lab180c"></script>
+<script src="plan.js?v=agent180-1222"></script>
+<script src="lessons.js?v=agent180-1222"></script>
+<script src="visuals.js?v=agent180-1222"></script>
+<script src="lesson-ui.js?v=agent180-1222"></script>
+<script src="app.js?v=agent180-1222"></script>
 <script>
 function showSheet(){
  const m=location.hash.match(/^#D(\d{3})$/i), item=m&&plan[+m[1]];

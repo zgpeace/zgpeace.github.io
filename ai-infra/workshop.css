@@ -50,3 +50,18 @@
  #workshop pre{font-size:12px}
  #workshop .labHeader{font-size:12px}
 }
+
+#phases{margin-top:16px}
+.phaseGroup{border-top:1px solid #e7eaf3;padding:5px 0}
+.phaseGroup summary{cursor:pointer;line-height:1.5;padding:10px 0;color:#2a3563;font-size:15px}
+.phaseGroup summary small{float:right;font:12px/22px var(--mono);color:#626f88}
+.phaseGroup[open] summary{color:#4348c2}
+.phaseGroup p{font-size:13px;color:#536481;margin:0 0 6px}
+.unitJump{display:flex;gap:12px;align-items:baseline;text-align:left;width:100%;padding:9px;border-radius:7px;font-size:14px}
+.unitJump small{font:12px/1.5 var(--mono);color:#51648b}
+.unitJump.inUnit,.unitJump:hover{background:#edf0ff;color:#333fc5}
+@media(max-width:450px){
+  .phaseGroup summary{font-size:14px}
+  .phaseGroup summary small{float:none;display:block;margin-left:1.4em}
+  .unitJump{padding:9px 2px;font-size:13px;gap:7px}
+}

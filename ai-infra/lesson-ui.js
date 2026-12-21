@@ -87,6 +87,10 @@ function renderLesson(item){
   $('weekTag').textContent='W'+pad(unitNumber,3)+' · 参数实验 · 教学模拟';
   $('workBox').open=false;$('answerBox').open=false;
   $('challengeBox').open=false;
+  $('projectTitle').textContent='M'+q+' 阶段作品 · '+window.coursePhases[q-1];
+  $('outcome').textContent=window.courseOutcomes[q-1];
+  $('replayLab').href=d.url.split('#')[0]+'#scrollTo=project-replay';
+  $('projectBox').open=!w;
   paintExperiment(unitNumber);
 }
 

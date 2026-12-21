@@ -11,7 +11,7 @@ function local(){const d=new Date();return [d.getFullYear(),pad(d.getMonth()+1),
 const idFor=s=>1+(Date.parse(s+'T00:00:00Z')-epoch)/ms;
 const current=()=>Math.max(1,Math.min(length,idFor(local())));
 const monthIndex=n=>{const s=day(n);return (+s.slice(0,4)-2026)*12+Number(s.slice(5,7))-12};
-const labels=['推理压测、质量与成本', '推理引擎与显存', 'GPU 编程与性能分析', '分布式训练与恢复', '强化学习基础设施', '部署、可靠性与开源'];
+const labels=window.coursePhases;
 // 逐行解析阶段文件。每条任务继承最近的周标题、主题和资料链接。
 function parse(md,q){
  let w=0,name='',url='',items=[];
@@ -190,11 +190,22 @@ $('pm').onclick=()=>{month--;calendar()};$('nm').onclick=()=>{month++;calendar()
 $('resume').onclick=()=>{const x=plan.slice(1).find(i=>!records[i.n]);if(x)select(x.n,true);else toast('180 项任务已完成！')};
 // 每阶段固定 30 天，编号从 1 起算。
 $('browse').onclick=()=>{
- popup('学习路线 · 180 天','<p>选择阶段，或输入任务编号跳转。</p><form class="row" id="jump"><input aria-label="任务编号" id="jumpn" type="number" inputmode="numeric" min="1" max="180" required placeholder="1 – 180"><button class="pill">前往</button></form><div id="phases"></div>');
+ popup('多 Agent 协作与安全','<p>180 天 · 每天 60 分钟。选择阶段查看单元与作品，或直接输入任务编号。D011 起为新版课程，原记录按编号保留。</p><form class="row" id="jump"><input aria-label="任务编号" id="jumpn" type="number" inputmode="numeric" min="1" max="180" required placeholder="1 – 180"><button class="pill">前往</button></form><div id="phases"></div>');
  $('jump').onsubmit=e=>{e.preventDefault();select(Number($('jumpn').value),true)};
  labels.forEach((title,i)=>{
-  const b=document.createElement('button'),begin=i*30+1,end=begin+29;b.className='phase spread';
-  b.innerHTML='<span>M'+(i+1)+'　'+title+'</span><small>'+code(begin)+' – '+code(end)+'</small>';b.onclick=()=>select(begin);$('phases').append(b)
+  const group=labNode('details','phaseGroup'), begin=i*30+1, end=begin+29;
+  const head=labNode('summary','');
+  head.append(labNode('strong','','M'+(i+1)+'　'+title),labNode('small','',code(begin)+'–'+code(end)));
+  group.append(head,labNode('p','',window.courseOutcomes[i]));
+  for(let j=0;j<5;j++){
+    const n=begin+j*7, last=Math.min(n+6,end), item=plan[n];
+    const b=labNode('button','unitJump');
+    b.type='button';
+    b.append(labNode('small','',code(n)+'–'+code(last)),labNode('span','',j===4?'作品验收':item.name));
+    if(n<=selected&&selected<=last)b.classList.add('inUnit');
+    b.onclick=()=>select(n,true);group.append(b)
+  }
+  $('phases').append(group)
  })
 };
 // 编辑的是当前任务，实际打卡日期可以与计划日期不同。
@@ -261,7 +272,7 @@ function tick(){
 $('timer').onclick=()=>{if(end){tick();end=0;clearInterval(handle)}else{end=Date.now()+left*1000;handle=setInterval(tick,500)}tick()};
 // 学习资料和共建入口统一指向课程仓库，打卡数据不会随链接发送。
 $('news').href=tree+'radar';$('git').href=tree;
-for(const [name,href] of [['GitHub · 完整学习路线',tree],['课程、论文与源码',docs+'RESOURCES.md'],['公开打卡与讨论',docs+'CHECKIN.md'],['推荐资源与认领专题',docs+'CONTRIBUTING.md']]){
+for(const [name,href] of [['GitHub · 完整学习路线',tree],['项目 · 1、3、5 个 Agent 对照',docs+'PROJECT.md'],['选修 · GPU、分布式与强化学习',docs+'RESOURCES.md#选修'],['课程、论文与源码',docs+'RESOURCES.md'],['公开打卡与讨论',docs+'CHECKIN.md'],['推荐资源与认领专题',docs+'CONTRIBUTING.md']]){
  const a=document.createElement('a');a.textContent=name;a.href=href;a.target='_blank';a.rel='noopener';const arrow=document.createElement('span');arrow.textContent='↗';a.append(arrow);$('links').append(a)
 }
 render();refresh(plan[selected].q);

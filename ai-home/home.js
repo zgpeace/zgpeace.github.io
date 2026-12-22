@@ -83,7 +83,8 @@
   const series = {name:'AI 趋势与应对',entries:[
     {tag:'第 02 册',title:'Agent 规模化生产力',note:'让一个人有效管理更多智能体 安全 防御 Agent AI Infra 效率',url:'/ai-decks/agent-productivity/'},
     {tag:'第 03 册',title:'AI 时代的安全风险与防御',note:'理解攻击面扩张，控制风险与影响半径 安全 防御 Agent AI Infra 效率',url:'/ai-decks/agent-security/'},
-    {tag:'第 04 册',title:'Agent Control Plane',note:'把高效协作和安全治理统一成工程系统 安全 防御 Agent AI Infra 效率',url:'/ai-decks/agent-control-plane/'}
+    {tag:'第 04 册',title:'Agent Control Plane',note:'把高效协作和安全治理统一成工程系统 安全 防御 Agent AI Infra 效率',url:'/ai-decks/agent-control-plane/'},
+    {tag:'第 05 册',title:'AI 参与 API 运维，谁来踩刹车？',note:'AI 与 API 值班减负 ITSO SRE 告警 工单 疲于救火 二八法则 帕累托 智能复利 曾鸣 安全 验收 人机共创',url:'/ai-decks/api-ops/'}
   ]};
   const topics = [series,
     {name:'AI 实验课', entries:[

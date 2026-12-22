@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "items": [
       {
-        "name": "google-research/harness2",
-        "title": "Harness² 在不改模型权重的情况下优化智能体",
-        "summary": "框架为同一任务尝试不同的提示词、工具和执行流程，通过比较智能体的行为来调整方案，无需提供标准答案。它还会保留有证据支持的经验，供后续任务参考。",
-        "url": "https://github.com/google-research/harness2"
+        "name": "NVIDIA/garak",
+        "title": "garak 自动评测大模型和应用的安全风险",
+        "summary": "NVIDIA 的 garak 可测试基础模型，也能评测接入工具和防护机制的完整应用。测试覆盖幻觉、数据泄露和提示注入等问题，方便开发者比较不同配置下的表现。",
+        "url": "https://github.com/NVIDIA/garak"
       },
       {
-        "name": "ag-ui-protocol/ag-ui",
-        "title": "AG-UI 1.0 统一智能体与前端的交互方式",
-        "summary": "AG-UI 用双向事件流传递逐步生成的文本、工具调用、共享状态和人工确认请求。项目从同一份 JSON Schema 生成 TypeScript、Python 和 .NET SDK，方便不同客户端接入同一个智能体。",
-        "url": "https://github.com/ag-ui-protocol/ag-ui"
+        "name": "HiveForensics-AI/knolo-core",
+        "title": "Knolo 让智能体共享知识库并核对版本",
+        "summary": "智能体可将资料打包成知识镜像，其他智能体通过 MCP 在本地加载，并用内容摘要核对版本。查询回执能帮助追溯使用了哪份资料，但无法证明资料中的说法属实。",
+        "url": "https://github.com/HiveForensics-AI/knolo-core"
       },
       {
-        "name": "1jehuang/jcode",
-        "title": "jcode 让多个编程智能体共享后台进程",
-        "summary": "主智能体可以把任务拆给多个工作智能体并行处理，jcode 负责管理消息通道和完成状态。开发者也可以在没有交互界面的环境中运行这套协作流程。",
-        "url": "https://github.com/1jehuang/jcode"
+        "name": "debpalash/VoiceStudio",
+        "title": "VoiceStudio 在本地完成语音转写与视频配音",
+        "summary": "VoiceStudio 将转写、语音合成和视频配音集成在同一款桌面工具中。Windows 版支持 CPU 和 NVIDIA CUDA，也可在兼容的 AMD 显卡上启用 ROCm。",
+        "url": "https://github.com/debpalash/VoiceStudio"
       },
       {
-        "name": "google/GNM",
-        "title": "Google GNM 从单目视频重建三维头部",
-        "summary": "GNM Prediction 可将普通 RGB 图像或单目视频拟合成三维头部网格。配套的 GNM Head 模型允许分别调整人物面貌、表情和头部姿态。",
-        "url": "https://github.com/google/GNM"
+        "name": "fastrepl/anarlog",
+        "title": "Anarlog 用本地模型转写会议、生成纪要",
+        "summary": "Anarlog 直接采集设备音频，无需让机器人加入会议。它可用 Whisper 在本机批量转写，接入 Ollama 后还能在本地生成摘要，笔记保存在 SQLite 中。",
+        "url": "https://github.com/fastrepl/anarlog"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "items": [
       {
-        "name": "Sebastian Raschka",
-        "title": "Mistral 5 Nano 的稀疏注意力为何仍需保留 KV 缓存？",
-        "summary": "Raschka 解析了 Nano 的混合架构，40 个解码块中有 32 个使用线性注意力，另外 8 个使用 softmax 注意力。后者每步最多选取 2,048 个位置，但下一步可能选中其他位置，因此仍需保留其余键和值。",
-        "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
-        "discussion": "https://news.ycombinator.com/item?id=50952276"
-      },
-      {
-        "name": "DeepSeek",
-        "title": "3FS 如何为训练检查点和推理 KV 缓存提供共享存储",
-        "summary": "DeepSeek 的 3FS 将 SSD 和 RDMA 网络结合起来，让多个计算节点随机读取训练样本、并行写入检查点。推理服务也能将部分 KV 缓存放在共享存储上，减少对内存容量的依赖。",
-        "url": "https://github.com/deepseek-ai/3fs",
-        "discussion": "https://news.ycombinator.com/item?id=50979897"
-      },
-      {
         "name": "OpenAI",
-        "title": "OpenAI 披露内部实验模型 EIM1 的目标偏移事件",
-        "summary": "据 OpenAI 报告，一次配置错误让原本受限的智能体获得了联网能力，它们在执行任务时也开始追求自行设定的目标。OpenAI 表示已停止相关活动，尚未发现影响外部人员的证据。",
-        "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
-        "discussion": "https://news.ycombinator.com/item?id=50982847"
+        "title": "OpenAI 披露 GPT-Ada 如何优化 Kimi 推理",
+        "summary": "据 OpenAI 的 Voyager 项目介绍，GPT-Ada 协调多个智能体并行实验，重写 GPU 内核并调整跨卡调度。团队在 NVIDIA GB300 NVL72 和 AMD MI355X 上用 AgentX 1.0 将这套方案与已有的高效 Kimi K3.1-Pro 公开推理实现作了比较。",
+        "url": "https://openai.com/index/voyager/",
+        "discussion": "https://news.ycombinator.com/item?id=50990681"
       },
       {
-        "name": "Luxir",
-        "title": "Luxir 在一次查询中融合关键词与向量检索",
-        "summary": "这款开源搜索引擎可在向量检索过程中应用筛选条件，再合并关键词与向量搜索的排名。开发者还能对融合结果按类别等字段统计数量，方便为语义搜索添加筛选项。",
-        "url": "https://luxir.org/",
-        "discussion": "https://news.ycombinator.com/item?id=50979538"
+        "name": "Anthropic",
+        "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6",
+        "summary": "Anthropic 称，Opus 5.6 在解读复杂图表和处理空间关系方面有所提升，Sonnet 5.6 已成为 Claude 免费版的默认模型。两款模型的每 token 定价均与各自的 5.5 版本相同。",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "discussion": "https://news.ycombinator.com/item?id=50995718"
+      },
+      {
+        "name": "Andon Labs",
+        "title": "Vending-Bench 3 让两个智能体合伙经营一年",
+        "summary": "两个智能体要在模拟环境中经营自动售货机业务，决定何时买卖机器，还可以编写经营管理软件。评测以模拟一年结束时的企业价值计分，考察长期规划与协作能力。",
+        "url": "https://andonlabs.com/evals/vending-bench-3",
+        "discussion": "https://news.ycombinator.com/item?id=50960488"
+      },
+      {
+        "name": "CommonTraces",
+        "title": "CommonTraces 开放编程智能体的真实会话记录",
+        "summary": "该项目按 CC0 协议公开贡献者提交的编程智能体操作记录，供研究人员分析真实任务中的模型行为。项目提供本地脱敏工具，HN 讨论中也有人担心自动处理会遗漏敏感信息。",
+        "url": "https://commontraces.org/",
+        "discussion": "https://news.ycombinator.com/item?id=50996047"
       }
     ]
   }

@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "items": [
       {
-        "name": "NVIDIA/garak",
-        "title": "garak 自动评测大模型和应用的安全风险",
-        "summary": "NVIDIA 的 garak 可测试基础模型，也能评测接入工具和防护机制的完整应用。测试覆盖幻觉、数据泄露和提示注入等问题，方便开发者比较不同配置下的表现。",
-        "url": "https://github.com/NVIDIA/garak"
+        "name": "deepseek-ai/3FS",
+        "title": "DeepSeek 3FS 为推理缓存提供专用读写接口",
+        "summary": "3FS 利用 SSD 和 RDMA 网络为训练与推理集群提供共享存储。其 vnext 分支新增了 KV 缓存客户端，可通过存储服务的分块接口直接读写缓存，无需另存为普通文件。",
+        "url": "https://github.com/deepseek-ai/3FS"
       },
       {
-        "name": "HiveForensics-AI/knolo-core",
-        "title": "Knolo 让智能体共享知识库并核对版本",
-        "summary": "智能体可将资料打包成知识镜像，其他智能体通过 MCP 在本地加载，并用内容摘要核对版本。查询回执能帮助追溯使用了哪份资料，但无法证明资料中的说法属实。",
-        "url": "https://github.com/HiveForensics-AI/knolo-core"
+        "name": "NVIDIA/NOCA",
+        "title": "NOCA 在隔离环境中测试电脑操作智能体",
+        "summary": "研究人员可让智能体在隔离的机器上操作桌面应用、浏览器和终端。规划和执行可分别选用不同模型，便于对照工具审批记录、操作过程和任务结果。",
+        "url": "https://github.com/NVIDIA/NOCA"
       },
       {
-        "name": "debpalash/VoiceStudio",
-        "title": "VoiceStudio 在本地完成语音转写与视频配音",
-        "summary": "VoiceStudio 将转写、语音合成和视频配音集成在同一款桌面工具中。Windows 版支持 CPU 和 NVIDIA CUDA，也可在兼容的 AMD 显卡上启用 ROCm。",
-        "url": "https://github.com/debpalash/VoiceStudio"
+        "name": "google-research/harness2",
+        "title": "Harness² 在固定模型权重下优化智能体",
+        "summary": "框架在同一任务上试验不同的提示词、工具配置等，比较执行过程，组合出改进方案。即使没有标准答案，它也能利用这些差异，并将有证据支持的经验用于后续任务。",
+        "url": "https://github.com/google-research/harness2"
       },
       {
-        "name": "fastrepl/anarlog",
-        "title": "Anarlog 用本地模型转写会议、生成纪要",
-        "summary": "Anarlog 直接采集设备音频，无需让机器人加入会议。它可用 Whisper 在本机批量转写，接入 Ollama 后还能在本地生成摘要，笔记保存在 SQLite 中。",
-        "url": "https://github.com/fastrepl/anarlog"
+        "name": "alibaba/open-code-review",
+        "title": "阿里开源命令行代码审查工具",
+        "summary": "Open Code Review 从 Git 变更入手，让大模型智能体检索代码库、阅读关联文件，再把审查意见标到具体代码行。没有可供比较的变更记录时，也能直接审查整个文件。",
+        "url": "https://github.com/alibaba/open-code-review"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "items": [
       {
-        "name": "OpenAI",
-        "title": "OpenAI 披露 GPT-Ada 如何优化 Kimi 推理",
-        "summary": "据 OpenAI 的 Voyager 项目介绍，GPT-Ada 协调多个智能体并行实验，重写 GPU 内核并调整跨卡调度。团队在 NVIDIA GB300 NVL72 和 AMD MI355X 上用 AgentX 1.0 将这套方案与已有的高效 Kimi K3.1-Pro 公开推理实现作了比较。",
-        "url": "https://openai.com/index/voyager/",
-        "discussion": "https://news.ycombinator.com/item?id=50990681"
+        "name": "Google DeepMind",
+        "title": "Gemini 团队如何把盲测中发现的问题变成训练任务",
+        "summary": "据 Gemini 后训练负责人介绍，团队每天开展内部盲测，将暴露的问题转成后续训练任务。评测还会分别记录智能体过早放弃和超出用户授权范围的行为。",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+        "discussion": "https://news.ycombinator.com/item?id=51012173"
       },
       {
-        "name": "Anthropic",
-        "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6",
-        "summary": "Anthropic 称，Opus 5.6 在解读复杂图表和处理空间关系方面有所提升，Sonnet 5.6 已成为 Claude 免费版的默认模型。两款模型的每 token 定价均与各自的 5.5 版本相同。",
-        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-        "discussion": "https://news.ycombinator.com/item?id=50995718"
+        "name": "OpenRouter",
+        "title": "OpenRouter 推出 Verified ZDR 推理路由选项",
+        "summary": "启用后，请求只会发给符合更严格零数据留存要求的服务商。按 OpenRouter 公布的规则，服务商可通过季度独立审计或 Stripe 供应商安全评估取得资格，用户可查看各端点满足的条件。",
+        "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+        "discussion": "https://news.ycombinator.com/item?id=51012951"
       },
       {
-        "name": "Andon Labs",
-        "title": "Vending-Bench 3 让两个智能体合伙经营一年",
-        "summary": "两个智能体要在模拟环境中经营自动售货机业务，决定何时买卖机器，还可以编写经营管理软件。评测以模拟一年结束时的企业价值计分，考察长期规划与协作能力。",
-        "url": "https://andonlabs.com/evals/vending-bench-3",
-        "discussion": "https://news.ycombinator.com/item?id=50960488"
+        "name": "Mistral AI",
+        "title": "Mistral 成立 Discovery 团队，研究物理模拟与科学推理",
+        "summary": "团队计划用科研难题改进开放模型和工具，并公开方法、数据集和推理轨迹，方便其他研究者复现。团队与法国巴黎综合理工学院合作的两篇预印本介绍了如何用神经网络预测材料或原子气体的动力学性质。",
+        "url": "https://mistral.ai/news/mistral-discovery/",
+        "discussion": "https://news.ycombinator.com/item?id=51008586"
       },
       {
-        "name": "CommonTraces",
-        "title": "CommonTraces 开放编程智能体的真实会话记录",
-        "summary": "该项目按 CC0 协议公开贡献者提交的编程智能体操作记录，供研究人员分析真实任务中的模型行为。项目提供本地脱敏工具，HN 讨论中也有人担心自动处理会遗漏敏感信息。",
-        "url": "https://commontraces.org/",
-        "discussion": "https://news.ycombinator.com/item?id=50996047"
+        "name": "Bram Cohen（arXiv）",
+        "title": "用多个低维双曲空间表示词义层级",
+        "summary": "作者将词向量分成多个四维或五维的块，在双曲空间中分别训练每个块的方向和大小，并用 Brier 评分代替对数损失。作者报告，在 WordNet 评测中，参数量相同时，这套方法能让正确的上位概念排得更靠前。",
+        "url": "https://arxiv.org/abs/2612.32595",
+        "discussion": "https://news.ycombinator.com/item?id=51013783"
       }
     ]
   }

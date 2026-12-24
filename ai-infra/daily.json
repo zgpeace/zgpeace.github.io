@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "items": [
       {
-        "name": "deepseek-ai/3FS",
-        "title": "DeepSeek 3FS 为推理缓存提供专用读写接口",
-        "summary": "3FS 利用 SSD 和 RDMA 网络为训练与推理集群提供共享存储。其 vnext 分支新增了 KV 缓存客户端，可通过存储服务的分块接口直接读写缓存，无需另存为普通文件。",
-        "url": "https://github.com/deepseek-ai/3FS"
+        "name": "google/skills",
+        "title": "Google 发布面向云端推理与运维的智能体技能集",
+        "summary": "开发者可按项目选装技能，让智能体协助将推理任务迁移到 GKE、监控 TPU 指标，或排查 GPU 和 TPU 任务中断的原因。",
+        "url": "https://github.com/google/skills"
       },
       {
-        "name": "NVIDIA/NOCA",
-        "title": "NOCA 在隔离环境中测试电脑操作智能体",
-        "summary": "研究人员可让智能体在隔离的机器上操作桌面应用、浏览器和终端。规划和执行可分别选用不同模型，便于对照工具审批记录、操作过程和任务结果。",
-        "url": "https://github.com/NVIDIA/NOCA"
+        "name": "1jehuang/jcode",
+        "title": "jcode 让多个编程智能体及时感知文件改动",
+        "summary": "多个智能体在同一仓库协作时，如果一个智能体修改了另一个读过的文件，jcode 会通知后者。收到通知的智能体可以核对差异，再决定是否调整手头的修改。",
+        "url": "https://github.com/1jehuang/jcode"
       },
       {
-        "name": "google-research/harness2",
-        "title": "Harness² 在固定模型权重下优化智能体",
-        "summary": "框架在同一任务上试验不同的提示词、工具配置等，比较执行过程，组合出改进方案。即使没有标准答案，它也能利用这些差异，并将有证据支持的经验用于后续任务。",
-        "url": "https://github.com/google-research/harness2"
+        "name": "earendil-works/pi",
+        "title": "Pi 提供可嵌入应用的编程智能体工具包",
+        "summary": "Pi 提供统一的大模型接口和智能体执行循环。开发者可以在终端交互使用，也可以通过 JSON 模式接入自动化流程，或用 TypeScript SDK 嵌入自己的应用。",
+        "url": "https://github.com/earendil-works/pi"
       },
       {
-        "name": "alibaba/open-code-review",
-        "title": "阿里开源命令行代码审查工具",
-        "summary": "Open Code Review 从 Git 变更入手，让大模型智能体检索代码库、阅读关联文件，再把审查意见标到具体代码行。没有可供比较的变更记录时，也能直接审查整个文件。",
-        "url": "https://github.com/alibaba/open-code-review"
+        "name": "google/GNM",
+        "title": "Google GNM 从单目视频重建三维头部",
+        "summary": "GNM Head Prediction 能从普通彩色图像或单目视频生成带有面部表情的三维头部网格。项目还提供 GNM Body 预览版，用一套参数化模型统一表示身体、头部和双手。",
+        "url": "https://github.com/google/GNM"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "items": [
       {
-        "name": "Google DeepMind",
-        "title": "Gemini 团队如何把盲测中发现的问题变成训练任务",
-        "summary": "据 Gemini 后训练负责人介绍，团队每天开展内部盲测，将暴露的问题转成后续训练任务。评测还会分别记录智能体过早放弃和超出用户授权范围的行为。",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
-        "discussion": "https://news.ycombinator.com/item?id=51012173"
+        "name": "Baseten",
+        "title": "Baseten 的决策模型如何跳过逐 token 解码",
+        "summary": "面对一组候选动作，Baseten 的模型在预填充阶段就能给出选择和各选项的概率。例如，网页智能体可根据截图和购买目标，直接判断下一步该增加数量还是加入购物车。",
+        "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models/",
+        "discussion": "https://news.ycombinator.com/item?id=51025904"
       },
       {
-        "name": "OpenRouter",
-        "title": "OpenRouter 推出 Verified ZDR 推理路由选项",
-        "summary": "启用后，请求只会发给符合更严格零数据留存要求的服务商。按 OpenRouter 公布的规则，服务商可通过季度独立审计或 Stripe 供应商安全评估取得资格，用户可查看各端点满足的条件。",
-        "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
-        "discussion": "https://news.ycombinator.com/item?id=51012951"
+        "name": "月之暗面",
+        "title": "Kimi K3.2 Flash 面向高频、低延迟任务",
+        "summary": "官方文档称，K3.2 Flash 支持 100 万 token 上下文及图像、视频输入，可与 K3.1 Pro 分工，并行执行代码检索和验证。文档注明，当前仍需联系销售团队申请 API 访问权限。",
+        "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+        "discussion": "https://news.ycombinator.com/item?id=51019176"
       },
       {
-        "name": "Mistral AI",
-        "title": "Mistral 成立 Discovery 团队，研究物理模拟与科学推理",
-        "summary": "团队计划用科研难题改进开放模型和工具，并公开方法、数据集和推理轨迹，方便其他研究者复现。团队与法国巴黎综合理工学院合作的两篇预印本介绍了如何用神经网络预测材料或原子气体的动力学性质。",
-        "url": "https://mistral.ai/news/mistral-discovery/",
-        "discussion": "https://news.ycombinator.com/item?id=51008586"
+        "name": "E2B",
+        "title": "智能体沙箱怎么选？E2B 对比 Firecracker 与 gVisor",
+        "summary": "Firecracker 为每个微型虚拟机提供独立的 Linux 内核，gVisor 则在用户空间处理系统调用。E2B 建议，工具链经常变化时优先考虑 Firecracker，环境缺少 KVM 或需要接入 NVIDIA GPU 时可考虑 gVisor。",
+        "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+        "discussion": "https://news.ycombinator.com/item?id=51028083"
       },
       {
-        "name": "Bram Cohen（arXiv）",
-        "title": "用多个低维双曲空间表示词义层级",
-        "summary": "作者将词向量分成多个四维或五维的块，在双曲空间中分别训练每个块的方向和大小，并用 Brier 评分代替对数损失。作者报告，在 WordNet 评测中，参数量相同时，这套方法能让正确的上位概念排得更靠前。",
-        "url": "https://arxiv.org/abs/2612.32595",
-        "discussion": "https://news.ycombinator.com/item?id=51013783"
+        "name": "Devin",
+        "title": "Devin 对比 Gemini 4 Neon 与 Claude Opus 5.5 的编程表现",
+        "summary": "Devin 团队报告，在部分非企业用户的真实会话中，使用 Neon 的会话更常发起拉取请求（PR），也较少收到超出任务范围的投诉。但只看已经发起的 PR，两款模型的合并率相同。",
+        "url": "https://devin.ai/blog/neon-vs-opus",
+        "discussion": "https://news.ycombinator.com/item?id=51030851"
       }
     ]
   }

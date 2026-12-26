@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "items": [
       {
-        "name": "BerriAI/litellm",
-        "title": "LiteLLM 用统一接口接入多家大模型服务",
-        "summary": "开发者可用 OpenAI 格式调用不同厂商的模型，既能在 Python 应用中直接使用 SDK，也能为团队自建推理网关。网关支持负载均衡、虚拟密钥管理和费用追踪。",
-        "url": "https://github.com/BerriAI/litellm"
+        "name": "mlflow/mlflow",
+        "title": "MLflow 把智能体调用追踪与评测放在一起",
+        "summary": "MLflow 基于 OpenTelemetry 记录大模型应用和智能体的调用链，方便团队排查异常、评估输出质量并追踪成本。团队可在自己的基础设施上部署整套平台，包括提示词管理和模型网关。",
+        "url": "https://github.com/mlflow/mlflow"
       },
       {
-        "name": "pydantic/monty",
-        "title": "Monty 用 Rust 沙箱运行大模型生成的 Python 代码",
-        "summary": "Monty 支持 Python 的一部分语法，无需为每次执行启动容器。沙箱默认无法访问宿主机的文件系统、环境变量和网络，应用可通过显式传入的函数和挂载点开放所需资源。",
-        "url": "https://github.com/pydantic/monty"
+        "name": "ccch1mneyyy/dsh-Go",
+        "title": "dsh-Go 让手机和电脑上的编程智能体分工协作",
+        "summary": "这款社区客户端可连接 DeepSeek Harness、Claude Code 和 Codex 等工具。用户能在共享任务板上分派工作，为每个智能体单独设置权限，并集中审批待执行的命令。",
+        "url": "https://github.com/ccch1mneyyy/dsh-Go"
       },
       {
-        "name": "stablyai/orca",
-        "title": "Orca 让多个编程智能体分头开发、集中审查",
-        "summary": "主智能体可以拆分任务，让其他智能体在各自的工作区并行执行，再汇总结果。开发者可在本机或远程主机上运行 Claude Code、Codex 等工具，并对具体改动逐行反馈。",
-        "url": "https://github.com/stablyai/orca"
+        "name": "thesysdev/openui",
+        "title": "OpenUI 将模型的流式输出渲染成交互界面",
+        "summary": "开发者先定义可用组件，OpenUI 再根据组件库生成提示词，让模型输出结构化界面描述。应用收到部分输出就能开始渲染，同一套描述还可用于网页、移动应用和聊天平台。",
+        "url": "https://github.com/thesysdev/openui"
       },
       {
-        "name": "google-gemini/demolab",
-        "title": "Gemini 团队公开多智能体调研与可视化工具",
-        "summary": "DemoLab 的 deep-research 技能让多个智能体并行检索、核对一手资料，汇总成带出处的报告。配套的 research-visuals 技能可将核实过的材料制作成图表、示意图或地图。",
-        "url": "https://github.com/google-gemini/demolab"
+        "name": "pingdotgg/t3code",
+        "title": "T3 Code 支持在同一会话中切换编程助手",
+        "summary": "智能体在用户自己的机器上运行，桌面端、网页和手机同步显示会话。开发者可让 Claude Code 把任务交给 Codex，也可为每个会话分配独立的 Git 工作树，分别审查改动。",
+        "url": "https://github.com/pingdotgg/t3code"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "items": [
       {
-        "name": "abalashov（GitHub Gist）",
-        "title": "用同一个编程助手试跑云端和本地开放权重模型",
-        "summary": "作者把编程助手、推理服务和模型分开讲解，演示如何用 OpenCode 接入 OpenRouter 托管的模型，再通过 LM Studio 的 OpenAI 兼容接口调用本地模型。",
-        "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
-        "discussion": "https://news.ycombinator.com/item?id=50991550"
+        "name": "腾讯混元",
+        "title": "Hy4.1 Flash 在长上下文推测解码中复用 KV 缓存",
+        "summary": "据腾讯混元介绍，Hy4.1 Flash 支持图文输入和最长 100 万 token 的上下文，每个 token 激活约 120 亿个参数。内置的草稿模型可复用主模型的 KV 缓存和稀疏索引，用于长上下文推测解码。",
+        "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+        "discussion": "https://news.ycombinator.com/item?id=51053113"
       },
       {
-        "name": "Vector Wire",
-        "title": "黄仁勋谈 NVIDIA 的前沿语言模型计划",
-        "summary": "据 Vector Wire 引述的访谈，黄仁勋表示，NVIDIA 计划以 Nemotron 系列推进前沿语言模型研发。按他的设想，NVIDIA 负责训练基础模型，合作伙伴再通过微调和强化学习适配具体任务。",
-        "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-        "discussion": "https://news.ycombinator.com/item?id=51036170"
+        "name": "Google Developers",
+        "title": "Google 用 ADK 和 MCP 核对数据中心设备供应",
+        "summary": "Google 用 ADK 协调订单查询和合同核查，再通过 MCP 让编程智能体按用户权限访问同一套数据和查询工具。据团队介绍，平台在一处园区开工前发现冷水机组还缺好几台，而原有系统没有发出预警。",
+        "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+        "discussion": "https://news.ycombinator.com/item?id=51051727"
       },
       {
-        "name": "Thinking Machines Lab",
-        "title": "Inkling 如何边对话边调用工具",
-        "summary": "团队在 12 月 17 日的技术文章中介绍，Inkling Interaction 通过并行解码把工具调用交给临时分支，主流程继续接收音视频并回应用户。长对话还可在后台压缩历史记录，待新会话追上实时进度后再切换。",
-        "url": "https://thinkingmachines.ai/news/inkling-interaction/",
-        "discussion": "https://news.ycombinator.com/item?id=51011477"
+        "name": "TypeSafe AI",
+        "title": "Jev 1.16 承诺至少支持 24 个月",
+        "summary": "TypeSafe AI 表示，Jev 1.16 的服务期至少为 24 个月，停用前会提前 12 个月通知。团队还可为生产和实验环境分别设置请求速率与支出上限，避免测试任务挤占生产额度。",
+        "url": "https://typesafe.ai/blog/jev-1-16",
+        "discussion": "https://news.ycombinator.com/item?id=51052794"
       },
       {
-        "name": "SimEdw",
-        "title": "TinyRink 用预生成语音为桌上冰球比赛实时解说",
-        "summary": "作者用 iPhone 跟踪冰球和球员，提前用 Gemini 3.8 Flash TTS 生成解说片段，比赛时无需联网合成语音。进球时，应用会打断当前解说，根据比分变化选择扳平或反超等对应台词。",
-        "url": "https://simedw.com/2026/12/23/tinyrink-ice-hockey/",
-        "discussion": "https://news.ycombinator.com/item?id=51035762"
+        "name": "Inference Cooperative",
+        "title": "推理合作社用 LiteLLM 共享多家模型服务",
+        "summary": "成员缴费后，可通过 LibreChat 或 API 使用同一个 LiteLLM 网关，自行选择推理服务商。HN 用户讨论了集体采购能否缓解外部供应商涨价或停服带来的风险。",
+        "url": "https://docs.inference.coop/",
+        "discussion": "https://news.ycombinator.com/item?id=51050669"
       }
     ]
   }

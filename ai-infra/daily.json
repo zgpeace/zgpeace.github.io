@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "items": [
       {
-        "name": "mlflow/mlflow",
-        "title": "MLflow 把智能体调用追踪与评测放在一起",
-        "summary": "MLflow 基于 OpenTelemetry 记录大模型应用和智能体的调用链，方便团队排查异常、评估输出质量并追踪成本。团队可在自己的基础设施上部署整套平台，包括提示词管理和模型网关。",
-        "url": "https://github.com/mlflow/mlflow"
+        "name": "future-agi/future-agi",
+        "title": "Future AGI 用真实请求构建智能体回归测试",
+        "summary": "开发者可以从线上调用记录中找出失败案例，模拟用户在测试环境中重现问题。修改智能体后，可用同一批案例复测，检查修复是否影响其他任务。",
+        "url": "https://github.com/future-agi/future-agi"
       },
       {
-        "name": "ccch1mneyyy/dsh-Go",
-        "title": "dsh-Go 让手机和电脑上的编程智能体分工协作",
-        "summary": "这款社区客户端可连接 DeepSeek Harness、Claude Code 和 Codex 等工具。用户能在共享任务板上分派工作，为每个智能体单独设置权限，并集中审批待执行的命令。",
-        "url": "https://github.com/ccch1mneyyy/dsh-Go"
+        "name": "opendatalab/MinerU",
+        "title": "MinerU 把复杂文档转成可追溯的结构化数据",
+        "summary": "MinerU 可在本地解析 PDF、Office 文档和扫描件，提取正文、表格、公式与插图，输出 Markdown 或 JSON。智能体可分段读取长文档，并将引用定位到原始页面或内容块。",
+        "url": "https://github.com/opendatalab/MinerU"
       },
       {
-        "name": "thesysdev/openui",
-        "title": "OpenUI 将模型的流式输出渲染成交互界面",
-        "summary": "开发者先定义可用组件，OpenUI 再根据组件库生成提示词，让模型输出结构化界面描述。应用收到部分输出就能开始渲染，同一套描述还可用于网页、移动应用和聊天平台。",
-        "url": "https://github.com/thesysdev/openui"
+        "name": "anthropics/claude-code-action",
+        "title": "Claude Code 接入 GitHub 的议题与代码审查流程",
+        "summary": "团队可在议题或拉取请求中提及 Claude，让它解释代码、审查改动或实现修复。自动化任务还可返回经过校验的 JSON，供后续 GitHub Actions 步骤使用。",
+        "url": "https://github.com/anthropics/claude-code-action"
       },
       {
-        "name": "pingdotgg/t3code",
-        "title": "T3 Code 支持在同一会话中切换编程助手",
-        "summary": "智能体在用户自己的机器上运行，桌面端、网页和手机同步显示会话。开发者可让 Claude Code 把任务交给 Codex，也可为每个会话分配独立的 Git 工作树，分别审查改动。",
-        "url": "https://github.com/pingdotgg/t3code"
+        "name": "Thysrael/Horizon",
+        "title": "Horizon 汇总 GitHub 和 Hacker News，生成中英文简报",
+        "summary": "用户可为不同主题分别设置评分标准和筛选门槛。Horizon 会合并重复报道，还能结合往期简报和社区讨论补充背景。",
+        "url": "https://github.com/Thysrael/Horizon"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "items": [
       {
-        "name": "腾讯混元",
-        "title": "Hy4.1 Flash 在长上下文推测解码中复用 KV 缓存",
-        "summary": "据腾讯混元介绍，Hy4.1 Flash 支持图文输入和最长 100 万 token 的上下文，每个 token 激活约 120 亿个参数。内置的草稿模型可复用主模型的 KV 缓存和稀疏索引，用于长上下文推测解码。",
-        "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
-        "discussion": "https://news.ycombinator.com/item?id=51053113"
+        "name": "Epoch AI",
+        "title": "小型开放权重模型追上前沿模型的综合评分要多久？",
+        "summary": "Epoch AI 分析了自 2024 年 1 月以来的模型，发现参数少于 400 亿的领先开放权重模型，平均约需 11.2 个月才能追平此前前沿模型的 ECI 综合得分。各项差距并不均匀，智能体编程和理工科推理比离线知识问答更接近前沿水平。",
+        "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+        "discussion": "https://news.ycombinator.com/item?id=51062875"
       },
       {
-        "name": "Google Developers",
-        "title": "Google 用 ADK 和 MCP 核对数据中心设备供应",
-        "summary": "Google 用 ADK 协调订单查询和合同核查，再通过 MCP 让编程智能体按用户权限访问同一套数据和查询工具。据团队介绍，平台在一处园区开工前发现冷水机组还缺好几台，而原有系统没有发出预警。",
-        "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
-        "discussion": "https://news.ycombinator.com/item?id=51051727"
+        "name": "Ravenscar AI",
+        "title": "WholeChip 在 Apple M6 上用 Swift 和 Metal 训练小模型",
+        "summary": "据作者在 16 GB 内存的 M6 Mac mini 上对 Stories110M 的一组自测，使用相同批次数据时，WholeChip 的 FP8 训练吞吐量约为 MLX 编译模式下 BF16 的 2.09 倍。两边的数值精度和实现均不同，结果不能单独归因于 FP8。",
+        "url": "https://github.com/RavenscarAI/WholeChip",
+        "discussion": "https://news.ycombinator.com/item?id=51066633"
       },
       {
-        "name": "TypeSafe AI",
-        "title": "Jev 1.16 承诺至少支持 24 个月",
-        "summary": "TypeSafe AI 表示，Jev 1.16 的服务期至少为 24 个月，停用前会提前 12 个月通知。团队还可为生产和实验环境分别设置请求速率与支出上限，避免测试任务挤占生产额度。",
-        "url": "https://typesafe.ai/blog/jev-1-16",
-        "discussion": "https://news.ycombinator.com/item?id=51052794"
+        "name": "CosyAI",
+        "title": "CosyAI 提议由成员共同购置推理服务器",
+        "summary": "按项目计划，合作社将在各阶段认购达到目标后购置服务器，部署开放权重模型，API 用量另行计费。HN 讨论关注跨地区网络延迟对首个 token 响应时间的影响，以及新旧模型如何共存。",
+        "url": "https://cosyai.org/cooperative-self-hosting/",
+        "discussion": "https://news.ycombinator.com/item?id=51052870"
       },
       {
-        "name": "Inference Cooperative",
-        "title": "推理合作社用 LiteLLM 共享多家模型服务",
-        "summary": "成员缴费后，可通过 LibreChat 或 API 使用同一个 LiteLLM 网关，自行选择推理服务商。HN 用户讨论了集体采购能否缓解外部供应商涨价或停服带来的风险。",
-        "url": "https://docs.inference.coop/",
-        "discussion": "https://news.ycombinator.com/item?id=51050669"
+        "name": "Andrew Cole",
+        "title": "OpenReturn 如何分配智能体和规则引擎的工作",
+        "summary": "作者提出用两个智能体整理美国报税材料、收集用户回答，再由确定性引擎计算并填写表格，缺少信息时返回待补项。方案还包括用样例申报表和形式化验证检查引擎，让每行结果都能追溯到相应规则。",
+        "url": "https://blog.colelabs.dev/posts/irs-solving-part1/",
+        "discussion": "https://news.ycombinator.com/item?id=51067754"
       }
     ]
   }

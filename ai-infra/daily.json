@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "items": [
       {
-        "name": "future-agi/future-agi",
-        "title": "Future AGI 用真实请求构建智能体回归测试",
-        "summary": "开发者可以从线上调用记录中找出失败案例，模拟用户在测试环境中重现问题。修改智能体后，可用同一批案例复测，检查修复是否影响其他任务。",
-        "url": "https://github.com/future-agi/future-agi"
+        "name": "NVIDIA/warp",
+        "title": "NVIDIA Warp 用 Python 编写可微仿真内核",
+        "summary": "Warp 可将 Python 函数即时编译成在 CPU 或 GPU 上执行的内核，并把物理仿真接入 PyTorch、JAX 等训练流程。官方 macOS 安装包支持 Apple Silicon 的 CPU 执行，暂不支持 Metal 加速。",
+        "url": "https://github.com/NVIDIA/warp"
       },
       {
-        "name": "opendatalab/MinerU",
-        "title": "MinerU 把复杂文档转成可追溯的结构化数据",
-        "summary": "MinerU 可在本地解析 PDF、Office 文档和扫描件，提取正文、表格、公式与插图，输出 Markdown 或 JSON。智能体可分段读取长文档，并将引用定位到原始页面或内容块。",
-        "url": "https://github.com/opendatalab/MinerU"
+        "name": "openai/whisper",
+        "title": "Whisper 用滑动窗口转写长音频",
+        "summary": "Whisper 能识别语种，并以 30 秒滑动窗口转写长音频。若要把非英语语音翻译成英文，项目建议选用 medium 或 large 等多语种模型，turbo 即使设为翻译模式也会输出原语言。",
+        "url": "https://github.com/openai/whisper"
       },
       {
-        "name": "anthropics/claude-code-action",
-        "title": "Claude Code 接入 GitHub 的议题与代码审查流程",
-        "summary": "团队可在议题或拉取请求中提及 Claude，让它解释代码、审查改动或实现修复。自动化任务还可返回经过校验的 JSON，供后续 GitHub Actions 步骤使用。",
-        "url": "https://github.com/anthropics/claude-code-action"
+        "name": "lusor-ai/lusor",
+        "title": "Lusor 让智能体操作 iPhone 和安卓真机",
+        "summary": "开发者可在自有或云端设备上运行移动应用，先用固定脚本执行已知流程，遇到界面变化时再交给智能体处理。通过命令行在本地控制 iPhone 真机需要配备 Xcode 的 Mac。",
+        "url": "https://github.com/lusor-ai/lusor"
       },
       {
-        "name": "Thysrael/Horizon",
-        "title": "Horizon 汇总 GitHub 和 Hacker News，生成中英文简报",
-        "summary": "用户可为不同主题分别设置评分标准和筛选门槛。Horizon 会合并重复报道，还能结合往期简报和社区讨论补充背景。",
-        "url": "https://github.com/Thysrael/Horizon"
+        "name": "agegr/pi-web",
+        "title": "Pi Web 让开发者在浏览器里接续本地编程会话",
+        "summary": "Pi Web 复用 Pi 的本地配置和会话文件，按项目展示上下文用量、费用和运行状态。开发者可从历史消息创建分支，试验另一种修改方案，再查看 Git 差异。",
+        "url": "https://github.com/agegr/pi-web"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "items": [
       {
         "name": "Epoch AI",
-        "title": "小型开放权重模型追上前沿模型的综合评分要多久？",
-        "summary": "Epoch AI 分析了自 2024 年 1 月以来的模型，发现参数少于 400 亿的领先开放权重模型，平均约需 11.2 个月才能追平此前前沿模型的 ECI 综合得分。各项差距并不均匀，智能体编程和理工科推理比离线知识问答更接近前沿水平。",
-        "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-        "discussion": "https://news.ycombinator.com/item?id=51062875"
+        "title": "NVIDIA AI 芯片占用的全球 EUV 光刻产能份额上升",
+        "summary": "Epoch AI 估算，制造 NVIDIA AI 芯片所需的极紫外光刻产能占全球的比例，从 2023 年的约 1% 升至 2026 年的 6% 至 9%。高带宽内存（HBM）贡献了约六成的曝光次数增量，2026 年第二季度起的估算采用了芯片销量预测。",
+        "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+        "discussion": "https://news.ycombinator.com/item?id=51073598"
       },
       {
-        "name": "Ravenscar AI",
-        "title": "WholeChip 在 Apple M6 上用 Swift 和 Metal 训练小模型",
-        "summary": "据作者在 16 GB 内存的 M6 Mac mini 上对 Stories110M 的一组自测，使用相同批次数据时，WholeChip 的 FP8 训练吞吐量约为 MLX 编译模式下 BF16 的 2.09 倍。两边的数值精度和实现均不同，结果不能单独归因于 FP8。",
-        "url": "https://github.com/RavenscarAI/WholeChip",
-        "discussion": "https://news.ycombinator.com/item?id=51066633"
+        "name": "Chunk of Coal",
+        "title": "JSON Huang 用 GPU 并行识别 JSON 分隔符",
+        "summary": "作者把每个字节对解析状态的影响表示为函数，再用并行前缀扫描判断逗号位于字符串内部还是元素之间。针对 HN 读者的提问，作者表示将另文公布与 simdjson 的吞吐量和能效对比。",
+        "url": "https://chunkofcoal.com/posts/gpu-json/",
+        "discussion": "https://news.ycombinator.com/item?id=51075712"
       },
       {
-        "name": "CosyAI",
-        "title": "CosyAI 提议由成员共同购置推理服务器",
-        "summary": "按项目计划，合作社将在各阶段认购达到目标后购置服务器，部署开放权重模型，API 用量另行计费。HN 讨论关注跨地区网络延迟对首个 token 响应时间的影响，以及新旧模型如何共存。",
-        "url": "https://cosyai.org/cooperative-self-hosting/",
-        "discussion": "https://news.ycombinator.com/item?id=51052870"
+        "name": "Apollo",
+        "title": "美国大型 AI 数据中心到 2028 年能交付多少算力？",
+        "summary": "Apollo 根据 Epoch AI 预计的投运时间推算，美国大型 AI 数据中心累计交付的计算量将从 2026 年的 1,300 万等效 H100 卡年增至 2028 年的 7,400 万卡年。同期装机规模预计从约 1,700 万张增至 5,800 万张等效 H100。",
+        "url": "https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028",
+        "discussion": "https://news.ycombinator.com/item?id=51078365"
       },
       {
-        "name": "Andrew Cole",
-        "title": "OpenReturn 如何分配智能体和规则引擎的工作",
-        "summary": "作者提出用两个智能体整理美国报税材料、收集用户回答，再由确定性引擎计算并填写表格，缺少信息时返回待补项。方案还包括用样例申报表和形式化验证检查引擎，让每行结果都能追溯到相应规则。",
-        "url": "https://blog.colelabs.dev/posts/irs-solving-part1/",
-        "discussion": "https://news.ycombinator.com/item?id=51067754"
+        "name": "Josh Strange",
+        "title": "前沿模型的使用限制如何影响独立开发者？",
+        "summary": "作者担心，模型供应商对训练其他模型等用途设置限制，会扩大独立开发者与大型实验室之间的能力差距。HN 读者也讨论了研究人员能否长期获得所需的模型访问权限。",
+        "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+        "discussion": "https://news.ycombinator.com/item?id=51074546"
       }
     ]
   }

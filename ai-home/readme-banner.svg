@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">zgpeace · AI 狂人日记</title>
+  <desc id="desc">AI learning and engineering notes at zgpeace.github.io</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#101d35"/>
+      <stop offset="1" stop-color="#183d50"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#44799a" stop-opacity=".12"/>
+      <stop offset=".55" stop-color="#50cbb3"/>
+      <stop offset="1" stop-color="#90e6c9"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#b0d4e2" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="340" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="340" rx="18" fill="url(#grid)"/>
+  <g fill="none" stroke="url(#wave)" stroke-width="1.8" opacity=".8">
+    <path d="M660 244C770 244 814 80 944 80S1111 184 1198 132"/>
+    <path d="M660 255C770 255 814 91 944 91S1111 195 1198 143"/>
+    <path d="M660 266C770 266 814 102 944 102S1111 206 1198 154"/>
+    <path d="M660 277C770 277 814 113 944 113S1111 217 1198 165"/>
+    <path d="M660 288C770 288 814 124 944 124S1111 228 1198 176"/>
+    <path d="M660 299C770 299 814 135 944 135S1111 239 1198 187"/>
+    <path d="M660 310C770 310 814 146 944 146S1111 250 1198 198"/>
+    <path d="M660 321C770 321 814 157 944 157S1111 261 1198 209"/>
+    <path d="M660 332C770 332 814 168 944 168S1111 272 1198 220"/>
+  </g>
+  <g font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+    <text x="52" y="66" fill="#8ce5cb" font-size="18" font-weight="700" letter-spacing="3">ZGPEACE / AI FIELD NOTES</text>
+    <text x="48" y="153" fill="#ffffff" font-size="59" font-weight="750">AI 狂人日记</text>
+    <text x="52" y="207" fill="#c7dce7" font-size="25">大模型原理 · 智能体 · AI 工程实践</text>
+    <text x="52" y="282" fill="#8ce5cb" font-size="22" font-weight="600">zgpeace.github.io</text>
+  </g>
+</svg>

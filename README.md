@@ -1,0 +1,38 @@
+<div align="center">
+
+[![AI 狂人日记](ai-home/readme-banner.svg)](https://zgpeace.github.io/)
+
+# AI 狂人日记 · zgpeace
+
+面向开发者与 AI 工程实践者的中文学习站。每天一小时，从大模型原理走到智能体与工程实践。
+
+**[🌐 访问博客](https://zgpeace.github.io/) · [📚 浏览课件库](https://zgpeace.github.io/ai-decks/) · [🧪 进入 AI 实验课](https://zgpeace.github.io/ai-infra/)**
+
+[![GitHub stars](https://img.shields.io/github/stars/zgpeace/zgpeace.github.io?style=flat&label=Star%20this%20repo&color=087f80)](https://github.com/zgpeace/zgpeace.github.io/stargazers)
+
+</div>
+
+## 从这里开始
+
+| 栏目 | 适合了解的内容 |
+| --- | --- |
+| [180 天 AI 实验课](https://zgpeace.github.io/ai-infra/) | 按阶段学习推理调度、多智能体编排、评测、权限与防御，结合代码实践。 |
+| [LLM 后训练进化指南](https://zgpeace.github.io/ai-decks/post-training/) | 从模型基础、后训练算法到推理模型、提示词与智能体工程。 |
+| [Agentic AI 中文复习笔记](https://zgpeace.github.io/ai-decks/agentic-ai/) | 按吴恩达课程的五个模块复习工作流、反思、工具使用、评估和规划，附课件截图。 |
+| [AI 趋势与应对课件](https://zgpeace.github.io/ai-decks/) | 阅读 Agent 生产力、安全防御、Control Plane 和 API 运维专题。 |
+| [AI 早报](https://zgpeace.github.io/#briefing) | 在博客首页浏览 AI 相关资讯。 |
+
+## 为什么访问博客？
+
+- **中文整理**　用案例和图解串起模型概念与工程问题。
+- **按主题阅读**　从实验课进入实践，也可以按课件章节回顾知识点。
+- **持续更新**　关注大模型、智能体、评估与安全等主题。
+
+## 支持这个项目
+
+如果博客或课件帮你解决了问题，欢迎 [⭐ 给仓库点一个 Star](https://github.com/zgpeace/zgpeace.github.io)。
+你也可以通过 [Issues](https://github.com/zgpeace/zgpeace.github.io/issues) 分享建议或反馈页面问题。
+
+---
+
+由 [zgpeace](https://github.com/zgpeace) 维护 · **[https://zgpeace.github.io/](https://zgpeace.github.io/)**

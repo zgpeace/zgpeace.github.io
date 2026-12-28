@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic AI 中文复习笔记 · zgpeace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#182b47;font:17px/1.8 system-ui,-apple-system,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 20px 64px}header{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;padding:14px 0 22px;border-bottom:1px solid #d7e0ed;font-size:14px}
+a{color:#3159a9;text-underline-offset:3px}h1,h2,h3{line-height:1.35;color:#102442;scroll-margin-top:16px}h1{font-size:clamp(32px,5vw,48px);margin:34px 0 14px}h2{margin-top:48px;padding-top:18px;border-top:1px solid #d7e0ed;font-size:28px}h3{margin-top:26px;font-size:21px}
+p,li{overflow-wrap:anywhere}img{display:block;width:100%;height:auto;border:1px solid #d7e0ed;border-radius:10px;background:white}p:has(img){margin:22px 0}table{border-collapse:collapse;width:100%;background:white;font-size:15px}td,th{border:1px solid #d7e0ed;text-align:left;padding:9px}th{background:#e9eff9}code{background:#e5ebf4;padding:2px 4px;border-radius:4px}
+@media(prefers-color-scheme:dark){body{background:#101a2b;color:#d8e4f4}h1,h2,h3{color:#f0f5ff}a{color:#9fc2ff}table,th,code{background:#223149}td,th,h2,header,img{border-color:#40516b}}
+</style></head><body><main>
+<header><a href="../">← 返回课件库</a><a href="README.md">查看 Markdown</a></header>
+<h1 id="agentic-ai-中文复习笔记">Agentic AI 中文复习笔记</h1>
+<p>课程：Andrew Ng / DeepLearning.AI · Agentic AI</p>
+<p>这份笔记按课程五个模块整理，面向学完课程后的复习。截图选自官方论坛提供的讲义；图注中的 M 和页码对应各模块 PDF 的页序。官方论坛提醒讲义可能未持续维护，遇到差异以课程视频为准。</p>
+<ul>
+<li><a href="https://www.deeplearning.ai/courses/agentic-ai/">课程介绍</a></li>
+<li><a href="https://community.deeplearning.ai/t/agentic-ai-lecture-notes/881566">官方讲义入口</a></li>
+<li><a href="https://www.coursera.org/learn/dlai-agentic-ai">Coursera 课程大纲</a></li>
+</ul>
+<h2 id="目录">目录</h2>
+<ol type="1">
+<li><a href="#m1智能体工作流入门">M1：智能体工作流入门</a></li>
+<li><a href="#m2反思设计模式">M2：反思设计模式</a></li>
+<li><a href="#m3工具使用">M3：工具使用</a></li>
+<li><a href="#m4构建与评估的实用技巧">M4：构建与评估的实用技巧</a></li>
+<li><a href="#m5高度自主智能体的模式">M5：高度自主智能体的模式</a></li>
+<li><a href="#速查与自测">速查与自测</a></li>
+</ol>
+<h2 id="m1智能体工作流入门">M1：智能体工作流入门</h2>
+<h3 id="从一次生成到多步执行">从一次生成到多步执行</h3>
+<p>一次提示让模型直接写完文章，是直接生成。智能体工作流可以先列提纲，判断是否需要查资料，写初稿，再检查和修改。关键是把任务拆成可执行的步骤，让模型、工具和人各自承担适合的部分。</p>
+<p><img src="images/m1-p3.png" alt="M1 第 3 页：直接生成与迭代工作流" /></p>
+<p>自主程度是连续的：有些流程的步骤和工具由开发者写死；有些允许模型在预先定义的工具中选择；更自主的系统还会动态规划或编写代码。自主程度越高，越需要明确预算、权限、停止条件和人工接管点。</p>
+<p><img src="images/m1-p7.png" alt="M1 第 7 页：不同自主程度的工作流" /></p>
+<h3 id="为什么拆分">为什么拆分</h3>
+<ul>
+<li><strong>质量</strong>：把难任务分解后，可以在中间检查错误并补充信息。</li>
+<li><strong>速度</strong>：相互独立的搜索或读取可以并行；有依赖的步骤仍需顺序执行。</li>
+<li><strong>模块化</strong>：可替换模型、检索器或工具，单独定位故障。</li>
+<li><strong>适用性</strong>：步骤清晰、有标准流程、主要处理文本的任务更容易落地；开放式规划和多模态任务通常更难控制。</li>
+</ul>
+<p>例如处理客户邮件：提取订单号和问题 → 查询订单数据库 → 根据记录起草回复 → 审核后发送。提取失败时应请求补充信息；发送是有副作用的动作，应单独设权限和确认机制。</p>
+<p><img src="images/m1-p16.png" alt="M1 第 16 页：客户邮件处理流程" /></p>
+<h3 id="拆解与评估">拆解与评估</h3>
+<p>先观察真实输入和期望输出，再列出步骤。逐步问：模型能完成吗？需要什么工具或数据？失败如何发现？如果答案不清楚，继续拆分或加入人工审核。可用的构件包括模型、检索、数据库、代码执行和外部 API。</p>
+<p>评估既可以看端到端结果，也可以测单个组件。比如客服回复是否提及竞争对手，可用代码检查；文章质量则可用带评分标准的模型评审，并抽样人工复核。保存每步输入、输出和工具调用记录，便于定位错误。</p>
+<p><img src="images/m1-p29.png" alt="M1 第 29 页：将发现的错误转为可跟踪的评估" /></p>
+<h2 id="m2反思设计模式">M2：反思设计模式</h2>
+<h3 id="生成反馈修改">生成、反馈、修改</h3>
+<p>反思流程先生成结果，再用明确的标准检查并改写。反馈可以来自同一模型、另一个模型，也可以来自外部工具。代码任务中，运行测试得到的报错通常比让模型凭感觉检查更有依据。</p>
+<p><img src="images/m2-p5.png" alt="M2 第 5 页：结合执行结果的反思" /></p>
+<p>提示词应指出检查对象和标准。例如审查邮件时检查语气、事实、是否回答问题；审查代码时检查边界条件并运行测试。把反馈交给修改步骤，再次验证。设置迭代上限，避免反复改写却没有改善。</p>
+<h3 id="图表案例">图表案例</h3>
+<p>给定咖啡销售数据，先生成绘图代码并执行，再检查图表的标题、坐标轴、图例和数据范围，修改代码后重新绘图。可以让具备视觉能力的模型看图，也可以用程序检查数据和代码。</p>
+<p><img src="images/m2-p15.png" alt="M2 第 15 页：绘图、执行与修改" /></p>
+<h3 id="怎样判断反思有用">怎样判断反思有用</h3>
+<p>建立一组输入和参考答案，对比直接生成与反思版本。客观任务优先用单元测试、准确率等指标；主观任务使用细化的评分标准，分别打分。让模型直接二选一可能有位置偏差，可交换顺序或使用逐项评分，并用人工样本校准。</p>
+<p><img src="images/m2-p21.png" alt="M2 第 21 页：按评分标准检查图表" /></p>
+<p>复习要点：反思会增加调用成本和延迟。先测基线，再决定是否增加反馈轮次；如果模型缺少事实，优先接入可信数据或执行工具。</p>
+<h2 id="m3工具使用">M3：工具使用</h2>
+<h3 id="从工具调用到执行">从工具调用到执行</h3>
+<p>工具是可以执行的代码或服务，例如查询时间、检索数据库、搜索网页。模型根据工具说明生成结构化调用请求；应用程序校验参数、执行函数，再把结果交回模型。模型本身不会因为输出了函数名就自动执行代码。</p>
+<p><img src="images/m3-p4.png" alt="M3 第 4 页：简单工具执行流程" /></p>
+<p>工具定义要说明用途、参数类型和返回值。函数调用接口通常用 JSON Schema 描述参数；执行前校验必填字段、类型和授权，执行后处理超时、异常和空结果。一个任务也可以连续调用多个工具。</p>
+<h3 id="专用函数与代码执行">专用函数与代码执行</h3>
+<p>固定函数适合稳定且可控的操作；数据分析中，若为每个筛选、排序和聚合组合都写一个工具，会很快变得复杂。可以让模型生成代码完成灵活计算，再读取执行结果。代码执行需要隔离环境、资源限制和最小权限。</p>
+<p><img src="images/m3-p14.png" alt="M3 第 14 页：工具参数的 JSON Schema" /></p>
+<h3 id="mcp">MCP</h3>
+<p>Model Context Protocol 为应用与外部能力之间提供统一的连接方式。客户端连接服务器，发现并调用其提供的工具或访问资源。协议降低集成成本；实际权限、身份验证和数据访问范围仍要由应用配置。</p>
+<p><img src="images/m3-p21.png" alt="M3 第 21 页：MCP 客户端与服务器" /></p>
+<h2 id="m4构建与评估的实用技巧">M4：构建与评估的实用技巧</h2>
+<h3 id="从端到端错误开始">从端到端错误开始</h3>
+<p>先搭出能运行的流程，查看真实输出和执行轨迹。把失败按类型记录，例如发票日期提取错误、订单查询条件错误、回复遗漏关键信息。挑高频或影响大的错误建立指标，避免只凭几个漂亮示例判断效果。</p>
+<p><img src="images/m4-p5.png" alt="M4 第 5 页：以评估推动开发" /></p>
+<p>小规模评估集也能帮助起步：手工标注有代表性的样例，保留边界情况，之后随真实失败扩充。营销文案字数可以用代码检查；研究报告的可信度需要结合来源和评分标准。端到端评估回答整体是否可用，组件评估帮助找出哪里需要改进。</p>
+<h3 id="看轨迹并归因">看轨迹并归因</h3>
+<p>以研究智能体为例，依次检查搜索词、搜索结果、筛选、资料读取和最终写作。统计各环节的错误，优先修复影响最大的环节。错误可能沿流程传播，因此最终答案错了不代表最后一步模型出了问题。</p>
+<p><img src="images/m4-p16.png" alt="M4 第 16 页：研究流程中的错误计数" /></p>
+<h3 id="改进组件并复测">改进组件并复测</h3>
+<ul>
+<li>非模型组件：调整检索、过滤、数据质量或工具实现。</li>
+<li>模型组件：修改提示、提供示例、尝试不同模型；对照同一批样例比较。</li>
+<li>成本与延迟：记录各步 token、API 次数和运行时间，估算单次及总量成本；对独立步骤考虑并行。</li>
+<li>变更后跑回归评估，检查修复是否引入新问题。把开发过程当作反复观察、分析、改进的循环。</li>
+</ul>
+<p><img src="images/m4-p26.png" alt="M4 第 26 页：组件级评估的作用" /></p>
+<p><img src="images/m4-p39.png" alt="M4 第 39 页：开发与评估循环" /></p>
+<h2 id="m5高度自主智能体的模式">M5：高度自主智能体的模式</h2>
+<h3 id="规划与执行">规划与执行</h3>
+<p>先让模型根据任务和可用工具提出计划，再按步骤执行。结构化计划可包含步骤编号、描述、工具和参数，便于校验与记录。后续步骤依赖先前结果时，应允许根据观察调整计划。涉及退款、购买或发邮件时，执行前检查权限和必要的人工确认。</p>
+<p><img src="images/m5-p9.png" alt="M5 第 9 页：用 JSON 表示计划" /></p>
+<p>工具列表过细时，每遇到新问题都可能要增加专用函数。另一种做法是让模型编写代码进行筛选、排序和聚合，在沙箱中执行。动态代码更灵活，也需要更严格的隔离和验证。</p>
+<p><img src="images/m5-p13.png" alt="M5 第 13 页：通过代码解决规划中的计算任务" /></p>
+<h3 id="多智能体协作">多智能体协作</h3>
+<p>把任务分给职责不同的智能体，例如研究员收集资料、设计师制作图表、作者完成文稿。线性流程适合明确的交接；管理者可以按任务动态分派工作；更复杂的场景可以采用层级或互相通信的结构。</p>
+<p><img src="images/m5-p25.png" alt="M5 第 25 页：营销团队的线性交接" /></p>
+<p><img src="images/m5-p27.png" alt="M5 第 27 页：不同的通信结构" /></p>
+<p>多智能体会增加沟通成本、延迟和故障点。先用单个工作流做基线，再验证角色分工是否带来可测收益。定义交接格式、共享上下文、终止条件和冲突处理方式。</p>
+<h2 id="速查与自测">速查与自测</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>适用问题</th>
+<th>验证方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>反思</td>
+<td>初稿可检查、可修改</td>
+<td>单测、评分标准、人工抽样</td>
+</tr>
+<tr>
+<td>工具使用</td>
+<td>需要实时数据或外部操作</td>
+<td>参数校验、执行结果、权限记录</td>
+</tr>
+<tr>
+<td>规划</td>
+<td>步骤随输入变化</td>
+<td>检查计划、工具轨迹与完成条件</td>
+</tr>
+<tr>
+<td>多智能体</td>
+<td>可清晰划分职责</td>
+<td>比较单流程基线、交接质量与成本</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>客服回复内容正确但订单号查错了，应先查哪里？查看提取和数据库查询的轨迹，分别评估这两个组件。</li>
+<li>为什么反思后分数上涨不一定代表质量提高？评审模型可能有偏差；用固定样例、客观指标或人工复核验证。</li>
+<li>什么时候需要人工介入？信息不足、权限不足、风险较高或执行结果不确定时。</li>
+<li>如何判断多智能体是否值得采用？在同一评估集上比较质量、成本、延迟和失败率。</li>
+</ol>
+<p>截图版权归原课程权利人所有，仅用于对应概念的学习说明。中文说明为独立整理；原始讲义及课程内容请见上方官方入口。</p>
+
+</main></body></html>

@@ -192,3 +192,17 @@ for token_id in scores.topk(5).indices.tolist():
 **学习资料**　Jay Alammar、Maarten Grootendorst《Hands-On Large Language Models》第 1 章。文中六幅配图依据中文版的图 1-5、1-10、1-14、1-22、1-24 和 1-27 重绘。
 
 [第 1 章 Notebook（含运行输出）](https://github.com/zgpeace/Hands-On-Large-Language-Models/tree/main/chapter01) · [Colab 排错记录](https://github.com/zgpeace/Hands-On-Large-Language-Models/blob/main/chapter01/Colab%E8%BF%90%E8%A1%8C%E8%AE%B0%E5%BD%95.cn.md) · [全书章节索引](https://github.com/zgpeace/Hands-On-Large-Language-Models/blob/main/%E7%AB%A0%E8%8A%82%E7%B4%A2%E5%BC%95.cn.md)
+
+## 一起学，动手跑一遍
+
+如果你也在向 AI 工程师转型，欢迎给你感兴趣的仓库点个 **Star**，下次想复习或跑代码时，可以从 GitHub 的 Stars 里直接找到。
+
+**想跟着读，选「AI 狂人日记」。** 我在这里记录学习过程，分享图解、实验和踩过的坑。
+
+[⭐ 博客仓库 · zgpeace/zgpeace.github.io](https://github.com/zgpeace/zgpeace.github.io)
+
+**想亲手跑，选「大语言模型实战」。** 这里有全书 12 章的 Notebook、中文导读和 Mac 环境配置。第 1 章还保留了这次 Colab 的安装日志和推理输出。
+
+[⭐ 实战仓库 · zgpeace/Hands-On-Large-Language-Models](https://github.com/zgpeace/Hands-On-Large-Language-Models)
+
+如果你也做了文末的实验，欢迎分享两组候选词元的排序。换掉那只鸡之后，`drumsticks` 还排在前面吗？

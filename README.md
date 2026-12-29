@@ -12,6 +12,12 @@
 
 </div>
 
+## 图解大模型 · Hands-On Large Language Models
+
+[得到电子书《图解大模型：生成式 AI 原理与实战》](https://www.dedao.cn/ebook/detail?id=bODoM61kAj9Rql84gzG5nVNZopXKY3DqZPAwJLrBmEDv2QPMOyx7a6e1dbPQj2Zd) · [配套实战仓库](https://github.com/zgpeace/Hands-On-Large-Language-Models) · [第 1 章博客](articles/llm-01/README.md)
+
+[Chinese ebook on Dedao](https://www.dedao.cn/ebook/detail?id=bODoM61kAj9Rql84gzG5nVNZopXKY3DqZPAwJLrBmEDv2QPMOyx7a6e1dbPQj2Zd) · [Hands-on notebooks](https://github.com/zgpeace/Hands-On-Large-Language-Models) · [Chapter 1 study notes in Chinese](articles/llm-01/README.md)
+
 ## 从这里开始
 
 | 栏目 | 适合了解的内容 |

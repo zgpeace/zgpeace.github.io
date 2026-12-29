@@ -189,7 +189,7 @@ for token_id in scores.topk(5).indices.tolist():
 
 ---
 
-**学习资料**　Jay Alammar、Maarten Grootendorst《Hands-On Large Language Models》第 1 章。文中六幅配图依据中文版的图 1-5、1-10、1-14、1-22、1-24 和 1-27 重绘。
+**学习资料**　Jay Alammar、Maarten Grootendorst《Hands-On Large Language Models》第 1 章。中文版是[《图解大模型：生成式 AI 原理与实战》](https://www.dedao.cn/ebook/detail?id=bODoM61kAj9Rql84gzG5nVNZopXKY3DqZPAwJLrBmEDv2QPMOyx7a6e1dbPQj2Zd)，也可以在得到 App 搜索“图解大模型”。文中六幅配图依据中文版的图 1-5、1-10、1-14、1-22、1-24 和 1-27 重绘。
 
 [第 1 章 Notebook（含运行输出）](https://github.com/zgpeace/Hands-On-Large-Language-Models/tree/main/chapter01) · [Colab 排错记录](https://github.com/zgpeace/Hands-On-Large-Language-Models/blob/main/chapter01/Colab%E8%BF%90%E8%A1%8C%E8%AE%B0%E5%BD%95.cn.md) · [全书章节索引](https://github.com/zgpeace/Hands-On-Large-Language-Models/blob/main/%E7%AB%A0%E8%8A%82%E7%B4%A2%E5%BC%95.cn.md)
 

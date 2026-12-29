@@ -80,6 +80,8 @@ h1 span { letter-spacing: -.066em }
 .block { padding-top: clamp(40px, 3.8vw, 66px) }
 h2 { font-size: clamp(29px, 2.45vw, 40px); font-weight: 650; letter-spacing: -.028em; line-height: 1.25 }
 .block > .row { margin-bottom: 24px }
+.book-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 16px; font-size: 15px; color: var(--link) }
+.book-links a:hover { text-decoration: underline; text-underline-offset: 4px }
 .note-list { background: var(--surface); border-radius: 18px; padding-inline: clamp(18px, 3vw, 32px) }
 .note-link { padding-block: clamp(20px, 2.4vw, 30px); display: grid; gap: 6px 18px;
   grid-template-columns: minmax(0, 1fr) auto; align-items: center;

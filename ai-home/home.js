@@ -89,7 +89,7 @@
   const notes = {name:'博客', entries:[
     {tag:'博客',title:'全部文章',note:'文章列表 归档 iOS Swift Git 开发工具',url:'/articles/'},
     {tag:'课程笔记',title:'Agentic AI 中文复习笔记',note:'智能体 工具调用 反思 评估 规划',url:'/ai-decks/agentic-ai/'},
-    {tag:'第 1 章',title:'大模型怎么讲出一个笑话？',note:'Phi-3 Colab 词元 嵌入 注意力 BERT GPT 大语言模型',url:'/articles/llm-01/'}
+    {tag:'第 1 章',title:'大模型怎么讲出一个笑话？',note:'图解大模型 Hands-On Large Language Models Phi-3 Colab 词元 嵌入 注意力 BERT GPT 大语言模型',url:'/articles/llm-01/'}
   ]};
   const topics = [notes,series,
     {name:'AI 实验课', entries:[

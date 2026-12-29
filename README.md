@@ -16,6 +16,7 @@
 
 | 栏目 | 适合了解的内容 |
 | --- | --- |
+| [大模型怎么讲出一个笑话？](articles/llm-01/README.md) | 第 1 章学习笔记，记录 Phi-3 推理与排错。 [网页版与公众号复制](https://zgpeace.github.io/articles/llm-01/) |
 | [180 天 AI 实验课](https://zgpeace.github.io/ai-infra/) | 按阶段学习推理调度、多智能体编排、评测、权限与防御，结合代码实践。 |
 | [LLM 后训练进化指南](https://zgpeace.github.io/ai-decks/post-training/) | 从模型基础、后训练算法到推理模型、提示词与智能体工程。 |
 | [Agentic AI 中文复习笔记](https://zgpeace.github.io/ai-decks/agentic-ai/) | 按吴恩达课程的五个模块复习工作流、反思、工具使用、评估和规划，附课件截图。 |

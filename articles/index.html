@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>博客 · AI 狂人日记 · zgpeace</title>
+  <meta name="description" content="zgpeace 的 AI 工程学习笔记、iOS 开发记录、开发工具与生活随笔。按主题浏览文章摘要和代码示例。">
+  <link rel="canonical" href="https://zgpeace.github.io/articles/">
+  <link rel="icon" href="../ai-home/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../ai-home/home.css">
+  <link rel="stylesheet" href="articles.css">
+  <script>
+    try {
+      const theme = localStorage.getItem('zgpeace.home.theme');
+      document.documentElement.classList.toggle('night', theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+    } catch {}
+  </script>
+  <script defer src="articles.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <nav class="wrap blog-nav" aria-label="主导航">
+      <a class="brand" href="../index.html">zgpeace</a>
+      <a href="../index.html">首页</a>
+      <a href="./" aria-current="page">博客</a>
+      <a href="../ai-infra/index.html">AI 实验课</a>
+      <a href="../ai-decks/index.html">课件库</a>
+    </nav>
+  </header>
+  <main class="wrap catalog">
+    <h1>博客</h1>
+    <p class="intro">从 iOS 开发到 AI 工程，记录我读过的书、跑过的代码和遇到的问题。</p>
+    <div class="filters" hidden>
+      <label for="search-posts">搜索文章</label>
+      <input type="search" id="search-posts" placeholder="标题、摘要或日期" autocomplete="off">
+      <label for="year">范围</label>
+      <select id="year">
+        <option value="">全部文章</option>
+        <option value="ai">AI 工程</option>
+        <option value="2016">2016 年</option>
+        <option value="2015">2015 年</option>
+      </select>
+      <span role="status" id="count"></span>
+    </div>
+    <section id="ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">AI 工程学习笔记</h2>
+      <ul class="posts">
+        <li>
+          <a href="llm-01/index.html">
+            <span>大语言模型实战 · 第 1 章</span>
+            <h3>大模型怎么讲出一个笑话？我用 Phi-3 追了一遍从输入到输出的过程</h3>
+            <p>从一个英文双关语理解词元、嵌入和注意力。附 Colab 上的 T4 推理代码，以及依赖安装、模型下载和变量未定义的排查过程。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../ai-decks/agentic-ai/index.html">
+            <span>吴恩达课程笔记 · Agentic AI</span>
+            <h3>Agentic AI 中文复习笔记</h3>
+            <p>结合课程讲义，整理工作流、反思、工具调用、评估与规划。每个模块都能按图回顾关键步骤。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section id="2016" aria-labelledby="year-2016">
+      <h2 id="year-2016">2016 年</h2>
+      <ul class="posts">
+        <li>
+          <a href="../2016/06/22/objc/Memory-Management-Program/index.html">
+            <time datetime="2016-06-22">2016-06-22</time>
+            <h3>Objective-C 内存管理</h3>
+            <p>从属性声明入手，对照 assign、retain 和 copy 在赋值时如何处理对象。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/06/21/objc/iOS-AOP/index.html">
+            <time datetime="2016-06-21">2016-06-21</time>
+            <h3>iOS 中的 AOP 与 Method Swizzling</h3>
+            <p>从方法交换的例子看如何在运行时为现有方法增加行为。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/06/12/dev-tool/xcode-plugin/index.html">
+            <time datetime="2016-06-12">2016-06-12</time>
+            <h3>Xcode 插件推荐</h3>
+            <p>整理当时常用的 Xcode 插件和相关介绍。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/06/07/network/network-tools/index.html">
+            <time datetime="2016-06-07">2016-06-07</time>
+            <h3>Charles、Wireshark 与 Fiddler</h3>
+            <p>从抓包工具入门，结合 Wireshark 观察 TCP 三次握手。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/04/21/network/dns-hijeck/index.html">
+            <time datetime="2016-04-21">2016-04-21</time>
+            <h3>DNS 劫持与域名解析</h3>
+            <p>从 Google DNS 劫持案例出发，梳理域名解析、劫持和污染的区别。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/03/28/objc/UIKit-objc/index.html">
+            <time datetime="2016-03-28">2016-03-28</time>
+            <h3>用 XIB 加载 UIView</h3>
+            <p>记录直接加载视图和通过 File’s Owner 建立变量关联的几种方式。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/03/28/objc/Runtime-Objc/index.html">
+            <time datetime="2016-03-28">2016-03-28</time>
+            <h3>Objective-C Runtime 与方法交换</h3>
+            <p>通过 Method Swizzling 了解 Objective-C 运行时的 Hook 技术。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/03/06/self/iphone5s-replace-camera/index.html">
+            <time datetime="2016-03-06">2016-03-06</time>
+            <h3>给 iPhone 5s 更换摄像头</h3>
+            <p>记录拆机和更换后置摄像头时需要留意的部件。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/01/16/hello-world/index.html">
+            <time datetime="2016-01-16">2016-01-16</time>
+            <h3>每天一小时</h3>
+            <p>从自我介绍和读书计划开始，记录写博客的初衷。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/01/08/self/fire-with-fire/index.html">
+            <time datetime="2016-01-08">2016-01-08</time>
+            <h3>《火线反攻》观后感</h3>
+            <p>记下电影中消防员救人时的一段对白，以及它给我留下的印象。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/01/06/objc/ios-interview/index.html">
+            <time datetime="2016-01-06">2016-01-06</time>
+            <h3>iOS 面试题与招聘参考</h3>
+            <p>整理面试题库和招聘文章，帮助准备 iOS 开发面试。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/01/06/dev-tool/cocoapods/index.html">
+            <time datetime="2016-01-06">2016-01-06</time>
+            <h3>CocoaPods 入门</h3>
+            <p>从管理 iOS 项目依赖到编写 podspec 文件，整理使用教程。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/01/05/network/XX-Net-Agent/index.html">
+            <time datetime="2016-01-05">2016-01-05</time>
+            <h3>XX-Net 代理使用记录</h3>
+            <p>记录当时从 GoAgent 切换到 XX-Net 的过程和参考资料。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/01/02/Swift-beginner/index.html">
+            <time datetime="2016-01-02">2016-01-02</time>
+            <h3>Swift 入门资料</h3>
+            <p>汇总 iOS 开发会议、Swift 入门教程和示例项目。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2016/01/01/self/Copenhagen-Berlin-Poland-2015/index.html">
+            <time datetime="2016-01-01">2016-01-01</time>
+            <h3>哥本哈根、柏林与波兰旅行记</h3>
+            <p>回顾 2015 年的欧洲旅行，从哥本哈根市政厅开始。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section id="2015" aria-labelledby="year-2015">
+      <h2 id="year-2015">2015 年</h2>
+      <ul class="posts">
+        <li>
+          <a href="../2015/12/30/dev-tool/git-command/index.html">
+            <time datetime="2015-12-30">2015-12-30</time>
+            <h3>Git 的 pull、fetch、rebase 和 merge</h3>
+            <p>对照四个常见命令，理解远端更新如何进入本地分支。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2015/12/17/book-list/index.html">
+            <time datetime="2015-12-17">2015-12-17</time>
+            <h3>扎克伯格的 2015 年书单</h3>
+            <p>整理马克·扎克伯格在 2015 年读过的 21 本书。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2015/12/12/purge-builds/index.html">
+            <time datetime="2015-12-12">2015-12-12</time>
+            <h3>清理 Mac 存储空间</h3>
+            <p>记录清理开发构建文件的方法，以及如何给常用命令设置别名。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2015/12/12/blog-list/index.html">
+            <time datetime="2015-12-12">2015-12-12</time>
+            <h3>iOS 开发博客与学习资源</h3>
+            <p>汇总 iOS 开发博客、教程和学习资料，方便查找。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2015/12/02/dev-tool/github/index.html">
+            <time datetime="2015-12-02">2015-12-02</time>
+            <h3>值得关注的 GitHub 项目</h3>
+            <p>收藏移动开发相关的开源项目和开发者主页。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2015/11/30/present-modal-view/index.html">
+            <time datetime="2015-11-30">2015-11-30</time>
+            <h3>iOS 模态视图的使用</h3>
+            <p>通过小例子理解何时使用模态视图控制器。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2015/11/06/dev-tool/pod-warning/index.html">
+            <time datetime="2015-11-06">2015-11-06</time>
+            <h3>CocoaPods 0.35.0 的安装警告</h3>
+            <p>记录当时执行 pod 命令出现警告后，如何通过重新安装解决问题。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2015/10/26/good-article/index.html">
+            <time datetime="2015-10-26">2015-10-26</time>
+            <h3>好文推荐</h3>
+            <p>收集科学、生活方式和开发技巧等主题的文章。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2015/10/26/dev-tool/xcode-build-setting-architecture/index.html">
+            <time datetime="2015-10-26">2015-10-26</time>
+            <h3>Xcode 的 Architecture 设置</h3>
+            <p>用 lipo 查看静态库支持哪些架构，再对照 Xcode 的构建选项。</p>
+          </a>
+        </li>
+        <li>
+          <a href="../2015/10/25/dev-tool/hexo-basic/index.html">
+            <time datetime="2015-10-25">2015-10-25</time>
+            <h3>用 Hexo 搭建博客</h3>
+            <p>记录搭建博客时配置 404 页面、访问统计和隐藏文件的技巧。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <p id="empty" hidden>没有找到相关的文章。试试“注意力”、“Swift”或“Git”。</p>
+  </main>
+  <footer class="wrap">
+    <span>© zgpeace · AI 狂人日记</span>
+    <a href="#">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+.blog-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 36px);
+  min-height: var(--nav);
+  font-size: 14px;
+  color: var(--sub);
+}
+.blog-nav .brand { margin-right: auto; color: var(--ink) }
+.blog-nav [aria-current], .blog-nav a:hover { color: var(--link) }
+.catalog { max-width: 900px; padding: clamp(32px, 6vw, 72px) 0 64px }
+.catalog h1 { font-size: clamp(40px, 5vw, 60px) }
+.catalog .intro { margin-top: 12px; font-size: 18px; color: var(--sub) }
+.filters:not([hidden]) {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.filters input, .filters select {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.filters input { flex: 1 1 220px; min-width: 0 }
+#count { color: var(--muted); white-space: nowrap }
+.catalog h2 { font-size: 25px; margin: 40px 0 16px }
+.posts { padding: 0; margin: 0; list-style: none; background: var(--surface); border-radius: 18px }
+.posts li { padding-inline: clamp(18px, 3vw, 32px) }
+.posts li + li { border-top: 1px solid var(--line) }
+.posts a { display: block; padding-block: 24px }
+.posts time, .posts span { font-size: 14px; color: var(--muted) }
+.posts h3 { font-size: clamp(18px, 2vw, 22px); margin: 5px 0 8px; line-height: 1.45 }
+.posts p { font-size: 16px; line-height: 1.75; color: var(--sub) }
+.posts a:hover h3 { color: var(--link) }
+#empty { padding: 48px 0; color: var(--sub) }
+@media (max-width: 560px) {
+  .blog-nav { gap: 10px; font-size: 13px }
+  .blog-nav .brand { font-size: 18px }
+  .filters input { flex-basis: calc(100% - 90px) }
+  #count { margin-left: auto }
+  .catalog .intro { font-size: 16px }
+}

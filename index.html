@@ -20,9 +20,9 @@
     const pageRoot = document.documentElement;
     pageRoot.classList.toggle('night', pageRoot.dataset.theme ? pageRoot.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
   </script>
-  <link rel="stylesheet" href="/ai-home/home.css">
+  <link rel="stylesheet" href="/ai-home/home.css?v=blog">
   <script defer src="/ai-home/art.js"></script>
-  <script defer src="/ai-home/home.js?v=llm-01"></script>
+  <script defer src="/ai-home/home.js?v=blog"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -42,6 +42,7 @@
       </a>
       <nav id="nav" aria-label="主导航">
         <a href="#top" aria-current="page">首页</a>
+        <a href="/articles/">博客</a>
         <a href="/ai-infra/">AI 实验课</a>
         <a href="/ai-decks/">课件库</a>
         <a href="#briefing">AI 早报</a>
@@ -67,18 +68,31 @@
         <h1 id="intro"><span>AI</span> 狂人日记</h1>
         <p>每天一小时，探索大模型原理与 AI 工程实践。</p>
         <div class="actions">
-          <a class="primary" href="/ai-infra/">进入实验课</a>
+          <a class="primary" href="/articles/">阅读博客</a>
+          <a class="more" href="/ai-infra/">进入实验课<svg aria-hidden="true"><use href="#chevron"/></svg></a>
           <a class="more" href="/ai-decks/">浏览课件<svg aria-hidden="true"><use href="#chevron"/></svg></a>
         </div>
       </div>
     </section>
     <section class="wrap block" aria-labelledby="notes">
-      <h2 id="notes">AI 工程学习笔记</h2>
-      <a class="note-link" href="/articles/llm-01/">
-        <span>《Hands-On Large Language Models》· 第 1 章</span>
-        <strong>大模型怎么讲出一个笑话？我用 Phi-3 追了一遍从输入到输出的过程</strong>
-        <svg aria-hidden="true"><use href="#arrow"/></svg>
-      </a>
+      <div class="row">
+        <h2 id="notes">博客</h2>
+        <a class="more" href="/articles/">全部文章<svg aria-hidden="true"><use href="#chevron"/></svg></a>
+      </div>
+      <div class="note-list">
+        <a class="note-link" href="/articles/llm-01/">
+          <span>大语言模型实战 · 第 1 章</span>
+          <strong>大模型怎么讲出一个笑话？我用 Phi-3 追了一遍从输入到输出的过程</strong>
+          <p>从一个英文双关语理解词元、嵌入和注意力，复盘在 Colab 上加载 Phi-3 时遇到的三个报错。</p>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="note-link" href="/ai-decks/agentic-ai/">
+          <span>吴恩达课程笔记 · Agentic AI</span>
+          <strong>Agentic AI 中文复习笔记</strong>
+          <p>用课程讲义里的图解回顾智能体工作流、反思、工具调用、评估和规划。</p>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
     </section>
     <section class="wrap block" id="featured" aria-labelledby="picks">
       <div class="row">
@@ -128,7 +142,7 @@
       </div>
       <label class="field">
         <svg aria-hidden="true"><use href="#magnifier"/></svg>
-        <input type="search" id="query" autocomplete="off" placeholder="搜索实验、课件和早报" aria-label="搜索实验、课件和早报">
+        <input type="search" id="query" autocomplete="off" placeholder="搜索博客、实验、课件和早报" aria-label="搜索博客、实验、课件和早报">
       </label>
       <div id="results" tabindex="0" aria-label="专题和搜索结果"></div>
     </div>

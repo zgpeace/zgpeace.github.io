@@ -25,7 +25,7 @@
     .title-copy:hover { background:transparent; text-decoration:underline }
     main { padding-bottom:60px }
     article p:first-child { color:#5b6878 }
-    @media(max-width:480px) { nav,main { padding-inline:16px } nav { gap:10px; font-size:13px } button { padding:9px 11px } h1 { margin-top:30px } }
+    @media(max-width:480px) { nav,main { padding-inline:16px } nav { gap:10px; font-size:13px; flex-wrap:wrap; padding-block:8px } button { padding:9px 11px } h1 { margin-top:30px } }
     @media print { header,button { display:none } }
   </style>
 </head>
@@ -33,6 +33,7 @@
   <header>
     <nav aria-label="文章工具">
       <a href="https://zgpeace.github.io/">AI 狂人日记</a>
+      <a href="../index.html">博客列表</a>
       <a href="README.md">Markdown</a>
       <button id="copy" type="button">复制公众号正文</button>
     </nav>

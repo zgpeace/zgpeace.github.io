@@ -6,7 +6,7 @@
 
 面向开发者与 AI 工程实践者的中文学习站。每天一小时，从大模型原理走到智能体与工程实践。
 
-**[🌐 访问博客](https://zgpeace.github.io/) · [📚 浏览课件库](https://zgpeace.github.io/ai-decks/) · [🧪 进入 AI 实验课](https://zgpeace.github.io/ai-infra/)**
+**[🌐 访问首页](https://zgpeace.github.io/) · [博客列表](articles/index.html) · [📚 浏览课件库](https://zgpeace.github.io/ai-decks/) · [🧪 进入 AI 实验课](https://zgpeace.github.io/ai-infra/)**
 
 [![GitHub stars](https://img.shields.io/github/stars/zgpeace/zgpeace.github.io?style=flat&label=Star%20this%20repo&color=087f80)](https://github.com/zgpeace/zgpeace.github.io/stargazers)
 

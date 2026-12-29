@@ -86,7 +86,9 @@
     {tag:'第 04 册',title:'Agent Control Plane',note:'把高效协作和安全治理统一成工程系统 安全 防御 Agent AI Infra 效率',url:'/ai-decks/agent-control-plane/'},
     {tag:'第 05 册',title:'AI 参与 API 运维，谁来踩刹车？',note:'AI 与 API 值班减负 ITSO SRE 告警 工单 疲于救火 二八法则 帕累托 智能复利 曾鸣 安全 验收 人机共创',url:'/ai-decks/api-ops/'}
   ]};
-  const notes = {name:'AI 工程学习笔记', entries:[
+  const notes = {name:'博客', entries:[
+    {tag:'博客',title:'全部文章',note:'文章列表 归档 iOS Swift Git 开发工具',url:'/articles/'},
+    {tag:'课程笔记',title:'Agentic AI 中文复习笔记',note:'智能体 工具调用 反思 评估 规划',url:'/ai-decks/agentic-ai/'},
     {tag:'第 1 章',title:'大模型怎么讲出一个笑话？',note:'Phi-3 Colab 词元 嵌入 注意力 BERT GPT 大语言模型',url:'/articles/llm-01/'}
   ]};
   const topics = [notes,series,

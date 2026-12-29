@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "items": [
       {
-        "name": "NVIDIA/warp",
-        "title": "NVIDIA Warp 用 Python 编写可微仿真内核",
-        "summary": "Warp 可将 Python 函数即时编译成在 CPU 或 GPU 上执行的内核，并把物理仿真接入 PyTorch、JAX 等训练流程。官方 macOS 安装包支持 Apple Silicon 的 CPU 执行，暂不支持 Metal 加速。",
-        "url": "https://github.com/NVIDIA/warp"
+        "name": "Panniantong/Agent-Reach",
+        "title": "Agent Reach 让编程智能体检索代码讨论和视频字幕",
+        "summary": "Agent Reach 可接入 Claude Code、Codex 等工具，让智能体检索 GitHub 仓库和 Issue 讨论、读取视频字幕。不同渠道有各自的使用条件，例如读取 B 站字幕需要登录，YouTube 语音转写需要配置服务商密钥。",
+        "url": "https://github.com/Panniantong/Agent-Reach"
       },
       {
-        "name": "openai/whisper",
-        "title": "Whisper 用滑动窗口转写长音频",
-        "summary": "Whisper 能识别语种，并以 30 秒滑动窗口转写长音频。若要把非英语语音翻译成英文，项目建议选用 medium 或 large 等多语种模型，turbo 即使设为翻译模式也会输出原语言。",
-        "url": "https://github.com/openai/whisper"
+        "name": "thisnick/agent-wechat",
+        "title": "Agent WeChat 为微信消息提供命令行和智能体接口",
+        "summary": "这款第三方开源微信客户端让桌面应用、命令行、HTTP 和 WebSocket 接口以及 OpenClaw 插件共用一个后端。开发者可通过事件流接收消息，并按应用限制 API 令牌的权限。",
+        "url": "https://github.com/thisnick/agent-wechat"
       },
       {
-        "name": "lusor-ai/lusor",
-        "title": "Lusor 让智能体操作 iPhone 和安卓真机",
-        "summary": "开发者可在自有或云端设备上运行移动应用，先用固定脚本执行已知流程，遇到界面变化时再交给智能体处理。通过命令行在本地控制 iPhone 真机需要配备 Xcode 的 Mac。",
-        "url": "https://github.com/lusor-ai/lusor"
+        "name": "0x0funky/agent-sprite-forge",
+        "title": "Agent Sprite Forge 把角色描述转成游戏动画素材",
+        "summary": "这套智能体技能可根据文字描述生成二维角色、动作和地图，导出带帧时序的 PNG 序列或精灵图集。项目还支持生成可在浏览器中试玩的单文件 HTML 原型。",
+        "url": "https://github.com/0x0funky/agent-sprite-forge"
       },
       {
-        "name": "agegr/pi-web",
-        "title": "Pi Web 让开发者在浏览器里接续本地编程会话",
-        "summary": "Pi Web 复用 Pi 的本地配置和会话文件，按项目展示上下文用量、费用和运行状态。开发者可从历史消息创建分支，试验另一种修改方案，再查看 Git 差异。",
-        "url": "https://github.com/agegr/pi-web"
+        "name": "sergebulaev/linkedin-skills",
+        "title": "LinkedIn Skills 为 Claude Code 和 Codex 提供内容编辑工具",
+        "summary": "这套技能可将语音备忘录整理成帖子，按主题制定七天发布计划，并根据用户的修改归纳写作规则。项目将人工确认安排在发布之前，方便逐条审阅草稿。",
+        "url": "https://github.com/sergebulaev/linkedin-skills"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "items": [
       {
-        "name": "Epoch AI",
-        "title": "NVIDIA AI 芯片占用的全球 EUV 光刻产能份额上升",
-        "summary": "Epoch AI 估算，制造 NVIDIA AI 芯片所需的极紫外光刻产能占全球的比例，从 2023 年的约 1% 升至 2026 年的 6% 至 9%。高带宽内存（HBM）贡献了约六成的曝光次数增量，2026 年第二季度起的估算采用了芯片销量预测。",
-        "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-        "discussion": "https://news.ycombinator.com/item?id=51073598"
+        "name": "FastAPI",
+        "title": "FastAPI 集成 FastMCP，工具认证需单独配置",
+        "summary": "开发者可用 app.mcp() 创建 MCP 服务，让客户端发现并调用 Python 函数。官方文档提醒，FastAPI 路由的认证依赖不会自动应用到 MCP 工具，需要通过 app.mcp(auth=...) 为服务配置认证。",
+        "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+        "discussion": "https://news.ycombinator.com/item?id=51086720"
       },
       {
-        "name": "Chunk of Coal",
-        "title": "JSON Huang 用 GPU 并行识别 JSON 分隔符",
-        "summary": "作者把每个字节对解析状态的影响表示为函数，再用并行前缀扫描判断逗号位于字符串内部还是元素之间。针对 HN 读者的提问，作者表示将另文公布与 simdjson 的吞吐量和能效对比。",
-        "url": "https://chunkofcoal.com/posts/gpu-json/",
-        "discussion": "https://news.ycombinator.com/item?id=51075712"
+        "name": "Fred Gao（Inside China）",
+        "title": "DeepSeek 工程师谈如何教模型编写计算内核",
+        "summary": "Fred Gao 译介了 DeepSeek 工程师刘胜与的年终回顾。刘胜与写道，随着 AI 开始参与内核设计和实现，他把部分精力转向审查智能体的执行记录、生成训练数据，并把内核优化经验整理成反馈。",
+        "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+        "discussion": "https://news.ycombinator.com/item?id=51093131"
       },
       {
-        "name": "Apollo",
-        "title": "美国大型 AI 数据中心到 2028 年能交付多少算力？",
-        "summary": "Apollo 根据 Epoch AI 预计的投运时间推算，美国大型 AI 数据中心累计交付的计算量将从 2026 年的 1,300 万等效 H100 卡年增至 2028 年的 7,400 万卡年。同期装机规模预计从约 1,700 万张增至 5,800 万张等效 H100。",
-        "url": "https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028",
-        "discussion": "https://news.ycombinator.com/item?id=51078365"
+        "name": "Meta AI",
+        "title": "Stem Fission 提供两种规模的音乐分轨模型",
+        "summary": "Stem Fission 能从混合音频中分离人声、鼓、贝斯和其他乐器。项目列出的 BF16 推理显存需求分别为小模型约 4 GB、大模型约 7 GB，便于开发者按设备容量选型。",
+        "url": "https://github.com/facebookresearch/stem-fission",
+        "discussion": "https://news.ycombinator.com/item?id=51094636"
       },
       {
-        "name": "Josh Strange",
-        "title": "前沿模型的使用限制如何影响独立开发者？",
-        "summary": "作者担心，模型供应商对训练其他模型等用途设置限制，会扩大独立开发者与大型实验室之间的能力差距。HN 读者也讨论了研究人员能否长期获得所需的模型访问权限。",
-        "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
-        "discussion": "https://news.ycombinator.com/item?id=51074546"
+        "name": "Aligned Institute",
+        "title": "开源采购评估工具区分 AI 供应商自述与实测证据",
+        "summary": "这套工具将 30 项检查与 OWASP 大模型风险清单、NIST AI 600-1 等资料对应起来，覆盖智能体工具权限和数据留存等问题。团队可用 Python 命令行工具对填好的 CSV 评分，统计有多少项判断仅依赖供应商自述。",
+        "url": "https://github.com/Aligned-Institute/owasp-llm-procurement-checklist",
+        "discussion": "https://news.ycombinator.com/item?id=51093486"
       }
     ]
   }

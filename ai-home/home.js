@@ -91,7 +91,13 @@
     {tag:'课程笔记',title:'Agentic AI 中文复习笔记',note:'智能体 工具调用 反思 评估 规划',url:'/ai-decks/agentic-ai/'},
     {tag:'第 1 章',title:'大模型怎么讲出一个笑话？',note:'图解大模型 Hands-On Large Language Models Phi-3 Colab 词元 嵌入 注意力 BERT GPT 大语言模型',url:'/articles/llm-01/'}
   ]};
-  const topics = [notes,series,
+  const business = {name:'商业研究', entries:[
+    {tag:'图解',title:'图解商业帝国 · 企业图鉴',note:'企业 商业帝国 公司 故事 亚马逊 AWS 苹果 星巴克 竞争 商业模式',url:'/business-empires/#companies'},
+    {tag:'产品',title:'重量级产品成长史',note:'AWS S3 EC2 Lambda iPhone CUDA 产品选择 SMART',url:'/business-empires/#products'},
+    {tag:'图解',title:'图解阅读室',note:'商业飞轮 竞争 图表 时间轴 企业机制',url:'/business-empires/#gallery'},
+    {tag:'数据',title:'企业公开数据对照',note:'中美 薪酬 晋升 工作强度 商业地位 产业',url:'/business-empires/#data'}
+  ]};
+  const topics = [notes,series,business,
     {name:'AI 实验课', entries:[
       [1,'推理、队列与调度'], [31,'多 Agent 编排'], [61,'评测与可观测性'],
       [91,'身份、权限与隔离'], [121,'AI 防御与恢复'], [151,'Agent Control Plane']
@@ -127,7 +133,7 @@
   function results() {
     const term = query.value.trim().toLowerCase();
     const groups = term ? [
-      notes, series, {name:'AI 实验课',entries:experiments}, {name:'课件',entries:pages},
+      notes, series, business, {name:'AI 实验课',entries:experiments}, {name:'课件',entries:pages},
       {name:'AI 早报',entries:headlines}
     ] : topics;
     const list = $('results');
@@ -147,12 +153,12 @@
     else if (term && (!experiments.length || !pages.length)) {
       list.append(element('p','部分索引加载失败，请清空搜索框按专题浏览。'));
     }
-    if (!list.firstChild) list.append(element('p','没有找到相关内容。试试「注意力」、PPO 或 D001。'));
+    if (!list.firstChild) list.append(element('p','没有找到相关内容。试试「注意力」、PPO、D001 或「商业帝国」。'));
     list.scrollTop = 0;
   }
   function openLibrary(search) {
     menu(false);
-    $('dialog-title').textContent = search ? '搜索 AI 内容' : '全部专题';
+    $('dialog-title').textContent = search ? '搜索专题' : '全部专题';
     query.value = '';
     results();
     library.showModal();
@@ -259,3 +265,4 @@
   document.addEventListener('visibilitychange',refresh);
   window.setInterval(refresh,15*60*1000);
 })();
+

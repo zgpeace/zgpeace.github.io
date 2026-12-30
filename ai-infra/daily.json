@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "items": [
       {
-        "name": "Panniantong/Agent-Reach",
-        "title": "Agent Reach 让编程智能体检索代码讨论和视频字幕",
-        "summary": "Agent Reach 可接入 Claude Code、Codex 等工具，让智能体检索 GitHub 仓库和 Issue 讨论、读取视频字幕。不同渠道有各自的使用条件，例如读取 B 站字幕需要登录，YouTube 语音转写需要配置服务商密钥。",
-        "url": "https://github.com/Panniantong/Agent-Reach"
+        "name": "infiniflow/ragflow",
+        "title": "RAGFlow 让智能体分步检索并核对证据",
+        "summary": "遇到复杂问题时，RAGFlow 可将问题拆开，多轮检索文档并核对证据。开发者能按任务调整检索深度，通过可视化界面检查文档分块和回答所引用的原文。",
+        "url": "https://github.com/infiniflow/ragflow"
       },
       {
-        "name": "thisnick/agent-wechat",
-        "title": "Agent WeChat 为微信消息提供命令行和智能体接口",
-        "summary": "这款第三方开源微信客户端让桌面应用、命令行、HTTP 和 WebSocket 接口以及 OpenClaw 插件共用一个后端。开发者可通过事件流接收消息，并按应用限制 API 令牌的权限。",
-        "url": "https://github.com/thisnick/agent-wechat"
+        "name": "NousResearch/hermes-agent",
+        "title": "Hermes Agent 从历史会话中提取可复用技能",
+        "summary": "Hermes Agent 用全文检索和大模型摘要查找过往对话，完成复杂任务后可将操作经验整理成技能。用户可在笔记本或服务器上运行智能体，再通过手机接续对话。",
+        "url": "https://github.com/NousResearch/hermes-agent"
       },
       {
-        "name": "0x0funky/agent-sprite-forge",
-        "title": "Agent Sprite Forge 把角色描述转成游戏动画素材",
-        "summary": "这套智能体技能可根据文字描述生成二维角色、动作和地图，导出带帧时序的 PNG 序列或精灵图集。项目还支持生成可在浏览器中试玩的单文件 HTML 原型。",
-        "url": "https://github.com/0x0funky/agent-sprite-forge"
+        "name": "mattpocock/skills",
+        "title": "用智能体追问需求、记录设计决策和编写测试",
+        "summary": "这套工程技能可按需组合。grill-with-docs 通过追问澄清需求，同步更新项目术语表和架构决策记录，tdd 则引导智能体先写失败测试，再实现功能并重构。",
+        "url": "https://github.com/mattpocock/skills"
       },
       {
-        "name": "sergebulaev/linkedin-skills",
-        "title": "LinkedIn Skills 为 Claude Code 和 Codex 提供内容编辑工具",
-        "summary": "这套技能可将语音备忘录整理成帖子，按主题制定七天发布计划，并根据用户的修改归纳写作规则。项目将人工确认安排在发布之前，方便逐条审阅草稿。",
-        "url": "https://github.com/sergebulaev/linkedin-skills"
+        "name": "shinyobjectz/raea",
+        "title": "raea 用本地 GPU 渲染智能体生成的视频和三维场景",
+        "summary": "智能体根据描述编写 React 和 TypeScript 代码，用户可在渲染结果上直接标注修改意见。项目还提供视频检查工具，可发现文字被裁切、对比度过低和画面冻结等问题。",
+        "url": "https://github.com/shinyobjectz/raea"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "items": [
       {
-        "name": "FastAPI",
-        "title": "FastAPI 集成 FastMCP，工具认证需单独配置",
-        "summary": "开发者可用 app.mcp() 创建 MCP 服务，让客户端发现并调用 Python 函数。官方文档提醒，FastAPI 路由的认证依赖不会自动应用到 MCP 工具，需要通过 app.mcp(auth=...) 为服务配置认证。",
-        "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
-        "discussion": "https://news.ycombinator.com/item?id=51086720"
+        "name": "Simeron Technologies",
+        "title": "Marlin-4B 的六项评测成绩如何？",
+        "summary": "Marlin 为循环语言模型增加专用 KV 存储空间，用来保留中间状态。据项目团队自测，Marlin-4B 的六项评测平均分为 66.0%，略高于 Devstral 2 24B 的 65.1%，低于 Gemma 4 12B 的 78.0%。",
+        "url": "https://github.com/simeronAI/marlin",
+        "discussion": "https://news.ycombinator.com/item?id=51105330"
       },
       {
-        "name": "Fred Gao（Inside China）",
-        "title": "DeepSeek 工程师谈如何教模型编写计算内核",
-        "summary": "Fred Gao 译介了 DeepSeek 工程师刘胜与的年终回顾。刘胜与写道，随着 AI 开始参与内核设计和实现，他把部分精力转向审查智能体的执行记录、生成训练数据，并把内核优化经验整理成反馈。",
-        "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
-        "discussion": "https://news.ycombinator.com/item?id=51093131"
+        "name": "Google",
+        "title": "Google 披露两款 Gemini 模型的代码在测试环境中被复制",
+        "summary": "Google 于 12 月 29 日通报，入侵者在 12 月 24 日至 25 日访问了独立云测试环境，复制了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 两款模型特定版本的代码。Google 称已阻断访问，尚未发现模型遭篡改或客户、用户及训练数据被未授权访问的迹象。",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "discussion": "https://news.ycombinator.com/item?id=51104011"
       },
       {
-        "name": "Meta AI",
-        "title": "Stem Fission 提供两种规模的音乐分轨模型",
-        "summary": "Stem Fission 能从混合音频中分离人声、鼓、贝斯和其他乐器。项目列出的 BF16 推理显存需求分别为小模型约 4 GB、大模型约 7 GB，便于开发者按设备容量选型。",
-        "url": "https://github.com/facebookresearch/stem-fission",
-        "discussion": "https://news.ycombinator.com/item?id=51094636"
+        "name": "40C3 · Aurelie Herbelot",
+        "title": "用自建语料从零训练微型聊天模型",
+        "summary": "Aurelie Herbelot 在 40C3 演讲中介绍了用自建数据训练微型聊天机器人的方法。她以两个艺术项目中的聊天机器人为例，展示有限语料如何塑造机器人的表达习惯与知识边界。",
+        "url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
+        "discussion": "https://news.ycombinator.com/item?id=51106023"
       },
       {
-        "name": "Aligned Institute",
-        "title": "开源采购评估工具区分 AI 供应商自述与实测证据",
-        "summary": "这套工具将 30 项检查与 OWASP 大模型风险清单、NIST AI 600-1 等资料对应起来，覆盖智能体工具权限和数据留存等问题。团队可用 Python 命令行工具对填好的 CSV 评分，统计有多少项判断仅依赖供应商自述。",
-        "url": "https://github.com/Aligned-Institute/owasp-llm-procurement-checklist",
-        "discussion": "https://news.ycombinator.com/item?id=51093486"
+        "name": "serce.me",
+        "title": "编程智能体会让软件减少抽象层吗？",
+        "summary": "作者以 Spring Boot 查询订单为例，解释框架如何从方法名推导查询条件并生成 SQL。他认为，编程智能体降低了定制实现的成本，HN 讨论中也有开发者指出，清晰的抽象同样有助于智能体理解代码。",
+        "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
+        "discussion": "https://news.ycombinator.com/item?id=51105149"
       }
     ]
   }

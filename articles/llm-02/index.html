@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大模型写一封邮件，为什么把 Subject 拆成了两个数字？ · AI 狂人日记</title>
+  <meta name="author" content="zgpeace">
+  <meta name="description" content="跟着 Phi-3 写一封邮件，看看 Subject 为什么会变成两个数字，再用 Word2Vec 理解歌曲推荐。">
+  <link rel="canonical" href="https://zgpeace.github.io/articles/llm-02/">
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; color:#233243; background:#fff; font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+    header { border-bottom:1px solid #e1e6eb; background:#fff; position:sticky; top:0; z-index:1 }
+    nav, main { max-width:780px; margin:auto; padding:0 22px }
+    nav { display:flex; gap:16px; align-items:center; min-height:66px; font-size:14px }
+    nav a { color:#0066b8; text-decoration:none }
+    nav a:first-child { margin-right:auto; font-weight:700; color:#163b54 }
+    button { padding:9px 15px; border:0; border-radius:8px; font:inherit; font-weight:600; color:white; background:#08766f; cursor:pointer }
+    button:hover { background:#045b56 }
+    button:focus-visible, a:focus-visible { outline:3px solid #499bef; outline-offset:4px }
+    #status { margin:0 auto; max-width:780px; padding:0 22px; color:#075d56; font-size:14px }
+    #status:not(:empty) { padding-bottom:12px }
+    h1 { margin:48px 0 14px; font-size:clamp(27px,4.5vw,40px); line-height:1.4; color:#132e45; letter-spacing:-.02em }
+    .title-copy { background:transparent; color:#0066b8; padding:0; font-size:14px; margin-bottom:22px }
+    .title-copy:hover { background:transparent; text-decoration:underline }
+    main { padding-bottom:60px }
+    article p:first-child { color:#5b6878 }
+    @media(max-width:480px) { nav,main { padding-inline:16px } nav { gap:10px; font-size:13px; flex-wrap:wrap; padding-block:8px } button { padding:9px 11px } h1 { margin-top:30px } }
+    @media print { header,button { display:none } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="文章工具">
+      <a href="https://zgpeace.github.io/">AI 狂人日记</a>
+      <a href="../index.html">博客列表</a>
+      <a href="README.md">Markdown</a>
+      <button id="copy" type="button">复制公众号正文</button>
+    </nav>
+    <p id="status" role="status" aria-live="polite"></p>
+  </header>
+  <main>
+    <h1>大模型写一封邮件，为什么把 Subject 拆成了两个数字？</h1>
+    <button class="title-copy" type="button" id="copy-title">复制标题</button>
+    <article style="color:#233243;font-size:16px;line-height:1.9">
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere"><strong style="font-weight:700;color:#123e52">zgpeace · AI 狂人日记 · 转行 AI 工程师的学习笔记 02</strong></p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">上次，我让 Phi-3 讲了个关于鸡的笑话。这次，我让它写一封道歉邮件。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">这次我没急着读邮件，先看了第 2 章 Notebook 里保存的生成结果。邮件的开头是三个数字。</p>
+<pre style="word-break:break-word;margin:1.4em 0;padding:16px;background:#f1f4f7;color:#193246;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.65"><code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere" class="language-text">3323  →  Sub
+ 622  →  ject
+29901 →  :
+</code></pre>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">把这三个编号按顺序解码，得到邮件主题的开头 <strong style="font-weight:700;color:#123e52">Subject:</strong>。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">有意思的是，我们读到一个单词和一个冒号，模型却做了三次选择。要是我把生成上限设成 1，它甚至来不及写完第一个单词。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">这件小事让我重新理解了两个几乎每天都会遇到的词。<strong style="font-weight:700;color:#123e52">Token 是分词器切出来的文本片段，Embedding 是模型用来表示这个片段的向量。</strong></p>
+<h2 style="margin:2em 0 .8em;font-size:21px;line-height:1.5;font-weight:700;color:#163b54;border-left:4px solid #08817a;padding-left:12px">01　25 个输入词元，20 个新词元</h2>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">书里的任务是给 Sarah 写封邮件，为一场园艺事故道歉，并解释事情的经过。</p>
+<blockquote style="margin:1.2em 0;padding:14px 18px 1px;background:#f1f7f6;border-left:3px solid #52a49d;color:#23464e">
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">Write an email apologizing to Sarah for the tragic gardening mishap. Explain how it happened.</p>
+</blockquote>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">我在 Colab 上跑这个例子时，先碰到了两个问题。Python 3.13 装不上教材指定的 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">scipy==1.10.1</code>，Hugging Face 又因为令牌过期返回了 401。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">我保留了 Colab 里已有的兼容依赖，在加载公开模型和分词器时都传入 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">token=False</code>，再用 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">torch.float16</code> 把 Phi-3 Mini 加载到 T4 GPU。7.64 GB 的权重下载完成，195 项权重全部加载成功。最后的生成单元用了约 3 秒。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">这次我只验证了开头的生成流程。下面的词元编号、向量形状和推荐结果，来自教材 Notebook 已保存的输出。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere"><strong style="font-weight:700;color:#123e52">在 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">generate()</code> 返回的那串数字里，哪些才是模型刚写出来的？</strong></p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">输入里有 25 个词元，包括开头的 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">&lt;s&gt;</code> 和末尾的 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">&lt;|assistant|&gt;</code>。生成结果里一共有 45 个编号。前 25 个是原来的输入，后 20 个才是新内容。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere"><img style="display:block;width:100%;height:auto;margin:1.5em auto;background:#fff" src="images/fig-2-05.png" alt="分词器把文本编码成词元 ID，再把生成的 ID 解码成文字" /></p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">上图中的编号只是示意。要找到这封邮件真正的开头，可以直接用输入长度切片。下面的代码接在第 2 章的 Phi-3 生成单元之后。</p>
+<pre style="word-break:break-word;margin:1.4em 0;padding:16px;background:#f1f4f7;color:#193246;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.65"><code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere" class="language-python">n = input_ids.shape[1]
+new_ids = generation_output[0, n:]
+
+print(n, len(new_ids))               # 25 20
+print(new_ids[:3].tolist())          # [3323, 622, 29901]
+print(tokenizer.decode(new_ids, skip_special_tokens=True))
+</code></pre>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">原始输出只写到了这里。</p>
+<blockquote style="margin:1.2em 0;padding:14px 18px 1px;background:#f1f7f6;border-left:3px solid #52a49d;color:#23464e">
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">Subject: My Sincere Apologies for the Gardening Mishap</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">Dear</p>
+</blockquote>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">看到 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">Dear</code> 就停了，我会先检查生成长度。原代码把 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">max_new_tokens</code> 设成了 20，正好用完。这个上限按词元计算，连换行也可能占一个位置。</p>
+<h2 style="margin:2em 0 .8em;font-size:21px;line-height:1.5;font-weight:700;color:#163b54;border-left:4px solid #08817a;padding-left:12px">02　一个单词到底占几个 token？</h2>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">词元是分词器切出来的文本片段。可以是一个词、半个词，也可以是标点或空白字符。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">书里有一句很适合拿来数数的英文。</p>
+<blockquote style="margin:1.2em 0;padding:14px 18px 1px;background:#f1f7f6;border-left:3px solid #52a49d;color:#23464e">
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">Have the bards who preceded me left any theme unsung?</p>
+</blockquote>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">按空格数，有 10 个单词。按字符数，连空格和问号一起算，有 53 个字符。书中 GPT-3.5 和 GPT-4 的分词示例给出了 <strong style="font-weight:700;color:#123e52">13 个词元</strong>。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere"><img style="display:block;width:100%;height:auto;margin:1.5em auto;background:#fff" src="images/fig-2-03.png" alt="同一句英文有 53 个字符、10 个单词和 13 个词元" /></p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">多出来的三个位置很好找。<code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">bards</code> 拆成了 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">b</code> 和 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">ards</code>，<code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">unsung</code> 拆成了 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">uns</code> 和 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">ung</code>，问号单独占一个位置。图中还有一个容易忽略的细节，很多空格跟在后一个词元的开头。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">换个分词器，答案又会变。第 2 章拿同一段文本对照了八种分词结果。我挑了三个片段，竖线表示分界，省略了开头的空格。</p>
+<ul style="margin:0 0 1.4em;padding-left:1.5em">
+<li style="margin:0 0 .5em;line-height:1.85"><strong style="font-weight:700;color:#123e52">大写单词</strong>　BERT 的小写版把 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">CAPITALIZATION</code> 切成 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">capital | ##ization</code>，保留大小写的版本却切成了 8 段。</li>
+<li style="margin:0 0 .5em;line-height:1.85"><strong style="font-weight:700;color:#123e52">代码变量</strong>　GPT-4 的示例把 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">show_tokens</code> 切成 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">show | _tokens</code>，Phi-3 切成 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">show | _ | to | kens</code>。</li>
+<li style="margin:0 0 .5em;line-height:1.85"><strong style="font-weight:700;color:#123e52">数字</strong>　同样是 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">600</code>，GPT-4 的示例用了一个词元，Phi-3 用了三个。</li>
+</ul>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">对于一个聊天应用，这个差异会直接影响上下文预算。<strong style="font-weight:700;color:#123e52">要算一条请求有多长，我会用目标模型的分词器，连同对话模板一起编码。</strong> 尤其是从一个模型切换到另一个模型时，最好重新数一次。</p>
+<h2 style="margin:2em 0 .8em;font-size:21px;line-height:1.5;font-weight:700;color:#163b54;border-left:4px solid #08817a;padding-left:12px">03　为什么一个音符变成了好几个乱码字符？</h2>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">如果你把 Notebook 打开，逐个打印词元，会发现一件更奇怪的事。输入里明明有一个音符和一个汉字，输出里却出现了好几个 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">�</code>。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere"><img style="display:block;width:100%;height:auto;margin:1.5em auto;background:#fff" src="images/fig-2-06.png" alt="词级、子词级、字符级和字节级分词的区别" /></p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">拿 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">🎵</code> 来说，Python 把它当成一个字符。用 UTF-8 编码后，它占四个字节。</p>
+<pre style="word-break:break-word;margin:1.4em 0;padding:16px;background:#f1f4f7;color:#193246;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.65"><code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere" class="language-python">note = &quot;🎵&quot;
+print(len(note))                    # 1
+print(note.encode().hex(&quot; &quot;))       # f0 9f 8e b5
+</code></pre>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">如果分词器把这四个字节分到几个词元里，单独解码一个片段时，可能凑不出完整的字符。此时看到的 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">�</code> 是替换字符。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">这和 BERT 输出的 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">[UNK]</code> 有区别。后者表示分词器用了未知词元。前者可能只是我观察输出的方式出了问题。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">我会用下面这段代码做对照。先逐个解码，再把整串编号一起解码。</p>
+<pre style="word-break:break-word;margin:1.4em 0;padding:16px;background:#f1f4f7;color:#193246;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.65"><code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere" class="language-python">from transformers import AutoTokenizer
+
+gpt2 = AutoTokenizer.from_pretrained(&quot;gpt2&quot;)
+ids = gpt2.encode(&quot;🎵 鸟&quot;, add_special_tokens=False)
+print([repr(gpt2.decode([i])) for i in ids])
+print(repr(gpt2.decode(ids)))
+</code></pre>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">如果第二行能还原原文，说明完整序列里仍有足够的信息。这个例子也提醒我，做流式输出时，<strong style="font-weight:700;color:#123e52">要保留尚未组成完整字符的字节</strong>。如果把每个词元独立解码后直接拼接，屏幕上就可能出现乱码。</p>
+<h2 style="margin:2em 0 .8em;font-size:21px;line-height:1.5;font-weight:700;color:#163b54;border-left:4px solid #08817a;padding-left:12px">04　编号是地址，向量才参与计算</h2>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">回到邮件里的两个数字。为什么 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">Sub</code> 是 3323，<code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">ject</code> 是 622？它们相差 2701，这个差值有什么意义？</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">对模型来说，编号的作用是查表。<strong style="font-weight:700;color:#123e52">词元编号之间的距离无法衡量语义上的远近。</strong></p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere"><img style="display:block;width:100%;height:auto;margin:1.5em auto;background:#fff" src="images/fig-2-07.png" alt="分词器的词表与模型的嵌入表通过词元 ID 对应" /></p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">左边是分词器的词表，右边是模型的嵌入表。假设嵌入表叫 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">E</code>，拿到 3323，就读取 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">E[3323]</code>。这一行是一组训练得到的数值，也就是词元的初始嵌入向量。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">这也解释了为什么模型和分词器要配套。换一份词表，同一个编号可能已经指向了另一段文字。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">接下来还有一个问题。英语里的 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">bank</code> 既能表示银行，也能表示河岸。如果查到的初始向量相同，模型怎么知道我指的是哪一个？</p>
+<ul style="margin:0 0 1.4em;padding-left:1.5em">
+<li style="margin:0 0 .5em;line-height:1.85">They sat by the <strong style="font-weight:700;color:#123e52">bank</strong> of the river.</li>
+<li style="margin:0 0 .5em;line-height:1.85">They went to the <strong style="font-weight:700;color:#123e52">bank</strong> to deposit money.</li>
+</ul>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere"><img style="display:block;width:100%;height:auto;margin:1.5em auto;background:#fff" src="images/fig-2-09.png" alt="从静态词元嵌入到与上下文相关的表示" /></p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">在 BERT 这样的双向编码器里，两个 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">bank</code> 可以从相同的词向量出发。经过注意力层，一个位置能参考 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">river</code>，另一个能参考 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">deposit money</code>。这时，两个位置的表示就可以不同了。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">如果换成 Phi-3，我会把线索放在 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">bank</code> 前面。它在处理当前位置时看不到后面的词。这个区别在设计实验时很重要。</p>
+<h2 style="margin:2em 0 .8em;font-size:21px;line-height:1.5;font-weight:700;color:#163b54;border-left:4px solid #08817a;padding-left:12px">05　两个单词，为什么有四个向量？</h2>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">第 2 章还有一个我很喜欢的例子。输入只有 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">Hello world</code>，DeBERTa 输出的形状却是这样。</p>
+<pre style="word-break:break-word;margin:1.4em 0;padding:16px;background:#f1f4f7;color:#193246;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.65"><code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere" class="language-text">torch.Size([1, 4, 384])
+</code></pre>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">第一个数字是批次大小，最后一个是每个向量的维度。中间的 4 从哪里来？</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">把输入编号解码后，就能看到四个位置。</p>
+<pre style="word-break:break-word;margin:1.4em 0;padding:16px;background:#f1f4f7;color:#193246;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.65"><code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere" class="language-text">[CLS]    Hello    world    [SEP]
+</code></pre>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">分词器在首尾加入了两个特殊词元。模型为每个位置都生成一个 384 维向量。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">接着，教材用另一个模型 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">all-mpnet-base-v2</code> 编码一句影评 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">Best movie ever!</code>，得到的形状是 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">(768,)</code>。这次整句话只有一个向量。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere"><strong style="font-weight:700;color:#123e52">我现在会先问，接下来的任务需要比较什么？</strong> 做命名实体识别，要知道哪个位置是人名。做影评搜索，则希望直接比较两条评论的整体含义。两种任务需要的表示粒度不同。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">这里的 384 和 768 来自两个不同的模型。例如，对四个 384 维向量逐维求平均，得到的仍是一个 384 维向量。</p>
+<h2 style="margin:2em 0 .8em;font-size:21px;line-height:1.5;font-weight:700;color:#163b54;border-left:4px solid #08817a;padding-left:12px">06　把词换成歌曲，能不能做推荐？</h2>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">读到这里，我开始理解为什么一本讲大语言模型的书，会在第二章突然拿出一份播放列表。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">看这五个词 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">shalt not make a machine</code>，中间是 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">make</code>。我拿它去预测左右各两个词，就能得到四组训练样本。这是 Word2Vec 的 <strong style="font-weight:700;color:#123e52">Skip-gram</strong> 思路。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere"><img style="display:block;width:100%;height:auto;margin:1.5em auto;background:#fff" src="images/fig-2-14.png" alt="以 make 为中心生成上下文词对，再加入负样本" /></p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">例如，<code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">make</code> 和 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">shalt</code> 是窗口里真实出现的一对。再随机抽两个词，构造 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">make</code> 与 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">aaron</code>、<code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">make</code> 与 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">taco</code> 这两对负样本。训练时，模型要学会给真实词对打更高的分。这就是负采样。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">换成歌曲后，一张播放列表就是一段序列。歌曲 ID 扮演词的角色。经常出现在相似播放环境里的歌曲，有机会学到相近的向量。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">教材的歌曲实验使用了 Word2Vec 的默认模式 <strong style="font-weight:700;color:#123e52">CBOW</strong>，用周围的歌曲预测中心歌曲。它也用了负采样。代码设置了 32 维向量、窗口大小 20，每次抽取 50 个负样本。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">我在保存的输出里找到一首歌。编号 2172 对应 Metallica 的《Fade To Black》。排在前面的推荐包括 Iron Maiden 的《Run To The Hills》、Rush 的《Red Barchetta》和 Van Halen 的《Unchained》。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">这里有个很容易踩的坑。原代码把歌曲 ID 交给了 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">iloc</code>，它按行位置查找。数据一旦重新排序，就可能查错歌。既然元数据已经按歌曲 ID 建好了索引，我会直接用 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">loc</code>。</p>
+<pre style="word-break:break-word;margin:1.4em 0;padding:16px;background:#f1f4f7;color:#193246;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.65"><code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere" class="language-python"># 接在 Word2Vec 训练单元之后
+neighbors = model.wv.most_similar(&quot;2172&quot;, topn=5)
+song_ids = [song_id for song_id, score in neighbors]
+print(songs_df.loc[song_ids, [&quot;title&quot;, &quot;artist&quot;]])
+</code></pre>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">第一首推荐的相似度接近 0.998。这是两个向量的余弦相似度。用户会不会喜欢，还得拿真实的播放或收藏记录去验证。</p>
+<h2 style="margin:2em 0 .8em;font-size:21px;line-height:1.5;font-weight:700;color:#163b54;border-left:4px solid #08817a;padding-left:12px">07　我想带走的三个检查习惯</h2>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">这章读完，我给自己留了三个问题，打算以后接入模型时都问一遍。</p>
+<ol>
+<li style="margin:0 0 .5em;line-height:1.85"><strong style="font-weight:700;color:#123e52">输入到底有多长？</strong> 打印完整请求的词元数量，别用字符数估算。</li>
+<li style="margin:0 0 .5em;line-height:1.85"><strong style="font-weight:700;color:#123e52">输出从哪里开始？</strong> 对这类仅解码器模型，先分清提示词和新生成的部分，再判断回答有没有被截断。</li>
+<li style="margin:0 0 .5em;line-height:1.85"><strong style="font-weight:700;color:#123e52">这个向量代表什么？</strong> 是一个词元、一句话，还是一首歌？先说清楚向量的来源，再解释相似度。</li>
+</ol>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">最开始，我只是想知道 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">Subject</code> 为什么会变成两个数字。现在再看那封只写到 <code style="white-space:inherit;font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#0e6462;overflow-wrap:anywhere">Dear</code> 的邮件，我知道该先查哪里了。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">下一次，我想固定输入，关闭随机采样，把生成上限依次改成 1、2、3 和 20，看看邮件是怎样一个词元一个词元写出来的。只改一个参数，也许就能把今天读到的内容串起来。</p>
+<hr style="border:0;border-top:1px solid #d8dfe6;margin:32px 0" />
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere"><strong style="font-weight:700;color:#123e52">学习资料</strong>　Jay Alammar、Maarten Grootendorst《Hands-On Large Language Models》第 2 章。中文版为<a style="color:#0066b8;text-decoration:underline" href="https://www.dedao.cn/ebook/detail?id=bODoM61kAj9Rql84gzG5nVNZopXKY3DqZPAwJLrBmEDv2QPMOyx7a6e1dbPQj2Zd">《图解大模型：生成式 AI 原理与实战》</a>，可在得到 App 搜索“图解大模型”。本文配图根据中文版图 2-3、2-5、2-6、2-7、2-9 和 2-14 重绘。</p>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere"><a style="color:#0066b8;text-decoration:underline" href="https://zgpeace.github.io/articles/llm-02/">第 1 章：大模型怎么讲出一个笑话？</a> · <a style="color:#0066b8;text-decoration:underline" href="https://github.com/zgpeace/Hands-On-Large-Language-Models/tree/main/chapter02">第 2 章 Notebook 与中文导读</a></p>
+<h2 style="margin:2em 0 .8em;font-size:21px;line-height:1.5;font-weight:700;color:#163b54;border-left:4px solid #08817a;padding-left:12px">一起学，动手跑一遍</h2>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">如果这篇笔记帮你看懂了模型输出，欢迎给下面两个仓库点个 <strong style="font-weight:700;color:#123e52">Star</strong>。下次想复习原理或找代码时，可以直接从 GitHub 的收藏里打开。</p>
+<ul style="margin:0 0 1.4em;padding-left:1.5em">
+<li style="margin:0 0 .5em;line-height:1.85"><a style="color:#0066b8;text-decoration:underline" href="https://github.com/zgpeace/zgpeace.github.io">⭐ AI 狂人日记 · zgpeace/zgpeace.github.io</a>　记录我转行 AI 工程师的学习过程、实验和排错经验。</li>
+<li style="margin:0 0 .5em;line-height:1.85"><a style="color:#0066b8;text-decoration:underline" href="https://github.com/zgpeace/Hands-On-Large-Language-Models">⭐ 大语言模型实战 · zgpeace/Hands-On-Large-Language-Models</a>　收录全书 12 章 Notebook、中文导读、配图与 Mac 环境配置。</li>
+</ul>
+<p style="margin:0 0 1.15em;font-size:16px;line-height:1.9;letter-spacing:.035em;overflow-wrap:anywhere">你也可以拿自己的名字做个小实验。用两个不同的分词器编码，你的名字分别占了几个词元？</p>
+    </article>
+  </main>
+  <script>
+    const article = document.querySelector('article');
+    const title = document.querySelector('h1');
+    const status = document.querySelector('#status');
+    const imageBase = 'https://raw.githubusercontent.com/zgpeace/zgpeace.github.io/notes/llm-02/articles/llm-02/';
+    function selectForCopy(element) {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = '已选中内容，请按 ⌘C 或 Ctrl+C 复制。';
+    }
+    document.querySelector('#copy-title').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(title.textContent);
+        status.textContent = '标题已复制。';
+      } catch { selectForCopy(title); }
+    };
+    document.querySelector('#copy').onclick = async () => {
+      const copy = article.cloneNode(true);
+      copy.querySelectorAll('pre code').forEach(code => {
+        code.style.whiteSpace = 'pre-wrap';
+        code.style.wordBreak = 'break-word';
+      });
+      copy.querySelectorAll('img').forEach(img => {
+        const src = img.getAttribute('src');
+        img.src = new URL(src, location.protocol === 'file:' ? imageBase : location.href).href;
+      });
+      const rich = new Blob([copy.outerHTML], {type:'text/html'});
+      const plain = new Blob([article.innerText], {type:'text/plain'});
+      try {
+        await navigator.clipboard.write([new ClipboardItem({'text/html':rich,'text/plain':plain})]);
+        status.textContent = '正文已复制。请在公众号编辑器中粘贴，等待图片加载后预览。';
+      } catch {
+        selectForCopy(article);
+        try {
+          if (document.execCommand('copy')) {
+            window.getSelection().removeAllRanges();
+            status.textContent = '正文已复制。请在公众号编辑器中粘贴并预览。';
+          }
+        } catch {}
+      }
+    };
+  </script>
+</body>
+</html>

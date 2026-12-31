@@ -14,14 +14,15 @@
 
 ## 图解大模型 · Hands-On Large Language Models
 
-[得到电子书《图解大模型：生成式 AI 原理与实战》](https://www.dedao.cn/ebook/detail?id=bODoM61kAj9Rql84gzG5nVNZopXKY3DqZPAwJLrBmEDv2QPMOyx7a6e1dbPQj2Zd) · [配套实战仓库](https://github.com/zgpeace/Hands-On-Large-Language-Models) · [第 1 章博客](articles/llm-01/README.md)
+[得到电子书《图解大模型：生成式 AI 原理与实战》](https://www.dedao.cn/ebook/detail?id=bODoM61kAj9Rql84gzG5nVNZopXKY3DqZPAwJLrBmEDv2QPMOyx7a6e1dbPQj2Zd) · [配套实战仓库](https://github.com/zgpeace/Hands-On-Large-Language-Models) · [第 1 章博客](articles/llm-01/README.md) · [第 2 章博客](articles/llm-02/README.md)
 
-[Chinese ebook on Dedao](https://www.dedao.cn/ebook/detail?id=bODoM61kAj9Rql84gzG5nVNZopXKY3DqZPAwJLrBmEDv2QPMOyx7a6e1dbPQj2Zd) · [Hands-on notebooks](https://github.com/zgpeace/Hands-On-Large-Language-Models) · [Chapter 1 study notes in Chinese](articles/llm-01/README.md)
+[Chinese ebook on Dedao](https://www.dedao.cn/ebook/detail?id=bODoM61kAj9Rql84gzG5nVNZopXKY3DqZPAwJLrBmEDv2QPMOyx7a6e1dbPQj2Zd) · [Hands-on notebooks](https://github.com/zgpeace/Hands-On-Large-Language-Models) · [Chapter 1 study notes in Chinese](articles/llm-01/README.md) · [Chapter 2 study notes in Chinese](articles/llm-02/README.md)
 
 ## 从这里开始
 
 | 栏目 | 适合了解的内容 |
 | --- | --- |
+| [为什么把 Subject 拆成了两个数字？](articles/llm-02/README.md) | 第 2 章学习笔记，记录分词、嵌入与歌曲推荐。 [网页版与公众号复制](https://zgpeace.github.io/articles/llm-02/) |
 | [大模型怎么讲出一个笑话？](articles/llm-01/README.md) | 第 1 章学习笔记，记录 Phi-3 推理与排错。 [网页版与公众号复制](https://zgpeace.github.io/articles/llm-01/) |
 | [180 天 AI 实验课](https://zgpeace.github.io/ai-infra/) | 按阶段学习推理调度、多智能体编排、评测、权限与防御，结合代码实践。 |
 | [LLM 后训练进化指南](https://zgpeace.github.io/ai-decks/post-training/) | 从模型基础、后训练算法到推理模型、提示词与智能体工程。 |

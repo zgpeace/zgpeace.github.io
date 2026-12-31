@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "items": [
       {
-        "name": "infiniflow/ragflow",
-        "title": "RAGFlow 让智能体分步检索并核对证据",
-        "summary": "遇到复杂问题时，RAGFlow 可将问题拆开，多轮检索文档并核对证据。开发者能按任务调整检索深度，通过可视化界面检查文档分块和回答所引用的原文。",
-        "url": "https://github.com/infiniflow/ragflow"
+        "name": "OpenBMB/VoxCPM",
+        "title": "VoxCPM2 支持通过 vLLM-Omni 部署语音合成服务",
+        "summary": "VoxCPM2 直接生成连续的语音表示，省去把音频编码为离散 token 的步骤。项目文档介绍了如何用 vLLM-Omni 连续批处理多个请求，并提供兼容 OpenAI 的语音接口。",
+        "url": "https://github.com/OpenBMB/VoxCPM"
       },
       {
-        "name": "NousResearch/hermes-agent",
-        "title": "Hermes Agent 从历史会话中提取可复用技能",
-        "summary": "Hermes Agent 用全文检索和大模型摘要查找过往对话，完成复杂任务后可将操作经验整理成技能。用户可在笔记本或服务器上运行智能体，再通过手机接续对话。",
-        "url": "https://github.com/NousResearch/hermes-agent"
+        "name": "firecrawl/firecrawl",
+        "title": "让智能体在本地把网页转成 Markdown",
+        "summary": "Firecrawl Local 用一个可执行文件提供本地 API 和 MCP 服务，智能体可直接读取整理后的网页正文。云端版本还提供网页搜索和 Alexandria 数据源查询。",
+        "url": "https://github.com/firecrawl/firecrawl"
       },
       {
-        "name": "mattpocock/skills",
-        "title": "用智能体追问需求、记录设计决策和编写测试",
-        "summary": "这套工程技能可按需组合。grill-with-docs 通过追问澄清需求，同步更新项目术语表和架构决策记录，tdd 则引导智能体先写失败测试，再实现功能并重构。",
-        "url": "https://github.com/mattpocock/skills"
+        "name": "cursor/plugins",
+        "title": "Cursor 公开插件规范与开发示例",
+        "summary": "每个插件都有独立目录和清单文件。仓库提供插件生成与校验工具，还用示例说明怎样设计支持试运行、可安全重复执行的命令行工具，方便智能体调用。",
+        "url": "https://github.com/cursor/plugins"
       },
       {
-        "name": "shinyobjectz/raea",
-        "title": "raea 用本地 GPU 渲染智能体生成的视频和三维场景",
-        "summary": "智能体根据描述编写 React 和 TypeScript 代码，用户可在渲染结果上直接标注修改意见。项目还提供视频检查工具，可发现文字被裁切、对比度过低和画面冻结等问题。",
-        "url": "https://github.com/shinyobjectz/raea"
+        "name": "obra/superpowers",
+        "title": "把测试和审查纳入编程智能体的工作流程",
+        "summary": "Superpowers 让智能体先澄清需求，待用户确认设计后再拆分任务。执行阶段由子智能体逐项实现和审查，测试驱动开发要求先看到测试失败，再写代码让它通过。",
+        "url": "https://github.com/obra/superpowers"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "items": [
       {
-        "name": "Simeron Technologies",
-        "title": "Marlin-4B 的六项评测成绩如何？",
-        "summary": "Marlin 为循环语言模型增加专用 KV 存储空间，用来保留中间状态。据项目团队自测，Marlin-4B 的六项评测平均分为 66.0%，略高于 Devstral 2 24B 的 65.1%，低于 Gemma 4 12B 的 78.0%。",
-        "url": "https://github.com/simeronAI/marlin",
-        "discussion": "https://news.ycombinator.com/item?id=51105330"
+        "name": "arXiv",
+        "title": "SlopBench 发现模型和人对改稿的偏好相反",
+        "summary": "研究者让模型对 50 篇开放式回答连续改写 16 轮，再将终稿与初稿配对比较。论文报告，模型评审大多偏爱终稿，人类盲评中却只有 8% 的判断选择了终稿。",
+        "url": "https://arxiv.org/abs/2612.40127",
+        "discussion": "https://news.ycombinator.com/item?id=51125566"
       },
       {
-        "name": "Google",
-        "title": "Google 披露两款 Gemini 模型的代码在测试环境中被复制",
-        "summary": "Google 于 12 月 29 日通报，入侵者在 12 月 24 日至 25 日访问了独立云测试环境，复制了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 两款模型特定版本的代码。Google 称已阻断访问，尚未发现模型遭篡改或客户、用户及训练数据被未授权访问的迹象。",
-        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-        "discussion": "https://news.ycombinator.com/item?id=51104011"
+        "name": "Jonathan Huang",
+        "title": "图解大模型如何从“法国的首都”预测到“巴黎”",
+        "summary": "作者先用二元语言模型演示只看前一个词的局限，再逐步拆解 Transformer 的词嵌入、旋转位置编码和注意力计算，展示上下文怎样影响下一个词的预测。",
+        "url": "https://www.jonathanlhuang.com/llms/",
+        "discussion": "https://news.ycombinator.com/item?id=51120884"
       },
       {
-        "name": "40C3 · Aurelie Herbelot",
-        "title": "用自建语料从零训练微型聊天模型",
-        "summary": "Aurelie Herbelot 在 40C3 演讲中介绍了用自建数据训练微型聊天机器人的方法。她以两个艺术项目中的聊天机器人为例，展示有限语料如何塑造机器人的表达习惯与知识边界。",
-        "url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
-        "discussion": "https://news.ycombinator.com/item?id=51106023"
+        "name": "xraymemory",
+        "title": "Shrooms.md 用额外文本引导智能体联想",
+        "summary": "这个 Claude Code 技能让智能体在原会话中读入不同长度的文本片段，再围绕已有上下文自由写作。项目提供了提示词和分档设置，未给出创意质量提升的量化评测。",
+        "url": "https://github.com/xraymemory/shrooms.md",
+        "discussion": "https://news.ycombinator.com/item?id=51120843"
       },
       {
-        "name": "serce.me",
-        "title": "编程智能体会让软件减少抽象层吗？",
-        "summary": "作者以 Spring Boot 查询订单为例，解释框架如何从方法名推导查询条件并生成 SQL。他认为，编程智能体降低了定制实现的成本，HN 讨论中也有开发者指出，清晰的抽象同样有助于智能体理解代码。",
-        "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
-        "discussion": "https://news.ycombinator.com/item?id=51105149"
+        "name": "Mikołaj Biernat",
+        "title": "团队用上编程智能体后，设计师为何不敢休假",
+        "summary": "作者讲述了同事如何直接向组件库提交改动、用智能体探索设计方案。他担心休假后跟不上变化，建议团队分享新方法，也给同事留出学习时间。",
+        "url": "https://mikolajbiernat.com/blog/ai-is-taking-away-my-vacation",
+        "discussion": "https://news.ycombinator.com/item?id=51125001"
       }
     ]
   }

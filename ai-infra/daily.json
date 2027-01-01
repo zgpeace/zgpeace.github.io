@@ -1,63 +1,63 @@
 {
   "github": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "items": [
       {
-        "name": "OpenBMB/VoxCPM",
-        "title": "VoxCPM2 支持通过 vLLM-Omni 部署语音合成服务",
-        "summary": "VoxCPM2 直接生成连续的语音表示，省去把音频编码为离散 token 的步骤。项目文档介绍了如何用 vLLM-Omni 连续批处理多个请求，并提供兼容 OpenAI 的语音接口。",
-        "url": "https://github.com/OpenBMB/VoxCPM"
+        "name": "OpenBMB/MiniCPM-o",
+        "title": "MiniCPM-o 5.5 在调用工具时也能听和看",
+        "summary": "OpenBMB 已公开模型权重和部署指南。项目团队介绍，模型把实时音视频、语音回复、推理和工具调用交错安排在同一条时间线上，工具运行期间仍能响应用户插话。",
+        "url": "https://github.com/OpenBMB/MiniCPM-o"
       },
       {
-        "name": "firecrawl/firecrawl",
-        "title": "让智能体在本地把网页转成 Markdown",
-        "summary": "Firecrawl Local 用一个可执行文件提供本地 API 和 MCP 服务，智能体可直接读取整理后的网页正文。云端版本还提供网页搜索和 Alexandria 数据源查询。",
-        "url": "https://github.com/firecrawl/firecrawl"
+        "name": "hatchet-dev/hatchet",
+        "title": "Hatchet 用 PostgreSQL 保存智能体任务状态",
+        "summary": "Hatchet 为长时间运行的任务提供队列、自动重试和实时监控。它用 PostgreSQL 持久化任务状态和监控数据，支持自托管。",
+        "url": "https://github.com/hatchet-dev/hatchet"
       },
       {
-        "name": "cursor/plugins",
-        "title": "Cursor 公开插件规范与开发示例",
-        "summary": "每个插件都有独立目录和清单文件。仓库提供插件生成与校验工具，还用示例说明怎样设计支持试运行、可安全重复执行的命令行工具，方便智能体调用。",
-        "url": "https://github.com/cursor/plugins"
+        "name": "bytedance/deer-flow",
+        "title": "DeerFlow 让子智能体分工处理多步任务",
+        "summary": "DeerFlow 2.0 基于 LangGraph 和 LangChain，支持拆分研究和编程任务，在沙箱中执行命令。开发者可选用 SQLite 保存子任务检查点，便于回看执行过程。",
+        "url": "https://github.com/bytedance/deer-flow"
       },
       {
-        "name": "obra/superpowers",
-        "title": "把测试和审查纳入编程智能体的工作流程",
-        "summary": "Superpowers 让智能体先澄清需求，待用户确认设计后再拆分任务。执行阶段由子智能体逐项实现和审查，测试驱动开发要求先看到测试失败，再写代码让它通过。",
-        "url": "https://github.com/obra/superpowers"
+        "name": "opendatalab/MinerU",
+        "title": "MinerU 直接解析 Office 文档和扫描件",
+        "summary": "MinerU 可直接读取 Office、WPS 和 iWork 文件，省去转成 PDF 的步骤。它还能校正扫描件倾斜，提取表格、公式和插图，输出 Markdown 或结构化 JSON，供检索和问答系统使用。",
+        "url": "https://github.com/opendatalab/MinerU"
       }
     ]
   },
   "hn": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "items": [
       {
-        "name": "arXiv",
-        "title": "SlopBench 发现模型和人对改稿的偏好相反",
-        "summary": "研究者让模型对 50 篇开放式回答连续改写 16 轮，再将终稿与初稿配对比较。论文报告，模型评审大多偏爱终稿，人类盲评中却只有 8% 的判断选择了终稿。",
-        "url": "https://arxiv.org/abs/2612.40127",
-        "discussion": "https://news.ycombinator.com/item?id=51125566"
+        "name": "River AI",
+        "title": "River-1-Base 开放 2.66 万亿参数模型权重",
+        "summary": "据 River 团队介绍，这款稀疏混合专家模型每个 token 激活约 528 亿个参数，原生支持 100 万 token 的上下文。在 2,304 块 NVIDIA GB300 GPU 上训练时，团队用 RuCCL 限制通信占用的线程块数量，减少通信与矩阵乘法对计算资源的争用。",
+        "url": "https://river.ai/river-1-base",
+        "discussion": "https://news.ycombinator.com/item?id=51136885"
       },
       {
-        "name": "Jonathan Huang",
-        "title": "图解大模型如何从“法国的首都”预测到“巴黎”",
-        "summary": "作者先用二元语言模型演示只看前一个词的局限，再逐步拆解 Transformer 的词嵌入、旋转位置编码和注意力计算，展示上下文怎样影响下一个词的预测。",
-        "url": "https://www.jonathanlhuang.com/llms/",
-        "discussion": "https://news.ycombinator.com/item?id=51120884"
+        "name": "Nightwatch Cybersecurity",
+        "title": "24 GB 的 M4 Mac mini 跑本地编程模型有多快？",
+        "summary": "作者用 Splash 在这台机器上运行 Q2 量化的 Qwen3.6-35B-A3B，报告平均吞吐量为每秒 70 至 80 个 token。HN 有读者质疑低比特量化后的代码质量，选型时还需用实际编程任务验证。",
+        "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
+        "discussion": "https://news.ycombinator.com/item?id=51132881"
       },
       {
-        "name": "xraymemory",
-        "title": "Shrooms.md 用额外文本引导智能体联想",
-        "summary": "这个 Claude Code 技能让智能体在原会话中读入不同长度的文本片段，再围绕已有上下文自由写作。项目提供了提示词和分档设置，未给出创意质量提升的量化评测。",
-        "url": "https://github.com/xraymemory/shrooms.md",
-        "discussion": "https://news.ycombinator.com/item?id=51120843"
+        "name": "SpaceX Super Intelligence",
+        "title": "Grok 5 开放测试申请，展示智能体如何盲评改动",
+        "summary": "据官方介绍，Grok 5 在一个赛车游戏开发案例中进行了 18 轮迭代。独立的评审智能体通过盲测比较不同版本，决定保留哪些修改。",
+        "url": "https://spacexsi.com/news/grok-5",
+        "discussion": "https://news.ycombinator.com/item?id=51138528"
       },
       {
-        "name": "Mikołaj Biernat",
-        "title": "团队用上编程智能体后，设计师为何不敢休假",
-        "summary": "作者讲述了同事如何直接向组件库提交改动、用智能体探索设计方案。他担心休假后跟不上变化，建议团队分享新方法，也给同事留出学习时间。",
-        "url": "https://mikolajbiernat.com/blog/ai-is-taking-away-my-vacation",
-        "discussion": "https://news.ycombinator.com/item?id=51125001"
+        "name": "Brendan Gregg",
+        "title": "让智能体先读 CPU 性能剖析数据，再提优化方案",
+        "summary": "Brendan Gregg 分享了他在生产环境使用的提示词，让智能体按预期加速幅度排列建议，列出代价，并排除同事已在处理的工作。选定方案后，再通过灰度测试和统计检验验证收益。",
+        "url": "https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html",
+        "discussion": "https://news.ycombinator.com/item?id=51131787"
       }
     ]
   }
